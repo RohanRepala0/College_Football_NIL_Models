@@ -158,7 +158,7 @@ SITE_HEAD = """<!doctype html>
 """
 # Data each page leaves out (the review page carries only what it shows).
 PAGE_SKIP = {"index.html": {"season_games", "football_validation"},
-             "football.html": {"football_validation"},
+             "football.html": {"football_validation", "nil_flow"},
              "football_review.html": {"cohorts", "curves", "releases", "validation", "rosters", "season_games", "nil_flow"},
              "home.html": set()}            # replaced by every dataset in build()
 
