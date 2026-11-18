@@ -10,6 +10,10 @@
 .pb-select-row label { display: grid; gap: 6px; font-size: var(--cds-font-size-body); font-weight: 500; }
 .pb-select-row select { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--pb-inner); border: 1px solid var(--color-border-line); border-radius: calc(var(--cds-radius) - 2px); box-shadow: var(--pb-shadow-xs); height: 36px; padding: 0 10px; max-width: 100%; }
 .pb-select-row select:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 1px; }
+.pb-lede { margin: 0; max-width: 72ch; font-size: var(--cds-font-size-body); line-height: 1.55; color: var(--color-fg); }
+.pb-finds-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.pb-sw-ring { background: none; border: 1.5px solid var(--color-fg-muted); box-sizing: border-box; }
+.pb-table tbody tr.pb-row-on td { background: var(--pb-hover); font-weight: 500; color: var(--color-fg); }
 </style>
 
 <div class="pb">
@@ -20,6 +24,7 @@
 
   <nav class="pb-tabs" role="tablist" aria-label="Views">
     <button class="pb-tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button class="pb-tab" role="tab" data-tab="program" aria-selected="false">Program</button>
     <button class="pb-tab" role="tab" data-tab="offer" aria-selected="false">Offer check</button>
     <button class="pb-tab" role="tab" data-tab="market" aria-selected="false">Position market</button>
     <button class="pb-tab" role="tab" data-tab="rosters" aria-selected="false">Rosters</button>
@@ -67,6 +72,75 @@
         <button class="pb-go" data-go="expectations">Expectations</button>
       </article>
     </div>
+  </section>
+
+  <section class="pb-page" id="program" hidden>
+    <div class="pb-select-row">
+      <label>Program <select id="pb-team" data-draw="mv-team-select" data-source="season_games"></select></label>
+    </div>
+    <p class="pb-lede" data-draw="pg-lede" data-source="program_records">—</p>
+    <div class="pb-finds pb-finds-4" data-draw="pg-tiles" data-source="program_records"></div>
+    <div class="pb-grid">
+      <article class="pb-card">
+        <h2>Where the money goes and what it returns</h2>
+        <p>Each position group's market value (what its players would cost in revenue share at A4 rates) against its on-field value (its share of the team's rating, priced the same way, median of the four ratings).</p>
+        <div class="pb-legend">
+          <span><i class="pb-sw pb-sw-ring"></i>Market value</span>
+          <span><i class="pb-sw" data-color="0"></i>On-field value, above cost</span>
+          <span><i class="pb-sw" data-color="1"></i>On-field value, below cost</span>
+          <span><i class="pb-sw pb-sw-dash"></i>Can't be valued</span>
+        </div>
+        <div class="pb-chart" data-draw="pg-groups" data-source="roster_groups"></div>
+        <p>The model review can't value wide receivers or defensive backs: resampled fits often give them no rating value at all, so their on-field value is unknown, not zero. Long snappers and unlisted positions are left out of the chart.</p>
+      </article>
+      <article class="pb-card">
+        <h2>The season so far</h2>
+        <p>Every game with a pre-game projection: the projected margin (SP+ and BCF Toys FEI, averaged) and the final margin, from this program's side.</p>
+        <div class="pb-legend">
+          <span><i class="pb-sw" data-color="0"></i>Final margin</span>
+          <span><i class="pb-sw" data-color="3"></i>Projected margin</span>
+        </div>
+        <div class="pb-chart" data-draw="mv-team-chart" data-source="season_games"></div>
+        <div class="pb-scroll">
+          <table class="pb-table" data-source="season_games" data-row-key="id">
+            <thead><tr>
+              <th data-field="week">Week</th><th data-field="home">Opponent</th>
+              <th class="num" data-field="projected">Projected</th><th class="num" data-field="final">Final</th><th class="num" data-field="final">Beat projection by</th>
+            </tr></thead>
+            <tbody data-draw="mv-team-rows"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+    <article class="pb-card">
+      <h2>Position groups</h2>
+      <p>The same numbers as the chart, with the range across the four ratings and the conference median for each group.</p>
+      <div class="pb-scroll">
+        <table class="pb-table" data-source="roster_groups" data-row-key="id">
+          <thead><tr>
+            <th data-field="group">Group</th><th class="num" data-field="players">Players</th>
+            <th class="num" data-field="market">Market value</th><th class="num" data-field="on_field">On-field value</th>
+            <th class="num" data-field="on_field_low">Range</th><th class="num" data-field="surplus">Surplus</th>
+            <th class="num" data-field="surplus">Conference median surplus</th>
+          </tr></thead>
+          <tbody data-draw="pg-group-rows"></tbody>
+        </table>
+      </div>
+    </article>
+    <article class="pb-card">
+      <h2>Against the conference</h2>
+      <p>Every program in the conference, sorted by surplus. Expected wins add up each game's chance of winning from its pre-game projection; record and expected wins count only games with a pre-game projection.</p>
+      <div class="pb-scroll">
+        <table class="pb-table" data-source="program_records" data-row-key="id">
+          <thead><tr>
+            <th data-field="team">Program</th><th class="num" data-field="wins">Record</th><th class="num" data-field="expected_wins">Expected wins</th>
+            <th class="num" data-field="perf_rating">Played at</th><th class="num" data-field="value">Market value</th>
+            <th class="num" data-field="on_field_value">On-field value</th><th class="num" data-field="surplus">Surplus</th><th data-field="call">Call</th>
+          </tr></thead>
+          <tbody data-draw="pg-peers"></tbody>
+        </table>
+      </div>
+    </article>
   </section>
 
   <section class="pb-page" id="offer" hidden>
@@ -194,7 +268,7 @@
   </section>
 
   <section class="pb-page" id="expectations" hidden>
-    <p class="pb-foot">How teams were expected to play against how they have played. Expectations are the pre-game projections of SP+ and BCF Toys FEI, the two rating systems the CollegeFootballRatings2026 model is built on, averaged for every game they projected in weeks 1 to 8. A team's expected rating is fit from those projections and set beside the four published ratings, which say how teams have actually played.</p>
+    <p class="pb-foot">How teams were expected to play against how they have played. Expectations are the pre-game projections of SP+ and BCF Toys FEI, the two rating systems the CollegeFootballRatings2026 model is built on, averaged for every game they have projected this season. A team's expected rating is fit from those projections and set beside the four published ratings, which say how teams have actually played.</p>
     <div class="pb-grid">
       <article class="pb-card">
         <h2>Expected against actual</h2>
@@ -228,27 +302,6 @@
           </table>
         </div>
       </article>
-      <article class="pb-card">
-        <h2>One team's season</h2>
-        <p>Every game projected for one program: the pre-game projection and the final margin, from that team's side.</p>
-        <div class="pb-select-row">
-          <label>Team <select id="pb-team" data-draw="mv-team-select" data-source="season_games"></select></label>
-        </div>
-        <div class="pb-legend">
-          <span><i class="pb-sw" data-color="0"></i>Final margin</span>
-          <span><i class="pb-sw" data-color="3"></i>Projected margin</span>
-        </div>
-        <div class="pb-chart" data-draw="mv-team-chart" data-source="season_games"></div>
-        <div class="pb-scroll">
-          <table class="pb-table" data-source="season_games" data-row-key="id">
-            <thead><tr>
-              <th data-field="week">Week</th><th data-field="home">Opponent</th>
-              <th class="num" data-field="projected">Projected</th><th class="num" data-field="final">Final</th><th class="num" data-field="final">Beat projection by</th>
-            </tr></thead>
-            <tbody data-draw="mv-team-rows"></tbody>
-          </table>
-        </div>
-      </article>
     </div>
   </section>
 
@@ -262,6 +315,8 @@
           <li><b>Regress each team rating on those strengths</b> across all 138 FBS teams, with weights that can't go negative. That says how many rating points each group is worth. The player-score weights are one set, chosen by cross-validation across this season and last (each scored on its own rosters), and each rating's position values are fit on both seasons.</li>
           <li><b>Price the points</b> at the A4 market: total A4 market value divided by total A4 points, so a rating point costs about half a million dollars. One point is about 0.3 wins over a 12-game season.</li>
           <li><b>Surplus</b> is on-field value minus market value. It averages zero across the 68 programs by construction, so it ranks programs against each other.</li>
+          <li><b>One program's position groups</b> (Program tab): a group's market value adds up its players' estimates, and its on-field value is its rating points at the same price, the median of the four ratings. Both are scaled by a few percent so the groups add up to the program's totals.</li>
+          <li><b>Expected wins</b> add up each game's chance of winning: the normal probability of the pre-game projected margin, given how far projections have missed final margins this season (a standard deviation of <b data-draw="pg-sigma" data-source="program_records">—</b> points).</li>
         </ol>
       </article>
       <article class="pb-card">
@@ -506,8 +561,10 @@ dash.draw('mv-team-chart', (el) => {
   svg.append('g').attr('class', 'pb-axis').selectAll('text').data(yt).join('text').attr('x', ml - 8).attr('y', (v) => y(v)).attr('dy', '0.32em')
     .attr('text-anchor', 'end').text((v) => (v > 0 ? '+' : '') + v);
   svg.append('line').attr('class', 'pb-axisline').attr('x1', ml).attr('x2', W - 8).attr('y1', y(0)).attr('y2', y(0));
+  const short = x.step() < 44;
   svg.append('g').attr('class', 'pb-axis').selectAll('text').data(rows).join('text').attr('x', (r) => x(r.id) + x.bandwidth() / 2).attr('y', H - 8)
-    .attr('text-anchor', 'middle').text((r) => 'Wk ' + r.week);
+    .attr('text-anchor', 'middle').text((r) => (short ? String(r.week) : 'Wk ' + r.week));
+  if (short) svg.append('text').attr('class', 'pb-lab').attr('x', ml - 8).attr('y', H - 8).attr('text-anchor', 'end').text('Wk');
   const cx = (r) => x(r.id) + x.bandwidth() / 2;
   for (const r of rows) {
     svg.append('line').attr('x1', cx(r)).attr('x2', cx(r)).attr('y1', y(r.projected)).attr('y2', y(r.final)).attr('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 1.5);
@@ -533,6 +590,164 @@ dash.draw('mv-team-rows', (tb) => {
     [String(r.week), (r.site === 'away' ? 'at ' : 'vs ') + r.opp + (r.site === 'neutral' ? ' (neutral)' : ''),
       fmtPts(r.projected), r.final == null ? '' : fmtPts(r.final), r.final == null ? '' : fmtPts(r.final - r.projected)]
       .forEach((c, i) => { const td = document.createElement('td'); if (i >= 2) td.className = 'num'; td.textContent = c; tr.append(td); });
+    tb.append(tr);
+  }
+});
+// ---- one program
+const pgErf = (x) => {          // Abramowitz and Stegun 7.1.26, error under 1.5e-7
+  const sg = Math.sign(x), a = Math.abs(x), t = 1 / (1 + 0.3275911 * a);
+  return sg * (1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a));
+};
+const pgNormCdf = (z) => 0.5 * (1 + pgErf(z / Math.SQRT2));
+const pgMoney = (v) => (Math.abs(v) >= 1e5 ? fmtM(Math.abs(v)) : '$' + Math.round(Math.abs(v) / 1000) + 'k');
+const pgSigned = (v) => (v >= 0 ? '+' : '−') + pgMoney(v);
+const pgNth = (n) => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+const PG_NOT_CHARTED = new Set(['Long Snapper', 'Position Unspecified']);
+const PG_NOT_VALUED = new Set(['Wide Receiver', 'Defensive Back']);   // the model review: no stable rating value
+
+dash.calc('program_records', {
+  inputs: ['rosters', 'season_games'],
+  title: 'A4 programs: record against projections, and roster value',
+  description: "Wins and losses in games with a pre-game projection. Expected wins add up each game's chance of winning: the normal probability of the projected margin, with the standard deviation of this season's misses (final minus projected margin).",
+  fn: (rosters, season_games) => {
+    const played = season_games.filter((g) => g.final != null);
+    const sigma = d3.deviation(played, (g) => g.final - g.projected) || 16;
+    return rosters.map((r) => {
+      const g = played.filter((x) => x.home === r.team || x.away === r.team)
+        .map((x) => { const s = x.home === r.team ? 1 : -1; return { p: x.projected * s, f: x.final * s }; });
+      return { id: r.id, team: r.team, conference: r.conference, games: g.length,
+        wins: g.filter((x) => x.f > 0).length, losses: g.filter((x) => x.f < 0).length,
+        expected_wins: d3.sum(g, (x) => pgNormCdf(x.p / sigma)), close_losses: g.filter((x) => x.f < 0 && x.f >= -8).length, sigma,
+        value: r.value, low: r.low, high: r.high, on_field_value: r.on_field_value, surplus: r.surplus,
+        surplus_low: r.surplus_low, surplus_high: r.surplus_high, call: r.call, perf_rating: r.perf_rating, expected_rating: r.expected_rating };
+    });
+  },
+});
+const pgProgramOf = () => { const rows = rowsOf('program_records'); return rows ? rows.find((r) => r.team === teamOf()) || null : null; };
+const pgConfOf = (r) => (rowsOf('program_records') || []).filter((x) => x.conference === r.conference);
+const pgRankIn = (rows, r, k) => [...rows].sort((a, b) => (b[k] ?? -Infinity) - (a[k] ?? -Infinity)).findIndex((x) => x.id === r.id) + 1;
+fill('pg-sigma', () => { const r = pick('program_records'); return r && r.sigma.toFixed(1); });
+
+dash.draw('pg-lede', (el) => {
+  const r = pgProgramOf();
+  if (!r) { el.textContent = '—'; return; }
+  const conf = pgConfOf(r), n = conf.length, on = pgRankIn(conf, r, 'on_field_value');
+  const where = on === 1 ? `the most in the ${r.conference}` : `${pgNth(on)} of ${n} in the ${r.conference}`;
+  const call = r.call.startsWith('Depends') ? ', though the ratings disagree on the sign' : ` under all four ratings`;
+  let text = `${r.team}'s roster would cost ${fmtM(r.value)} in revenue share at A4 market rates and has returned ${fmtM(r.on_field_value)} of on-field value, ${where}: a ${r.surplus >= 0 ? 'surplus' : 'deficit'} of ${fmtM(Math.abs(r.surplus))}${call}.`;
+  if (r.games) {
+    const d = r.wins - r.expected_wins, rec = `${r.wins}–${r.losses}`;
+    const played = r.perf_rating != null && r.expected_rating != null
+      ? (r.perf_rating >= r.expected_rating ? `playing better than projected (rated ${r.perf_rating.toFixed(1)}, against ${r.expected_rating.toFixed(1)} projected)`
+        : `playing below its projections (rated ${r.perf_rating.toFixed(1)}, against ${r.expected_rating.toFixed(1)} projected)`) : null;
+    if (d <= -0.75) {
+      text += ` At ${rec} it has won ${Math.abs(d).toFixed(1)} fewer games than its projections expected${played ? (r.perf_rating >= r.expected_rating ? ', while ' : ', and is ') + played : ''}`;
+      text += r.close_losses ? `; ${r.close_losses} of its ${r.losses} losses were by 8 points or fewer.` : '.';
+    } else if (d >= 0.75) {
+      text += ` At ${rec} it has won ${d.toFixed(1)} more games than its projections expected${played ? ', ' + played : ''}.`;
+    } else {
+      text += ` At ${rec} its record is in line with its projections (${r.expected_wins.toFixed(1)} expected wins).`;
+    }
+  }
+  el.textContent = text;
+});
+
+dash.draw('pg-tiles', (el) => {
+  el.replaceChildren();
+  const r = pgProgramOf();
+  if (!r) return;
+  const conf = pgConfOf(r), n = conf.length, all = rowsOf('program_records');
+  const tile = (k, v, p) => {
+    const a = document.createElement('article'); a.className = 'pb-find';
+    const kk = document.createElement('span'); kk.className = 'pb-find-k'; kk.textContent = k;
+    const vv = document.createElement('span'); vv.className = 'pb-find-v'; vv.textContent = v;
+    const pp = document.createElement('p'); pp.textContent = p;
+    a.append(kk, vv, pp); el.append(a);
+  };
+  tile('Market value', fmtM(r.value), `${fmtM(r.low)} to ${fmtM(r.high)}. ${pgNth(pgRankIn(conf, r, 'value'))} of ${n} in the ${r.conference}.`);
+  tile('On-field value', fmtM(r.on_field_value), `${pgNth(pgRankIn(conf, r, 'on_field_value'))} of ${n} in the ${r.conference}.` +
+    (r.perf_rating != null ? ` The four ratings put its play at ${r.perf_rating.toFixed(1)}, ${pgNth(pgRankIn(conf, r, 'perf_rating'))} in the conference.` : ''));
+  tile('Surplus', fmtSigned(r.surplus), `${fmtSigned(r.surplus_low)} to ${fmtSigned(r.surplus_high)} across the four ratings: ${r.call.toLowerCase()}. ${pgNth(pgRankIn(all, r, 'surplus'))} of ${all.length} A4 programs.`);
+  if (r.games) tile('Record', `${r.wins}–${r.losses}`, `against ${r.expected_wins.toFixed(1)} expected wins from pre-game projections.` +
+    (r.losses ? ` ${r.close_losses} of ${r.losses} losses by 8 points or fewer.` : ''));
+});
+
+const pgGroupRows = () => (rowsOf('roster_groups') || []).filter((g) => g.team === teamOf()).sort((a, b) => b.market - a.market);
+dash.draw('pg-groups', (el) => {
+  el.replaceChildren();
+  const rows = pgGroupRows().filter((g) => !PG_NOT_CHARTED.has(g.group));
+  if (!rows.length) return;
+  const W = Math.max(260, el.clientWidth), rowH = 28, mt = 4, mb = 26, H = mt + rows.length * rowH + mb;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('role', 'img').attr('aria-label', `Market value against on-field value by position group, ${teamOf()}`);
+  const ml = measure(svg, rows.map((r) => r.group)) + 14, mr = 14;
+  const max = d3.max(rows, (r) => Math.max(r.market, PG_NOT_VALUED.has(r.group) ? 0 : (r.on_field_high ?? r.on_field)));
+  const x = d3.scaleLinear([0, max * 1.04], [ml, W - mr]).nice();
+  const xt = x.ticks(W < 420 ? 3 : 5);
+  svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'pb-gridline')
+    .attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', mt).attr('y2', H - mb);
+  svg.append('g').attr('class', 'pb-axis').selectAll('text').data(xt).join('text')
+    .attr('x', (v) => x(v)).attr('y', H - 8).attr('text-anchor', 'middle').text((v) => (v === 0 ? '$0' : fmtAxis(v)));
+  const t = tip(el);
+  rows.forEach((r, i) => {
+    const cy = mt + i * rowH + rowH / 2, open = PG_NOT_VALUED.has(r.group), up = r.on_field >= r.market;
+    const c = up ? dash.colors[0] : dash.colors[1];
+    svg.append('text').attr('class', 'pb-lab').attr('x', ml - 12).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(r.group);
+    if (open) {
+      svg.append('line').attr('class', 'pb-ref').attr('x1', x(r.market) + 8).attr('x2', x(r.market) + 30).attr('y1', cy).attr('y2', cy);
+      svg.append('text').attr('class', 'pb-lab').attr('x', x(r.market) + 36).attr('y', cy).attr('dy', '0.32em').text("can't be valued");
+    } else {
+      svg.append('line').attr('x1', x(r.on_field_low)).attr('x2', x(r.on_field_high)).attr('y1', cy).attr('y2', cy)
+        .attr('stroke', c).attr('stroke-opacity', 0.35).attr('stroke-width', 6).attr('stroke-linecap', 'round');
+      svg.append('line').attr('x1', x(r.market)).attr('x2', x(r.on_field)).attr('y1', cy).attr('y2', cy)
+        .attr('stroke', c).attr('stroke-width', 2);
+      svg.append('circle').attr('cx', x(r.on_field)).attr('cy', cy).attr('r', 5).attr('fill', c).attr('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    }
+    svg.append('circle').attr('cx', x(r.market)).attr('cy', cy).attr('r', 4.5).attr('fill', 'var(--color-panel)')
+      .attr('stroke', 'var(--color-fg-muted)').attr('stroke-width', 1.5);
+    svg.append('rect').attr('x', 0).attr('y', cy - rowH / 2).attr('width', W).attr('height', rowH).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const lines = [[null, `${r.players} players · market value ${pgMoney(r.market)}`]];
+        if (open) lines.push([null, "On-field value can't be valued"]);
+        else lines.push([c, `On-field ${pgMoney(r.on_field)} (${pgMoney(r.on_field_low)} to ${pgMoney(r.on_field_high)})`], [null, `Surplus ${pgSigned(r.surplus)}`]);
+        tipLines(t, `${teamOf()} · ${r.group}`, lines);
+        place(el, t, open ? x(r.market) : x(r.on_field), d3.pointer(ev)[1]);
+      })
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+});
+dash.draw('pg-group-rows', (tb) => {
+  tb.replaceChildren();
+  const rows = pgGroupRows(), all = rowsOf('roster_groups');
+  if (!rows.length || !all) return;
+  const conf = rows[0].conference;
+  for (const r of rows) {
+    const peers = all.filter((g) => g.conference === conf && g.group === r.group).map((g) => g.surplus);
+    const open = PG_NOT_VALUED.has(r.group) || PG_NOT_CHARTED.has(r.group);
+    const tr = document.createElement('tr');
+    tr.dataset.key = r.id;
+    [r.group, String(r.players), pgMoney(r.market), open ? 'not valued' : pgMoney(r.on_field),
+      open ? '' : `${pgMoney(r.on_field_low)} to ${pgMoney(r.on_field_high)}`, open ? '' : pgSigned(r.surplus),
+      open ? '' : pgSigned(d3.median(peers))].forEach((c, i) => {
+      const td = document.createElement('td'); if (i >= 1) td.className = 'num'; td.textContent = c; tr.append(td);
+    });
+    tb.append(tr);
+  }
+});
+dash.draw('pg-peers', (tb) => {
+  tb.replaceChildren();
+  const r = pgProgramOf();
+  if (!r) return;
+  for (const x of [...pgConfOf(r)].sort((a, b) => b.surplus - a.surplus)) {
+    const tr = document.createElement('tr');
+    tr.dataset.key = x.id;
+    if (x.id === r.id) tr.className = 'pb-row-on';
+    [x.team, x.games ? `${x.wins}–${x.losses}` : '', x.games ? x.expected_wins.toFixed(1) : '', x.perf_rating == null ? '' : x.perf_rating.toFixed(1),
+      fmtM(x.value), fmtM(x.on_field_value), fmtSigned(x.surplus), x.call].forEach((c, i) => {
+      const td = document.createElement('td'); if (i >= 1 && i <= 6) td.className = 'num'; td.textContent = c; tr.append(td);
+    });
+    tr.addEventListener('click', () => dash.setParams({ team: x.team }));
+    tr.style.cursor = 'pointer';
     tb.append(tr);
   }
 });

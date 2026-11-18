@@ -191,7 +191,12 @@ def ratings_cmd(season: int = typer.Option(2026), fresh: bool = typer.Option(Fal
     s = result["surplus"]
     money = [c for c in s.columns if c not in ("conference", "agree", "perf_rating", "expected_rating")]
     s.assign(team=s.index).round({**{c: 0 for c in money}, "perf_rating": 2, "expected_rating": 2}).to_csv(out, index=False)
-    typer.echo(f"wrote {out}\nwrote {ratings_report(season, result)}")
+    typer.echo(f"wrote {out}")
+    if "groups" in result:
+        gout = config.DATA_DIR / "players" / f"groups_by_rating_{season}.csv"
+        result["groups"].round({"market": 0, "on_field": 0, "on_field_low": 0, "on_field_high": 0, "surplus": 0}).to_csv(gout, index=False)
+        typer.echo(f"wrote {gout}")
+    typer.echo(f"wrote {ratings_report(season, result)}")
 
 
 @app.command("validate-football")

@@ -183,11 +183,12 @@ def features(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
 
 
 def roster_values(players: pd.DataFrame, transports: dict, rho: float = RANK_CORR, draws: int = 300,
-                  seed: int = 0) -> tuple[pd.DataFrame, pd.Series]:
+                  seed: int = 0, player_stat: str = "median") -> tuple[pd.DataFrame, pd.Series]:
     """Each A4 roster's market value: the sum, over its players, of their position's A4 revenue-share
     quantile at their rank among all A4 players at the position. Ranks are uncertain (the features rank
     pay at about `rho`), so each draw re-ranks a noisy latent and re-totals; the team value is the
-    middle draw and its range the central 80%. Returns (team table, each player's median estimate)."""
+    middle draw and its range the central 80%. Returns (team table, each player's median estimate, or mean
+    with `player_stat="mean"`: means add up to a team's total, medians of skewed pay don't)."""
     cohort = players.group.to_numpy()
     scores = players.score.to_numpy(float)
     team = players.team.to_numpy()
@@ -218,7 +219,8 @@ def roster_values(players: pd.DataFrame, transports: dict, rho: float = RANK_COR
         "high": np.quantile(totals, 0.9, axis=0), "top5_share": np.median(top5, axis=0),
         "paid_players": np.median(paid, axis=0),
     }).sort_values("value", ascending=False).reset_index(drop=True)
-    return table, pd.Series(np.median(pay_draws, axis=0), index=players.id)
+    stat = np.mean if player_stat == "mean" else np.median
+    return table, pd.Series(stat(pay_draws, axis=0), index=players.id)
 
 
 def roster_check(players: pd.DataFrame, published: pd.DataFrame) -> pd.DataFrame:

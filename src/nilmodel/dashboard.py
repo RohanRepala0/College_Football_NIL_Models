@@ -110,6 +110,13 @@ def build(con: duckdb.DuckDBPyConnection) -> dict[str, list[dict]]:
                            "expected_rating": None if pd.isna(r.get("expected_rating")) else round(r.expected_rating, 2),
                            "expected_surplus": rnd(r.get("projected")), "cap": CAP_CALENDAR_2026}
                           for team, r in t.iterrows()]
+        groups = sorted(players_dir.glob("groups_by_rating_[0-9][0-9][0-9][0-9].csv"))
+        if groups:                  # position groups within each program, from `nil ratings`
+            gr = pd.read_csv(groups[-1])
+            out["roster_groups"] = [{"id": f"{r.team}|{r.group}", "team": r.team, "conference": r.conference, "group": r.group,
+                                     "players": int(r.players),
+                                     **{k: rnd(getattr(r, k)) for k in ("market", "on_field", "on_field_low", "on_field_high", "surplus")}}
+                                    for r in gr.itertuples(index=False)]
         prev = config.DATA_DIR / "dashboard" / "rosters.json"
         if "projected" not in t and prev.exists():      # no projections this run: keep last run's
             old = {r["id"]: r for r in json.loads(prev.read_text())}

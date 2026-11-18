@@ -9,7 +9,7 @@ REAL = sorted(csc.ARCHIVE_DIR.glob("*_2026-10-30_*.json.gz"))
 def test_dashboard_files_from_the_first_release(con):
     csc.ingest_archive(con, csc.ARCHIVE_DIR)
     data = dashboard.build(con)
-    counts = {k: len(v) for k, v in data.items() if k not in ("rosters", "season_games", "nil_flow")}  # other inputs
+    counts = {k: len(v) for k, v in data.items() if k not in ("rosters", "roster_groups", "season_games", "nil_flow")}  # other inputs
     if "nil_flow" in data:                                                # from data/csc/nil_data_periods.csv
         assert all(r["cleared_value"] > 0 and r["months"] > 0 for r in data["nil_flow"])
     releases = len(list(csc.ARCHIVE_DIR.glob("*.json.gz")))              # every release archived so far

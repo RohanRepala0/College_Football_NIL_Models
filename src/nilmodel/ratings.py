@@ -308,10 +308,11 @@ def _run_pooled(con: duckdb.DuckDBPyConnection, weeks_dir: Path | None, season: 
     frame = pool["frames"][cur]
     q_cur, contrib = pool["quality"][cur]
     a4 = pl.features(con)
-    market, _ = pl.roster_values(a4, sim.football_transports(con.execute("SELECT * FROM csc_latest").df()))
+    market, per_player = pl.roster_values(a4, sim.football_transports(con.execute("SELECT * FROM csc_latest").df()),
+                                          player_stat="mean")
     market = market.set_index("team")
     prior = (pl.WEIGHTS["production"], pl.WEIGHTS["rating"], pl.WEIGHTS["experience"])
-    summary, teams = [], {}
+    summary, teams, by_group = [], {}, {}
     for src in tg.columns:
         y_cur = tg[src].reindex(q_cur.index)
         ok = y_cur.notna()
@@ -344,6 +345,8 @@ def _run_pooled(con: duckdb.DuckDBPyConnection, weeks_dir: Path | None, season: 
         a4_pts = team_pts.reindex(market.index).fillna(0.0)
         price = market.value.sum() / a4_pts.sum()
         teams[src] = a4_pts * price - market.value
+        if src in PUBLIC:
+            by_group[src] = pts.groupby([frame.team, frame.group]).sum() * price
         corr = float(np.corrcoef(team_pts.reindex(y_cur[ok].index), y_cur[ok])[0, 1])
         summary.append({"source": src, "label": LABELS[src], "prior": PRIOR[src], "teams": int(ok.sum()),
                         "production": w[0], "rating": w[1], "experience": w[2], "cv_r2": r2,
@@ -351,8 +354,34 @@ def _run_pooled(con: duckdb.DuckDBPyConnection, weeks_dir: Path | None, season: 
                         "fit_corr": corr, "price_per_point": price, **extra,
                         **{f"pts_{grp}": float(pts[frame.group == grp].groupby(frame.team[frame.group == grp]).sum().mean())
                            for grp in ("Quarterback", "Defensive Lineman", "Offensive Lineman", "Wide Receiver")}})
-    return _finish(tg, notes, g, summary, teams, market,
-                   pooled={"weights": w, "seasons": pool["seasons"], "team_seasons": int(sum(len(pool["quality"][y][0]) for y in pool["seasons"]))})
+    out = _finish(tg, notes, g, summary, teams, market,
+                  pooled={"weights": w, "seasons": pool["seasons"], "team_seasons": int(sum(len(pool["quality"][y][0]) for y in pool["seasons"]))})
+    s = out["surplus"]
+    out["groups"] = group_values(a4, per_player, by_group, s.value, s.value + s["median"])
+    return out
+
+
+def group_values(a4: pd.DataFrame, per_player: pd.Series, by_group: dict[str, pd.Series],
+                 team_market: pd.Series, team_on_field: pd.Series) -> pd.DataFrame:
+    """Each A4 program's position groups: players, market value (its players' mean estimates) and on-field value
+    under each published rating (the group's rating points at that rating's price per point), with their median
+    and range. A team's medians are not the sums of its groups' medians, so both columns are scaled to add up to
+    the team's own market and on-field values (a few percent); the range keeps the same scale. Groups the unit
+    model doesn't value (long snappers, unspecified) get no on-field value."""
+    p = a4.assign(market=per_player.reindex(a4.id).to_numpy())
+    g = p.groupby(["team", "group"]).agg(conference=("conference", "first"), players=("id", "size"), market=("market", "sum"))
+    on = pd.DataFrame({src: v for src, v in by_group.items()}).reindex(g.index)
+    valued = g.index.get_level_values("group").isin(list(SLOTS))
+    on.loc[valued] = on.loc[valued].fillna(0.0)
+    on = on.fillna(0.0)
+    team = g.index.get_level_values("team")
+    g["market"] *= (team_market / g.market.groupby(level="team").sum()).reindex(team).to_numpy()
+    mid = on.median(axis=1)
+    k = (team_on_field / mid.groupby(level="team").sum()).reindex(team).to_numpy()
+    g["on_field"], g["on_field_low"], g["on_field_high"] = mid * k, on.min(axis=1) * k, on.max(axis=1) * k
+    g["surplus"] = g.on_field - g.market
+    g["unit"] = [next((u for u, slots in su.UNITS.items() if grp in slots), None) for grp in g.index.get_level_values("group")]
+    return g.reset_index()
 
 
 def _q_y(frame: pd.DataFrame, w: tuple, y: pd.Series) -> tuple[pd.DataFrame, pd.Series]:
