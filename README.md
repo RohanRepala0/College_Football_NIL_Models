@@ -91,6 +91,8 @@ nil players                      # CFBD rosters, recruiting, portal, production;
 nil portal --fresh               # transfer portal entries, production and last cycle's outcomes (needs CFBD_API_KEY);
                                  # named players go to data/private/, which git ignores
 nil retention                    # cost of keeping each A4 program's returning players (after `nil ratings` and `nil portal`)
+nil player-values                # prototype: a revenue-share range per A4 player, tested on data/private/deals.csv
+                                 # (after `nil retention`; writes only to data/private/; not ready to price a player)
 nil dashboard-data               # rewrite data/dashboard/*.json for the dashboard
 nil status
 ```

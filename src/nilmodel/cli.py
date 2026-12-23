@@ -260,6 +260,19 @@ def retention_cmd(cycle: int = typer.Option(2027, help="The season players would
         typer.echo(f"wrote {path} ({path.stat().st_size:,} bytes)")
 
 
+@app.command("player-values")
+def player_values_cmd(deals: Path = typer.Option(None, help="Reported deals (default: data/private/deals.csv).")):
+    """A revenue-share range for each A4 player, tested on reported deals. Writes only to data/private (after `nil retention`)."""
+    from . import playervalue as pv
+
+    paths, c = pv.export(_con(), deals)
+    for path in paths:
+        typer.echo(f"wrote {path} ({path.stat().st_size:,} bytes)")
+    if c:
+        typer.echo(f"{c['inside']} of {c['revenue_share']} revenue-share deals inside the range; {c['top_tenth']} of {c['found']} "
+                   "reported players ranked in the top tenth of their position")
+
+
 @app.command("dashboard-data")
 def dashboard_data():
     """Write the dashboard's data files to data/dashboard/ from the latest releases."""

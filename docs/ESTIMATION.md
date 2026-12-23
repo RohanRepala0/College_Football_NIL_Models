@@ -132,7 +132,20 @@ and lets truth discovery compare sources.
   7,844 players, agree with the CSC's 7,743 within a few percent by group), and values each A4 roster at
   market rates ([`reports/rosters_2026.md`](../reports/rosters_2026.md)). The feature weights are a prior
   until representative claims can teach better ones.
+- **One player's value: prototype, not ready.** `nil player-values` (`src/nilmodel/playervalue.py`) gives each A4
+  player a range and tests it on a private list of reported deals; nothing it writes is public. Its score learns from
+  1,191 transfers' portal ratings how much production counts, and ranks held-out ones better than the program model's
+  score (0.59 against 0.48). In dollars it isn't usable: of three deals described as revenue share only, one fell
+  inside its 80% range and two above. It ranked 16 of 18 players with a reported deal in the top tenth of their
+  position, but giving everyone his position's average put the amounts in better order (0.59 against 0.43). About 30
+  revenue-share-only deals, not all of them stars, would be needed to know the range's real coverage within 15 points.
+- **The top of the market.** Those three deals are too large for the central tail used in the program totals. The
+  lightest tail they fit moves the quarterback 99th percentile from $2.0M to $2.6M and a typical program's total by
+  about 3%, with the order of programs nearly unchanged (rank correlation 0.998). The published figures still use the
+  central tail.
+- **Football totals from public records.** UCLA ($14.1M) and California ($14.0M) disclosed football revenue share for
+  2025-26. Adding up the prototype's players gives $13.6M to $20.2M and $11.9M to $17.0M.
 - **Your claims.** The ledger you research goes straight into `nil claims`; sources reporting the same
   athletes, and any school records, make the bias estimates sharp.
-- **School totals.** UCLA, Cal and San Diego State's disclosures, and the NCAA financial reports, are
+- **Other school totals.** San Diego State's disclosure and the NCAA financial reports are
   all-sports totals; raking needs football's share of each, so they enter as ranges.

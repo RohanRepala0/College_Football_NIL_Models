@@ -46,16 +46,37 @@ def test_named_players_reach_the_private_artifact_and_never_the_site(tmp_path):
     b.build_site(tmp_path / "site")
     for p in (tmp_path / "site").glob("*.html"):
         html = p.read_text()
-        assert "Zebulon" not in html and 'data-draw="pt-rows"' not in html and "private -->" not in html
+        assert "Zebulon" not in html and 'data-draw="pt-rows"' not in html and "private" not in re.findall(r"<!-- /?(\w+)", html)
     assert "What each program is losing" in (tmp_path / "site" / b.SITE["football.html"]).read_text()
     b.build(tmp_path / "football.html", "football.html")
     html = (tmp_path / "football.html").read_text()
-    assert "Zebulon Testcase" in html and 'data-draw="pt-rows"' in html and "private -->" not in html
+    assert "Zebulon Testcase" in html and 'data-draw="pt-rows"' in html and "private" not in re.findall(r"<!-- /?(\w+)", html)
     (b.PRIVATE_DATA / "portal.json").unlink()                                     # a fresh clone has no list to show
     b.build(tmp_path / "football.html", "football.html")
     assert 'data-draw="pt-rows"' not in (tmp_path / "football.html").read_text()
 
 
+def test_player_values_and_deals_never_reach_the_site(tmp_path):
+    b = _builder()
+    b.PRIVATE_DATA = tmp_path / "private"
+    b.PRIVATE_DATA.mkdir()
+    for name in b.PRIVATE_SETS - {"portal"}:
+        (b.PRIVATE_DATA / f"{name}.json").write_text(json.dumps([{"id": "x", "name": "Zebulon Testcase", "mid": 1, "group": "Quarterback"}]))
+    b.build_site(tmp_path / "site")
+    for p in (tmp_path / "site").glob("*.html"):
+        html = p.read_text()
+        assert "Zebulon" not in html and 'data-tab="players"' not in html and 'id="players"' not in html
+        assert not [k for k in b.PRIVATE_SETS if k in json.loads(html.split('id="pb-data">')[1].split("</script>")[0])]
+    b.build(tmp_path / "football.html", "football.html")
+    html = (tmp_path / "football.html").read_text()
+    assert "Zebulon Testcase" in html and 'data-tab="players"' in html
+    assert 'data-draw="pt-rows"' not in html                                      # each block needs its own data
+    for page in set(b.PAGES) - {"football.html"}:
+        b.build(tmp_path / page, page)
+        assert "Zebulon" not in (tmp_path / page).read_text()
+
+
 def test_the_player_list_is_not_in_the_repository():
     tracked = subprocess.run(["git", "ls-files", "data"], cwd=ROOT, capture_output=True, text=True).stdout.split()
-    assert not [f for f in tracked if f.endswith("/portal.json") or f.startswith("data/private/")]
+    assert not [f for f in tracked if f.startswith("data/private/")
+                or f.rsplit("/", 1)[-1] in {"portal.json", "player_values.json", "player_deals.json", "player_check.json", "deals.csv"}]

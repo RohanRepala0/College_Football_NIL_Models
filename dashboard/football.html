@@ -32,6 +32,9 @@
     <button class="pb-tab" role="tab" data-tab="program" aria-selected="false">Program</button>
     <button class="pb-tab" role="tab" data-tab="portal" aria-selected="false">Portal</button>
     <button class="pb-tab" role="tab" data-tab="retention" aria-selected="false">Retention</button>
+    <!-- private:player_values -->
+    <button class="pb-tab" role="tab" data-tab="players" aria-selected="false">Player values</button>
+    <!-- /private -->
     <button class="pb-tab" role="tab" data-tab="offer" aria-selected="false">Offer check</button>
     <button class="pb-tab" role="tab" data-tab="market" aria-selected="false">Position market</button>
     <button class="pb-tab" role="tab" data-tab="rosters" aria-selected="false">Rosters</button>
@@ -153,7 +156,7 @@
   <section class="pb-page" id="portal" hidden>
     <p class="pb-lede" data-draw="pt-lede" data-source="portal_groups">—</p>
     <div class="pb-finds pb-finds-4" data-draw="pt-tiles" data-source="portal_groups"></div>
-    <!-- private -->
+    <!-- private:portal -->
     <article class="pb-card">
       <h2>Players in the portal</h2>
       <p>Production is a percentile within the position, among FBS players with statistics this season: usage and expected points added on offense; tackles, sacks, tackles for loss, passes defended and interceptions on defense. It is not adjusted for opponents, so a 95th percentile in Conference USA and one in the SEC are not equal. Offensive linemen and specialists have no such statistics.</p>
@@ -224,7 +227,7 @@
     </article>
     <article class="pb-card">
       <h2>What each program is losing</h2>
-      <p>The share of this season's offense (plays used) and tackles that belongs to players now in the portal. Seniors and early draft entries are not counted.<!-- private --> Click a program to see its players.<!-- /private --></p>
+      <p>The share of this season's offense (plays used) and tackles that belongs to players now in the portal. Seniors and early draft entries are not counted.<!-- private:portal --> Click a program to see its players.<!-- /private --></p>
       <div class="pb-filters">
         <div class="pb-seg" role="group" aria-label="Level">
           <button class="pt-level" data-level="All" aria-pressed="true">All FBS</button>
@@ -317,6 +320,51 @@
     </article>
     <p class="pb-foot">Estimates, not contracts. They cover revenue share only, at calendar-2026 rates, and don't match the Rosters tab, which ranks players on last season's production. Players who will declare for the draft or stop playing are still counted until they leave the roster. Enrollment year comes from recruiting records for <b data-draw="kp-record" data-source="retention_summary" data-field="from_record">—</b> of players and from the first season on a roster for the rest, so a few junior college transfers may be counted as having a season they don't. Portal counts are players matched to a roster. The retention allowance is in the Protect College Sports Act, which Congress passed on December 20, 2026 and which was not yet signed as of December 22: up to $22.5 million a year above the revenue-share cap, across all sports, for athletes who have spent at least one full season at the school.</p>
   </section>
+
+  <!-- private:player_values -->
+  <section class="pb-page" id="players" hidden>
+    <p class="pb-lede" data-draw="pv-lede" data-source="player_check">—</p>
+    <div class="pb-finds pb-finds-4" data-draw="pv-tiles" data-source="player_check"></div>
+    <article class="pb-card">
+      <h2>Against reported deals</h2>
+      <p>Press reports for the 2026 season beside our estimate. Only deals described as revenue share can be compared in dollars. The rest mix in outside NIL money or don't say what they cover, so they should run higher than our figure.</p>
+      <div class="pb-scroll">
+        <table class="pb-table" data-source="player_deals" data-row-key="id">
+          <thead><tr>
+            <th data-field="name">Player</th><th data-field="team">Program</th><th data-field="money">Covers</th>
+            <th class="num" data-field="reported">Reported, a year</th><th class="num" data-field="mid">Our middle</th>
+            <th class="num" data-field="low">Our range</th><th class="num" data-field="rank">Our rank</th><th data-field="source">Source</th>
+          </tr></thead>
+          <tbody data-draw="pv-deals"></tbody>
+        </table>
+      </div>
+      <p data-draw="pv-records" data-source="player_check">—</p>
+    </article>
+    <article class="pb-card">
+      <h2>Every A4 player we can estimate</h2>
+      <p>One year of revenue share at 2026 A4 rates. The range holds the middle 80% of estimates. The rank is within the position, across the A4. Players with no rating and no 2025 statistics are left out, and so are specialists.</p>
+      <div class="pb-filters">
+        <label>Position <select id="pv-group" data-draw="pv-group-select" data-source="player_values"></select></label>
+        <label>Program <select id="pv-team" data-draw="pv-team-select" data-source="player_values"></select></label>
+        <label>Player <input id="pv-search" type="search" placeholder="Name" autocomplete="off"></label>
+      </div>
+      <div class="pb-scroll">
+        <table class="pb-table" data-source="player_values" data-row-key="id">
+          <thead><tr>
+            <th data-field="name"><button data-pv-sort="name">Player</button></th><th data-field="group">Position</th>
+            <th data-field="team"><button data-pv-sort="team">Program</button></th>
+            <th class="num" data-field="mid" aria-sort="descending"><button data-pv-sort="mid">Middle</button></th>
+            <th class="num" data-field="low">Range</th>
+            <th class="num" data-field="rank">Rank</th><th data-field="basis">Based on</th>
+          </tr></thead>
+          <tbody data-draw="pv-rows"></tbody>
+        </table>
+      </div>
+      <p class="pt-more"><span data-draw="pv-count" data-source="player_values">—</span> <button class="pb-go" id="pv-more" data-draw="pv-more" data-source="player_values">Show more</button></p>
+    </article>
+    <p class="pb-foot">A private prototype. These are market estimates, not contracts, and they leave out NIL deals from collectives and brands. They don't add up to the program totals on the other tabs, which rank players a little differently. Linemen have no blocking statistics, so they are ranked on ratings alone, which overrates highly recruited linemen who haven't played.</p>
+  </section>
+  <!-- /private -->
 
   <section class="pb-page" id="offer" hidden>
     <div class="pb-filters">
@@ -1106,6 +1154,83 @@ dash.draw('pt-carry', (el) => {
   });
 });
 dash.onData(() => { document.querySelectorAll('.pt-level').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.level === ptParam('ptl', 'All')))); });
+
+// ---- player values: a private prototype; its data and markup are absent from the public site
+const PV_PAGE = 40;
+let pvShown = PV_PAGE, pvSort = 'mid', pvDir = -1;
+const pvParam = (k) => dash.params()[k] || 'All';
+const pvSet = (p) => { pvShown = PV_PAGE; dash.setParams(p); };
+const pvUsd = (v) => (v == null ? '—' : v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : '$' + d3.format(',.0f')(v));
+const pvRange = (r) => (r.mid == null ? '—' : `${pvUsd(r.low)} to ${pvUsd(r.high)}`);
+const pvCheck = () => (rowsOf('player_check') || [])[0];
+const pvFiltered = () => {
+  const rows = rowsOf('player_values');
+  if (!rows) return null;
+  const g = pvParam('pvg'), t = pvParam('pvt');
+  const q = (document.getElementById('pv-search')?.value || '').trim().toLowerCase();
+  return rows.filter((r) => (g === 'All' || r.group === g) && (t === 'All' || r.team === t) && (!q || r.name.toLowerCase().includes(q)))
+    .sort((a, b) => ptCompare(pvSort, pvDir)(a, b) || ptCompare('high', -1)(a, b) || a.name.localeCompare(b.name));
+};
+const pvSelect = (name, param, all, key, order) => dash.draw(name, (sel) => {
+  const rows = rowsOf('player_values');
+  if (!rows) return;
+  sel.replaceChildren(new Option(all, 'All'), ...[...new Set(rows.map((r) => r[key]))].sort(order).map((v) => new Option(v, v)));
+  sel.value = pvParam(param);
+  sel.onchange = () => pvSet({ [param]: sel.value });
+});
+pvSelect('pv-group-select', 'pvg', 'All positions', 'group', orderBy(POS_ORDER));
+pvSelect('pv-team-select', 'pvt', 'Any program', 'team', (a, b) => a.localeCompare(b));
+document.getElementById('pv-search')?.addEventListener('input', () => pvSet({}));
+document.getElementById('pv-more')?.addEventListener('click', () => { pvShown += PV_PAGE; dash.setParams({}); });
+ptSortable('pv-sort', () => [pvSort, pvDir], (k, d) => { pvSort = k; pvDir = d; pvShown = PV_PAGE; });
+dash.draw('pv-lede', (el) => {
+  const c = pvCheck();
+  el.textContent = !c ? 'No reported deals are loaded, so these estimates are untested.'
+    : `Not ready to price a player. The model finds the players who get paid, but its dollar figures miss: ${c.inside} of ${c.revenue_share} reported revenue-share deals landed inside our range, and the other ${c.above + c.below} were ${c.below ? 'outside' : 'above'} it. Use the ranks as a guide and don't quote the dollars.`;
+});
+dash.draw('pv-tiles', (el) => {
+  el.replaceChildren();
+  const c = pvCheck();
+  if (!c) return;
+  const tile = (k, v, p) => {
+    const box = document.createElement('article'); box.className = 'pb-find';
+    const kk = document.createElement('span'); kk.className = 'pb-find-k'; kk.textContent = k;
+    const vv = document.createElement('span'); vv.className = 'pb-find-v'; vv.textContent = v;
+    const tx = document.createElement('p'); tx.textContent = p;
+    box.append(kk, vv, tx); el.append(box);
+  };
+  tile('Finds the right players', `${c.top_tenth} of ${c.found}`, 'players with a reported deal rank in the top tenth of their position.');
+  if (c.median_miss != null) tile('Typical miss in dollars', pct0(c.median_miss), `between our middle figure and the reported one, on ${c.revenue_share} revenue-share deals. That is too few to be sure of the size.`);
+  if (c.order != null) tile('Puts deals in order', c.order.toFixed(2), `rank correlation with the reported amounts, where 1 is perfect. Giving every player his position's average scores ${c.order_average.toFixed(2)}, ${c.order_average > c.order ? 'which is better' : 'which is worse'}.`);
+  const t = c.top_end;
+  if (t && t.qb_p99_needed) tile('Top of the market', pvUsd(t.qb_p99_needed), `is the lowest 99th percentile for quarterbacks that fits the reported deals. The other tabs use ${pvUsd(t.qb_p99)}, which looks too low.`);
+});
+dash.draw('pv-deals', (tb) => {
+  tb.replaceChildren();
+  const rows = rowsOf('player_deals');
+  if (!rows) return;
+  const covers = (r) => (r.money === 'revenue share' ? 0 : 1);
+  for (const r of [...rows].sort((a, b) => covers(a) - covers(b) || b.reported - a.reported)) {
+    const tr = ptCells(tb, r.id, [[r.name], [r.team], [r.money === 'revenue share' ? 'Revenue share' : 'Mixed or not stated'], [pvUsd(r.reported), 'num'], [pvUsd(r.mid), 'num'],
+      [r.mid == null ? 'Not on a 2026 roster' : pvRange(r), 'num'], [r.rank == null ? '—' : `${r.rank} of ${d3.format(',')(r.of)}`, 'num'], ['']]);
+    const a = document.createElement('a'); a.className = 'pb-link'; a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.source; a.title = r.note || '';
+    tr.lastChild.append(a);
+  }
+});
+dash.draw('pv-records', (el) => {
+  const c = pvCheck();
+  if (!c || !c.records) { el.textContent = '—'; return; }
+  el.textContent = 'Whole programs do better. ' + c.records.map((r) => `${r.team}'s public record shows ${fmtM(r.total)} in football revenue share for 2025-26; adding up our players gives ${fmtM(r.low)} to ${fmtM(r.high)}.`).join(' ');
+});
+dash.draw('pv-rows', (tb) => {
+  tb.replaceChildren();
+  const rows = pvFiltered();
+  if (!rows) return;
+  for (const r of rows.slice(0, pvShown)) ptCells(tb, r.id, [[r.name], [r.group], [r.team], [pvUsd(r.mid), 'num'], [pvRange(r), 'num'], [`${r.rank} of ${d3.format(',')(r.of)}`, 'num'], [r.basis]]);
+  if (!rows.length) { const tr = ptCells(tb, 'none', [['No players match these filters.']]); tr.firstChild.colSpan = 7; }
+});
+dash.draw('pv-count', (el) => { const rows = pvFiltered(); el.textContent = rows ? `Showing ${d3.format(',')(Math.min(pvShown, rows.length))} of ${d3.format(',')(rows.length)}` : '—'; });
+dash.draw('pv-more', (el) => { const rows = pvFiltered(); el.style.display = rows && rows.length > pvShown ? '' : 'none'; });
 
 // ---- retention: what the players who can come back would cost
 let kpSort = 'cost', kpDir = -1;

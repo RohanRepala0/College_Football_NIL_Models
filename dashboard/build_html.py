@@ -16,14 +16,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data" / "dashboard"
-# Named players (`nil portal` writes them here; git ignores it). Only a claude.ai artifact, private to its owner,
-# may carry them. The site never does, and markup between the PRIVATE marks is dropped with them.
+# Named players (`nil portal` and `nil player-values` write them here; git ignores it). Only a claude.ai artifact,
+# private to its owner, may carry them. The site never does, and markup marked private for a set is dropped with it.
 PRIVATE_DATA = HERE.parent / "data" / "private"
-PRIVATE_SETS = {"portal"}
-PRIVATE_MARKS = re.compile(r"[ \t]*<!-- private -->\n?(.*?)<!-- /private -->\n?", re.S)
+PRIVATE_SETS = {"portal", "player_values", "player_deals", "player_check"}
+PRIVATE_MARKS = re.compile(r"[ \t]*<!-- private:(\w+) -->\n?(.*?)<!-- /private -->\n?", re.S)
 DATASETS = ["cohorts", "curves", "releases", "validation", "rosters", "roster_groups", "totals", "season_games", "nil_flow",
             "football_validation", "portal", "portal_groups", "portal_programs", "portal_carry",
-            "retention_programs", "retention_groups", "retention_summary"]
+            "retention_programs", "retention_groups", "retention_summary",
+            "player_values", "player_deals", "player_check"]
 DEFAULT_PARAMS = {"cohort": "A4", "cut": "A4", "gender": "men", "nil": 40000, "position": "Linebacker",
                   "report": "revenue_share", "rs": 150000, "sport": "Football"}
 
@@ -185,7 +186,8 @@ SEARCH = {
                             "the stress tests behind each verdict, and how the data refreshes.",
     "home.html": "Home page linking the college football pay and roster value pages."}
 # Data each page leaves out (the review page carries only what it shows).
-PORTAL = {"portal", "portal_groups", "portal_programs", "portal_carry", "retention_programs", "retention_groups", "retention_summary"}
+PORTAL = {"portal", "portal_groups", "portal_programs", "portal_carry", "retention_programs", "retention_groups", "retention_summary",
+          "player_values", "player_deals", "player_check"}
 PAGE_SKIP = {"index.html": {"season_games", "football_validation", "roster_groups"} | PORTAL,
              "football.html": {"football_validation", "nil_flow"},
              "football_review.html": {"cohorts", "curves", "releases", "validation", "rosters", "roster_groups", "season_games",
@@ -217,7 +219,7 @@ def build(out: Path, page: str = "index.html", site: bool = False) -> None:
         skip = skip | PRIVATE_SETS
     data = {k: json.loads(p.read_text()) for k in DATASETS
             if k not in skip and (p := (PRIVATE_DATA if k in PRIVATE_SETS else DATA) / f"{k}.json").exists()}
-    markup = PRIVATE_MARKS.sub(r"\1" if PRIVATE_SETS & set(data) else "", markup)
+    markup = PRIVATE_MARKS.sub(lambda m: m[2] if m[1] in data else "", markup)
     data = {k: (v if isinstance(v, list) else v.get("rows", v)) for k, v in data.items()}
     as_json = lambda o: json.dumps(o, separators=(",", ":")).replace("</", "<\\/")
     foot = ('<p class="pb-source">Data: College Sports Commission, NIL Go Transparency Report and School Revenue-Share '
