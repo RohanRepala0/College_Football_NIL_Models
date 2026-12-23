@@ -24,3 +24,13 @@ def test_site_is_full_documents_linked_relatively(tmp_path):
         assert "claude.ai/artifact" not in html                                   # links point at the site's own pages
         for link in re.findall(r'href="([a-z-]+\.html)"', html):
             assert link in names, (name, link)
+
+
+def test_artifact_pages_are_full_documents_linking_to_each_other(tmp_path):
+    b = _builder()
+    for page in b.PAGES:
+        b.build(tmp_path / page, page)
+        html = (tmp_path / page).read_text()
+        head = html.split("</head>")[0]
+        assert html.startswith("<!DOCTYPE html>") and 'name="claude:search"' in head and len(b.SEARCH[page]) < 600
+        assert "NaN" not in html.split('id="pb-data">')[1].split("</script>")[0]      # one NaN stops the whole page

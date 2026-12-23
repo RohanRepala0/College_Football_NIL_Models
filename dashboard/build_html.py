@@ -138,6 +138,10 @@ SHIM = """
   if (root && window.ResizeObserver) new ResizeObserver(() => { const w = root.clientWidth; if (Math.abs(w - lastW) > 1) { lastW = w; schedule(); } }).observe(root);
   const pages = new MutationObserver(schedule);
   document.querySelectorAll('.pb-page').forEach((s) => pages.observe(s, { attributes: true, attributeFilter: ['hidden'] }));
+  // on claude.ai, a new version reloads open pages: hand the reader's choices over to it
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(() => ({ ...params }));
+  if (hot && hot.ready) hot.ready((kept) => { if (kept) window.dash.setParams(kept); });
 })();
 """
 
@@ -157,6 +161,22 @@ SITE_HEAD = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Public-data analytics on college football pay and roster value.">
 """
+# A claude.ai artifact is a full document too, with a description the artifact search reads.
+ARTIFACT_HEAD = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+"""
+SEARCH = {
+    "index.html": "College athlete pay benchmarks for every sport, from published percentiles. Check an offer against the "
+                  "market, compare positions and conferences, and browse every published group. Charts, filters and a table.",
+    "football.html": "College football roster market: pay by position, what each roster costs against what it returns on the "
+                     "field, a one-program view, a transfer portal player list with filters, an offer check and results against "
+                     "projections. A dashboard with tabs, charts and sortable tables.",
+    "football_review.html": "Model review for the football roster market: which figures are ready to use, which need caution, "
+                            "the stress tests behind each verdict, and how the data refreshes.",
+    "home.html": "Home page linking the college football pay and roster value pages."}
 # Data each page leaves out (the review page carries only what it shows).
 PORTAL = {"portal", "portal_groups", "portal_programs", "portal_carry"}
 PAGE_SKIP = {"index.html": {"season_games", "football_validation", "roster_groups"} | PORTAL,
@@ -177,7 +197,7 @@ def _parts(page: str) -> tuple[str, str, str]:
 def build(out: Path, page: str = "index.html", site: bool = False) -> None:
     """index.html is the all-sports page. Any other page uses index.html's styles and script (its shared
     helpers and drawings) and adds its own. `site` writes a full HTML document for GitHub Pages, with the links
-    between pages made relative; otherwise the page is a fragment for a claude.ai artifact."""
+    between pages made relative; otherwise the page is a full document for a claude.ai artifact, linking to the others there."""
     base_css, base_markup, base_script = _parts((HERE / "index.html").read_text())
     base_css = base_css[base_css.index(".pb-head {"):]       # component rules; tokens come from HEAD
     if page == "index.html":
@@ -198,14 +218,16 @@ def build(out: Path, page: str = "index.html", site: bool = False) -> None:
             markup = markup.replace(f'href="{url}" target="_blank" rel="noopener"', f'href="{name}"').replace(url, name)
         markup = markup.replace("</header>", '<p class="pb-site-nav"><a class="pb-link" href="index.html">All pages</a></p>\n  </header>', 1) \
             if page != "home.html" else markup
-        css += ("\nbody { margin: 0; }\n[hidden] { display: none !important; }\n"
-                ".pb-site-nav { margin: 0; font-size: var(--cds-font-size-caption); }\n")
+        css += "\n.pb-site-nav { margin: 0; font-size: var(--cds-font-size-caption); }\n"
+    css += "\nbody { margin: 0; }\n[hidden] { display: none !important; }\n"
     body = ("<div class=\"pb-wrap\">\n" + markup + "\n</div>\n"
             f'<script type="application/json" id="pb-data">{as_json(data)}</script>\n'
             f'<script type="application/json" id="pb-params">{as_json(DEFAULT_PARAMS)}</script>\n'
             f"<script>{SHIM}</script>\n" + "".join(f"<script>{s}</script>\n" for s in scripts))
     head = HEAD.replace("{title}", PAGES[page]) + css + "</style>\n"
-    html = (SITE_HEAD + head + "</head>\n<body>\n" + body + "</body>\n</html>\n") if site else (head + "\n" + body)
+    if not site:
+        head = head.replace("</title>", f'</title>\n<meta name="claude:search" content="{SEARCH[page]}">', 1)
+    html = (SITE_HEAD if site else ARTIFACT_HEAD) + head + "</head>\n<body>\n" + body + "</body>\n</html>\n"
     out.write_text(html)
     print(f"wrote {out} ({len(html.encode()) / 1e3:.0f} KB)")
 
