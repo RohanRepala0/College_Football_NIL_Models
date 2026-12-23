@@ -3,7 +3,7 @@
 # the Pages workflow then rebuilds and deploys the site.
 #
 # It starts from an empty database: the CSC releases come from the archive in the repository, everything else from
-# CollegeFootballData (about 27 calls a run, well inside the free tier's monthly limit). The quality gates in
+# CollegeFootballData (about 30 calls a run, well inside the free tier's monthly limit). The quality gates in
 # `nil validate-football --gate` run before anything is committed: when one fails, the job stops, nothing is
 # committed (so the site keeps last week's numbers), and the report is kept as a workflow artifact for 30 days.
 #
@@ -79,6 +79,8 @@ jobs:
           uv run nil ratings --fresh
       - name: Transfer portal
         run: uv run nil portal --fresh
+      - name: Retention (what returning players would cost)
+        run: uv run nil retention
       - name: Page data
         run: |
           if [ -d ratings-repo/2026 ]; then export NIL_RATINGS_DIR="$PWD/ratings-repo/2026"; fi

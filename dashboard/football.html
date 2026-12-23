@@ -31,6 +31,7 @@
     <button class="pb-tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
     <button class="pb-tab" role="tab" data-tab="program" aria-selected="false">Program</button>
     <button class="pb-tab" role="tab" data-tab="portal" aria-selected="false">Portal</button>
+    <button class="pb-tab" role="tab" data-tab="retention" aria-selected="false">Retention</button>
     <button class="pb-tab" role="tab" data-tab="offer" aria-selected="false">Offer check</button>
     <button class="pb-tab" role="tab" data-tab="market" aria-selected="false">Position market</button>
     <button class="pb-tab" role="tab" data-tab="rosters" aria-selected="false">Rosters</button>
@@ -97,7 +98,7 @@
           <span><i class="pb-sw pb-sw-dash"></i>Can't be valued</span>
         </div>
         <div class="pb-chart" data-draw="pg-groups" data-source="roster_groups"></div>
-        <p>The model review can't value wide receivers or defensive backs: resampled fits often give them no rating value at all, so their on-field value is unknown, not zero. Long snappers and unlisted positions are left out of the chart.</p>
+        <p>The model review can't value wide receivers or defensive backs: resampled fits often give them no rating value at all, so their on-field value is unknown, not zero. Specialists and players without a listed position are in the table below, as one group.</p>
       </article>
       <article class="pb-card">
         <h2>The season so far</h2>
@@ -246,7 +247,75 @@
         </table>
       </div>
     </article>
-    <p class="pb-foot">Portal entries come from CollegeFootballData, which lists players who have entered or said they will; the 2027 window runs January 4 to 13, 2027. A player has moved before if a cycle since 2024 lists a transfer to the school now being left. That matters because the Protect College Sports Act, passed by Congress on December 20, 2026 and not yet signed as of December 22, allows one transfer without losing eligibility. Reporting says earlier moves are not expected to count.</p>
+    <p class="pb-foot">Portal entries come from CollegeFootballData, which lists players who have entered or said they will; the 2027 window runs January 4 to 13, 2027. A player has moved before if a cycle since 2024 lists a transfer to the school now being left. That matters because the Protect College Sports Act, passed by Congress on December 20, 2026 and not yet signed as of December 22, allows one transfer without losing eligibility. The NCAA told schools on December 22 that undergraduates will get that one transfer even if they have moved before.</p>
+  </section>
+
+  <section class="pb-page" id="retention" hidden>
+    <div class="pb-select-row">
+      <label>Program <select id="kp-team" data-draw="kp-team-select" data-source="retention_programs"></select></label>
+    </div>
+    <p class="pb-lede" data-draw="kp-lede" data-source="retention_programs">—</p>
+    <div class="pb-finds pb-finds-4" data-draw="kp-tiles" data-source="retention_programs"></div>
+    <div class="pb-grid">
+      <article class="pb-card">
+        <h2>Cost to keep, by position</h2>
+        <p>What the players who can come back would cost in revenue share at this year's A4 rates, ranked on this season's production, against the conference median.</p>
+        <div class="pb-legend">
+          <span><i class="pb-sw" data-color="0"></i>This program</span>
+          <span><i class="pb-sw pb-sw-ring"></i>Conference median</span>
+        </div>
+        <div class="pb-chart" data-draw="kp-groups" data-source="retention_groups"></div>
+        <p>The line around each blue dot is the middle 80% of estimates. A position has no dollar figure when only one or two players could come back, because the model isn't tested for single players; a second position is then left blank too, so the first can't be worked out from the total.</p>
+      </article>
+      <article class="pb-card">
+        <h2>Who can come back</h2>
+        <p>Players on this season's roster. A fifth-year player enrolled in 2023 and can play in 2027 because the NCAA's new model gives players five seasons from when they enroll, with no redshirts. Done means the five years are up.</p>
+        <div class="pb-scroll">
+          <table class="pb-table pt-tight" data-source="retention_groups" data-row-key="id">
+            <thead><tr>
+              <th data-field="group">Position</th><th class="num" data-field="players">Can return</th><th class="num" data-field="fifth_players">Fifth-year</th>
+              <th class="num" data-field="cost">Cost</th><th class="num" data-field="portal">Portal</th><th class="num" data-field="done">Done</th>
+            </tr></thead>
+            <tbody data-draw="kp-group-rows"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+    <article class="pb-card">
+      <h2>How much of it usually stays</h2>
+      <p>Last cycle, across the A4: of the market value of players with years left, the share that was on the same roster the next fall.</p>
+      <div class="pb-chart" data-draw="kp-last" data-source="retention_summary"></div>
+      <p data-draw="kp-now" data-source="retention_summary">—</p>
+    </article>
+    <article class="pb-card">
+      <h2>Every A4 program</h2>
+      <p>Leaving is the market value of players in the portal and players whose five years are up. Click a program to see it above.</p>
+      <div class="pb-filters">
+        <div class="pb-seg" role="group" aria-label="Conference">
+          <button class="kp-conf" data-conf="All" aria-pressed="true">All A4</button>
+          <button class="kp-conf" data-conf="SEC" aria-pressed="false">SEC</button>
+          <button class="kp-conf" data-conf="Big Ten" aria-pressed="false">Big Ten</button>
+          <button class="kp-conf" data-conf="Big 12" aria-pressed="false">Big 12</button>
+          <button class="kp-conf" data-conf="ACC" aria-pressed="false">ACC</button>
+        </div>
+      </div>
+      <div class="pb-scroll">
+        <table class="pb-table" data-source="retention_programs" data-row-key="id">
+          <thead><tr>
+            <th data-field="team"><button data-kp-sort="team">Program</button></th><th data-field="conference">Conference</th>
+            <th class="num" data-field="cost" aria-sort="descending"><button data-kp-sort="cost">Cost to keep</button></th>
+            <th class="num" data-field="low">Range</th>
+            <th class="num" data-field="kept_share"><button data-kp-sort="kept_share">Share of roster</button></th>
+            <th class="num" data-field="fifth_cost"><button data-kp-sort="fifth_cost">Fifth-year part</button></th>
+            <th class="num" data-field="leaving_value"><button data-kp-sort="leaving_value">Leaving</button></th>
+            <th class="num" data-field="portal"><button data-kp-sort="portal">In portal</button></th>
+            <th class="num" data-field="done"><button data-kp-sort="done">Five years up</button></th>
+          </tr></thead>
+          <tbody data-draw="kp-program-rows"></tbody>
+        </table>
+      </div>
+    </article>
+    <p class="pb-foot">Estimates, not contracts. They cover revenue share only, at calendar-2026 rates, and don't match the Rosters tab, which ranks players on last season's production. Players who will declare for the draft or stop playing are still counted until they leave the roster. Enrollment year comes from recruiting records for <b data-draw="kp-record" data-source="retention_summary" data-field="from_record">—</b> of players and from the first season on a roster for the rest, so a few junior college transfers may be counted as having a season they don't. Portal counts are players matched to a roster. The retention allowance is in the Protect College Sports Act, which Congress passed on December 20, 2026 and which was not yet signed as of December 22: up to $22.5 million a year above the revenue-share cap, across all sports, for athletes who have spent at least one full season at the school.</p>
   </section>
 
   <section class="pb-page" id="offer" hidden>
@@ -418,12 +487,13 @@
       <article class="pb-card">
         <h2>How on-field value works</h2>
         <ol class="pb-steps-plain">
-          <li><b>Score every player</b> on this season's production (usage, expected points added, tackles, sacks and the like), recruiting or transfer-portal rating, and class year.</li>
+          <li><b>Score every player</b> on this season's production (usage, expected points added, tackles, sacks and the like), recruiting or transfer-portal rating, and class year. This season class year is left out: CollegeFootballData lists nearly every A4 player as first-year.</li>
           <li><b>Turn players into position-group strength.</b> Each group has starter slots (1 QB, 1 RB, 3 WR, 1 TE, 5 OL, 4 DL, 3 LB, 4 DB, 1 K, 1 P); the next players count 30%, and only the part of a score above a national replacement level counts.</li>
           <li><b>Regress each team rating on those strengths</b> across all 138 FBS teams, with weights that can't go negative. That says how many rating points each group is worth. The player-score weights are one set, chosen by cross-validation across this season and last (each scored on its own rosters), and each rating's position values are fit on both seasons.</li>
           <li><b>Price the points</b> at the A4 market: total A4 market value divided by total A4 points, so a rating point costs about half a million dollars. One point is about 0.3 wins over a 12-game season.</li>
           <li><b>Surplus</b> is on-field value minus market value. It averages zero across the 68 programs by construction, so it ranks programs against each other.</li>
           <li><b>One program's position groups</b> (Program tab): a group's market value adds up its players' estimates, and its on-field value is its rating points at the same price, the median of the four ratings. Both are scaled by a few percent so the groups add up to the program's totals.</li>
+          <li><b>Cost to keep</b> (Retention tab) prices players who can come back at the same A4 rates, but ranks them on this season's production. Someone can come back if they enrolled in the last four classes and haven't entered the portal. Run on last cycle's rosters, that rule held: <b data-draw="kp-kept" data-source="retention_summary" data-field="last_kept_value">—</b> of the value it said could stay, outside the portal, was on the same roster the next fall.</li>
           <li><b>Expected wins</b> add up each game's chance of winning: the normal probability of the pre-game projected margin, given how far projections have missed final margins this season (a standard deviation of <b data-draw="pg-sigma" data-source="program_records">—</b> points).</li>
         </ol>
       </article>
@@ -710,7 +780,7 @@ const pgNormCdf = (z) => 0.5 * (1 + pgErf(z / Math.SQRT2));
 const pgMoney = (v) => (Math.abs(v) >= 1e5 ? fmtM(Math.abs(v)) : '$' + Math.round(Math.abs(v) / 1000) + 'k');
 const pgSigned = (v) => (v >= 0 ? '+' : '−') + pgMoney(v);
 const pgNth = (n) => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
-const PG_NOT_CHARTED = new Set(['Long Snapper', 'Position Unspecified']);
+const PG_NOT_CHARTED = new Set(['Specialists and other']);
 const PG_NOT_VALUED = new Set(['Wide Receiver', 'Defensive Back']);   // the model review: no stable rating value
 
 dash.calc('program_records', {
@@ -1036,4 +1106,126 @@ dash.draw('pt-carry', (el) => {
   });
 });
 dash.onData(() => { document.querySelectorAll('.pt-level').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.level === ptParam('ptl', 'All')))); });
+
+// ---- retention: what the players who can come back would cost
+let kpSort = 'cost', kpDir = -1;
+const kpRows = () => (rowsOf('retention_programs') || []).map((r) => ({ ...r, kept_share: r.roster_value ? r.cost / r.roster_value : null }));
+const kpOf = () => kpRows().find((r) => r.team === teamOf()) || null;
+const kpSum = () => pick('retention_summary');
+const kpDay = (s) => d3.utcFormat('%B %-d')(new Date(s + 'T00:00:00Z'));
+// a program's peers: its conference, or every A4 program for an independent
+const kpPeers = (r) => { const c = kpRows().filter((x) => x.conference === r.conference); return c.length > 1 ? [c, `in the ${r.conference}`] : [kpRows(), 'in the A4']; };
+// 1 = the most expensive; costs are rounded, so programs can tie
+const kpRank = (rows, r) => { const n = rows.filter((x) => x.cost > r.cost).length + 1, tie = rows.filter((x) => x.cost === r.cost).length > 1; return (tie ? 'tied for ' : '') + (n === 1 ? 'the highest' : `${pgNth(n)} highest`); };
+dash.draw('kp-team-select', (sel) => {
+  const rows = kpRows();
+  if (!rows.length) return;
+  sel.replaceChildren(...rows.map((r) => r.team).sort((a, b) => a.localeCompare(b)).map((t) => new Option(t, t)));
+  sel.value = teamOf();
+  sel.onchange = () => dash.setParams({ team: sel.value });
+});
+dash.draw('kp-lede', (el) => {
+  const r = kpOf(), s = kpSum();
+  if (!r || !s) { el.textContent = '—'; return; }
+  const [peers, where] = kpPeers(r);
+  el.textContent = `Keeping everyone who can come back would cost ${r.team} about ${fmtM(r.cost)} in revenue share at this year's A4 rates, ${kpRank(peers, r)} of ${peers.length} ${where}. That is ${r.players} players with a season left who weren't in the portal as of ${kpDay(s.as_of)}.` +
+    (r.fifth_cost != null ? ` ${fmtM(r.fifth_cost)} of it is for ${r.fifth_players} players who can use a fifth season in ${s.cycle}.` : '');
+});
+dash.draw('kp-tiles', (el) => {
+  el.replaceChildren();
+  const r = kpOf(), s = kpSum();
+  if (!r || !s) return;
+  const tile = (k, v, p) => {
+    const a = document.createElement('article'); a.className = 'pb-find';
+    const kk = document.createElement('span'); kk.className = 'pb-find-k'; kk.textContent = k;
+    const vv = document.createElement('span'); vv.className = 'pb-find-v'; vv.textContent = v;
+    const pp = document.createElement('p'); pp.textContent = p;
+    a.append(kk, vv, pp); el.append(a);
+  };
+  const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
+  tile('Cost to keep', fmtM(r.cost), `${fmtM(r.low)} to ${fmtM(r.high)}. The A4 median is ${fmtM(s.median_cost)}.`);
+  tile('Fifth-year players', r.fifth_cost == null ? '—' : fmtM(r.fifth_cost), `for ${n(r.fifth_players, 'player', 'players')} who enrolled in ${s.cycle - 4}. Each can also turn pro or finish school, so this is the least certain part.`);
+  tile('Leaving', r.leaving_value == null ? '—' : fmtM(r.leaving_value), `of market value: ${n(r.portal, 'player', 'players')} in the portal and ${r.done} whose five years are up.`);
+  tile('Against the new allowance', pct0(r.cost / s.fund), `of the ${fmtM(s.fund)} a year the bill would let a school spend above the cap to keep players. That allowance covers every sport.`);
+});
+const kpGroupRows = () => (rowsOf('retention_groups') || []).filter((g) => g.team === teamOf()).sort((a, b) => orderBy([...POS_ORDER, 'Specialists and other'])(a.group, b.group));
+dash.draw('kp-groups', (el) => {
+  el.replaceChildren();
+  const all = rowsOf('retention_groups'), r0 = kpOf();
+  if (!all || !r0) return;
+  const conf = all.filter((g) => g.conference === r0.conference), peers = new Set(conf.map((g) => g.team)).size > 1 ? conf : all;
+  const rows = kpGroupRows().map((g) => ({ ...g, mid: d3.median(peers.filter((x) => x.group === g.group && x.cost != null), (x) => x.cost) }));
+  const W = Math.max(260, el.clientWidth), rowH = 32, mt = 4, mb = 26, H = mt + rows.length * rowH + mb;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('role', 'img').attr('aria-label', `Cost to keep returning players by position, ${teamOf()} against the conference median`);
+  const ml = measure(svg, rows.map((r) => r.group)) + 14, mr = 14;
+  const x = d3.scaleLinear([0, d3.max(rows, (r) => Math.max(r.high || 0, r.mid || 0)) * 1.04], [ml, W - mr]).nice(), xt = x.ticks(W < 420 ? 3 : 5);
+  svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'pb-gridline')
+    .attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', mt).attr('y2', H - mb);
+  svg.append('g').attr('class', 'pb-axis').selectAll('text').data(xt).join('text')
+    .attr('x', (v) => x(v)).attr('y', H - 8).attr('text-anchor', 'middle').text((v) => (v === 0 ? '$0' : fmtAxis(v)));
+  const t = tip(el), c = dash.colors[0];
+  rows.forEach((r, i) => {
+    const cy = mt + i * rowH + rowH / 2;
+    svg.append('text').attr('class', 'pb-lab').attr('x', ml - 12).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(r.group);
+    if (r.cost != null) svg.append('line').attr('x1', x(r.low)).attr('x2', x(r.high)).attr('y1', cy).attr('y2', cy).attr('stroke', c).attr('stroke-opacity', 0.35).attr('stroke-width', 6).attr('stroke-linecap', 'round');
+    if (r.mid != null) svg.append('circle').attr('cx', x(r.mid)).attr('cy', cy).attr('r', 4.5).attr('fill', 'var(--color-panel)').attr('stroke', 'var(--color-fg-muted)').attr('stroke-width', 1.5);
+    if (r.cost != null) svg.append('circle').attr('cx', x(r.cost)).attr('cy', cy).attr('r', 5).attr('fill', c).attr('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    svg.append('rect').attr('x', 0).attr('y', cy - rowH / 2).attr('width', W).attr('height', rowH).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        tipLines(t, `${teamOf()} · ${r.group}`, [
+          [c, r.cost == null ? `${r.players} could come back, cost not shown` : `${pgMoney(r.cost)} for ${r.players} players (${pgMoney(r.low)} to ${pgMoney(r.high)})`],
+          [null, `Median: ${r.mid == null ? '—' : pgMoney(r.mid)}`]]);
+        place(el, t, x(r.cost ?? r.mid ?? 0), d3.pointer(ev)[1]);
+      })
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+});
+dash.draw('kp-group-rows', (tb) => {
+  tb.replaceChildren();
+  for (const r of kpGroupRows()) ptCells(tb, r.id, [[r.group], [r.players, 'num'], [r.fifth_players, 'num'], [r.cost == null ? '—' : pgMoney(r.cost), 'num'], [r.portal, 'num'], [r.done, 'num']]);
+});
+dash.draw('kp-last', (el) => {
+  el.replaceChildren();
+  const s = kpSum();
+  if (!s) return;
+  const parts = [['Stayed', s.last_stayed_value, dash.colors[0]], ['Left through the portal', s.last_portal_value, dash.colors[3]], ['Left another way, such as the draft', s.last_other_value, 'var(--cds-chart-muted)']];
+  const W = Math.max(260, el.clientWidth), small = W < 560, H = small ? 28 + 22 * parts.length + 4 : 58;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('role', 'img').attr('aria-label', parts.map(([k, v]) => `${k}: ${pct0(v)}`).join(', '));
+  const x = d3.scaleLinear([0, d3.sum(parts, (p) => p[1])], [0, W]);
+  let at = 0;
+  parts.forEach(([k, v, c], i) => {
+    svg.append('rect').attr('x', x(at)).attr('y', 2).attr('width', Math.max(1, x(at + v) - x(at) - 2)).attr('height', 20).attr('rx', 3).attr('fill', c);
+    if (small) {
+      svg.append('rect').attr('x', 0).attr('y', 34 + 22 * i).attr('width', 10).attr('height', 10).attr('rx', 2).attr('fill', c);
+      svg.append('text').attr('class', 'pb-lab-strong').attr('x', 16).attr('y', 43 + 22 * i).text(`${pct0(v)} ${k.toLowerCase()}`);
+    } else {
+      const last = i === parts.length - 1;
+      svg.append('text').attr('class', 'pb-lab-strong').attr('x', last ? W : x(at)).attr('text-anchor', last ? 'end' : 'start').attr('y', 42).text(`${pct0(v)} ${k.toLowerCase()}`);
+    }
+    at += v;
+  });
+});
+dash.draw('kp-now', (el) => {
+  const s = kpSum();
+  if (!s) { el.textContent = '—'; return; }
+  el.textContent = `This cycle, ${pct0(s.portal_now)} of that value was in the portal as of ${kpDay(s.as_of)}, before the window opens on January 4. If this cycle goes like the last one, about ${pct0(s.last_stayed_value)} of what could come back across the A4 will still be there in the fall.`;
+});
+fill('kp-kept', () => { const s = kpSum(); return s && pct0(s.last_kept_value); });
+fill('kp-record', () => { const s = kpSum(); return s && pct0(s.from_record); });
+document.querySelectorAll('.kp-conf').forEach((b) => b.addEventListener('click', () => dash.setParams({ kpc: b.dataset.conf })));
+dash.onData(() => { document.querySelectorAll('.kp-conf').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.conf === ptParam('kpc', 'All')))); });
+ptSortable('kp-sort', () => [kpSort, kpDir], (k, d) => { kpSort = k; kpDir = d; });
+dash.draw('kp-program-rows', (tb) => {
+  tb.replaceChildren();
+  const cf = ptParam('kpc', 'All');
+  for (const r of kpRows().filter((x) => cf === 'All' || x.conference === cf).sort((a, b) => ptCompare(kpSort, kpDir)(a, b) || a.team.localeCompare(b.team))) {
+    const tr = ptCells(tb, r.id, [[r.team], [r.conference], [fmtM(r.cost), 'num'], [`${fmtM(r.low)} to ${fmtM(r.high)}`, 'num'], [ptPct(r.kept_share), 'num'],
+      [r.fifth_cost == null ? '—' : fmtM(r.fifth_cost), 'num'], [r.leaving_value == null ? '—' : fmtM(r.leaving_value), 'num'], [r.portal, 'num'], [r.done, 'num']]);
+    if (r.team === teamOf()) tr.className = 'pb-row-on';
+    tr.style.cursor = 'pointer';
+    tr.addEventListener('click', () => { dash.setParams({ team: r.team }); document.getElementById('kp-team').scrollIntoView({ block: 'center' }); });
+  }
+});
 </script>

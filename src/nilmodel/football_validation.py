@@ -265,7 +265,7 @@ def run(con: duckdb.DuckDBPyConnection, boots: int = 200, perms: int = 20) -> di
     df = con.execute("SELECT * FROM csc_latest").df()
     return {"benchmark": benchmark_accuracy(df), "tails": tail_sensitivity(df), "market": market_sensitivity(con, df),
             "surplus": surplus_tests(con, df, boots=boots, perms=perms), "season": out_of_season(con),
-            "premise": market_premise(con), "quality": data_quality(con, df), **_portal(con)}
+            "premise": market_premise(con), "quality": data_quality(con, df), **_portal(con), **_retention(con)}
 
 
 def _portal(con: duckdb.DuckDBPyConnection) -> dict:
@@ -274,6 +274,13 @@ def _portal(con: duckdb.DuckDBPyConnection) -> dict:
 
     have = {r[0] for r in con.execute("SELECT table_name FROM information_schema.tables").fetchall()}
     return {"portal": portal.quality(con)} if {"cfbd_portal_next", "cfbd_portal_past", "cfbd_roster_2025"} <= have else {}
+
+
+def _retention(con: duckdb.DuckDBPyConnection) -> dict:
+    """The retention view's rule for who can come back, run on last cycle's rosters."""
+    from . import retention
+
+    return {"retention": retention.check(con)} if retention.ready(con) else {}
 
 
 def to_json(result: dict) -> dict:
@@ -410,6 +417,11 @@ def verdicts(result: dict) -> pd.DataFrame:
                          f"{p['matched']:.0%} of entries match a roster, and production repeats: {p['stayed_again']:.0%} of "
                          "top-third producers who stayed put were top third again, where noise would give a third. It is "
                          "not adjusted for opponents, and offensive linemen have none."))
+    if k := result.get("retention"):
+        rows.insert(-1, ("Retention: what returning players cost", "caution",
+                         f"The rule for who can come back held last cycle: of players with years left who stayed out of the portal, "
+                         f"{k['kept_value']:.0%} of market value was on the same roster the next fall. It can't see draft entries, and "
+                         f"{k['portal_value']:.0%} of the value that could return left through the portal."))
     return pd.DataFrame(rows, columns=["output", "status", "evidence"])
 
 

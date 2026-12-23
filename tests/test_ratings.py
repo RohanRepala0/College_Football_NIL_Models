@@ -57,9 +57,9 @@ def test_pooled_fit_ignores_season_baselines_and_groups_folds_by_program():
 
 
 def test_group_values_add_up_to_team_totals():
-    a4 = pd.DataFrame({"id": [1, 2, 3, 4, 5], "team": ["A", "A", "A", "B", "B"], "conference": ["X"] * 5,
-                       "group": ["Quarterback", "Wide Receiver", "Long Snapper", "Quarterback", "Wide Receiver"]})
-    per_player = pd.Series([3.0, 1.0, 0.5, 2.0, 2.0], index=[1, 2, 3, 4, 5])
+    a4 = pd.DataFrame({"id": [1, 2, 3, 6, 4, 5], "team": ["A", "A", "A", "A", "B", "B"], "conference": ["X"] * 6,
+                       "group": ["Quarterback", "Wide Receiver", "Long Snapper", "Kicker", "Quarterback", "Wide Receiver"]})
+    per_player = pd.Series([3.0, 1.0, 0.5, 0.5, 2.0, 2.0], index=[1, 2, 3, 6, 4, 5])
     idx = pd.MultiIndex.from_tuples([("A", "Quarterback"), ("A", "Wide Receiver"), ("B", "Quarterback"), ("B", "Wide Receiver")],
                                     names=["team", "group"])
     by_group = {"sp": pd.Series([6.0, 1.0, 2.0, 1.0], index=idx), "fpi": pd.Series([4.0, 0.0, 3.0, 2.0], index=idx),
@@ -67,7 +67,8 @@ def test_group_values_add_up_to_team_totals():
     g = rt.group_values(a4, per_player, by_group, pd.Series({"A": 5.0, "B": 3.0}), pd.Series({"A": 6.0, "B": 4.0}))
     t = g.groupby("team")[["market", "on_field", "surplus"]].sum()
     assert np.allclose(t.market, [5.0, 3.0]) and np.allclose(t.on_field, [6.0, 4.0]) and np.allclose(t.surplus, [1.0, 1.0])
-    snap = g[(g.team == "A") & (g.group == "Long Snapper")].iloc[0]
-    assert snap.on_field == 0 and pd.isna(snap.unit)
+    other = g[(g.team == "A") & (g.group == "Specialists and other")].iloc[0]      # never one kicker's own figure
+    assert other.players == 2 and other.unit == "special_teams" and np.isclose(other.market, 1.0)
+    assert not set(g.group) & {"Long Snapper", "Kicker"}
     qb = g[(g.team == "A") & (g.group == "Quarterback")].iloc[0]
     assert qb.on_field_low <= qb.on_field <= qb.on_field_high

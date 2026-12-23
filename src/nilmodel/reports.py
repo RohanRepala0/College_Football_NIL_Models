@@ -382,6 +382,8 @@ def rosters_report(con, season: int, table: pd.DataFrame, players: pd.DataFrame,
         f"recruiting or portal rating {pl.WEIGHTS['rating']:.0%}, class year {pl.WEIGHTS['experience']:.0%}. "
         f"Groups without individual production (linemen on offense, specialists) use rating "
         f"{pl.WEIGHTS_NO_PRODUCTION['rating']:.0%} and class year {pl.WEIGHTS_NO_PRODUCTION['experience']:.0%}. "
+        + ("Class year is left out this season: CollegeFootballData lists nearly every A4 player as first-year. "
+           if players.experience.isna().all() else "") +
         "These weights are a stated prior. A missing rating counts as the group's 10th percentile; no production "
         f"last season counts as the group's lowest. Ranks are treated as tracking pay at {pl.RANK_CORR}, inside "
         "the simulation's 0.43 to 0.66 range, and that uncertainty gives each program's range.\n",

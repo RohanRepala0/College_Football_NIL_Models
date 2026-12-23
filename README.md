@@ -42,7 +42,8 @@ The two reports are never compared or combined.
 - [Football Roster Market](https://claude.ai/artifact/9v4QgdKc6xqCNpqV6FuWuB), for NIL analysts and roster managers: an
   overview of the A4 football market, one program's season, the transfer portal (who has entered, what each produced,
   what the position pays, and how last cycle's moves turned out; `nil portal`; the public site shows it by position and
-  program only, without the list of players), an offer check, pay by position, each A4 roster's market value against its
+  program only, without the list of players), what each program would pay at market rates to keep the players who can come
+  back (`nil retention`), an offer check, pay by position, each A4 roster's market value against its
   on-field value under SP+, ESPN FPI, SRS and Elo (median and range; `nil ratings`), and expectations: SP+ and
   BCF Toys FEI pre-game projections (from CollegeFootballRatings2026's weekly files) against results, with a
   week-by-week walk through the season. The page has no betting content (no lines, picks or units), so it suits
@@ -56,7 +57,7 @@ The two reports are never compared or combined.
   check, football and basketball markets, every published cohort, and the method. `python dashboard/build_html.py OUT.html`
 
 `.github/workflows/football-weekly.yml` (Mondays, and daily January 1 to 20 for the transfer portal) runs the football refresh from an empty database: CSC
-releases from the archive, `nil players`, `nil surplus`, `nil ratings` and `nil portal` (about 27 CollegeFootballData calls),
+releases from the archive, `nil players`, `nil surplus`, `nil ratings`, `nil portal` and `nil retention` (about 30 CollegeFootballData calls),
 `nil dashboard-data`, then `nil validate-football --gate --snapshot`, which stops the job before anything is
 committed when a quality gate fails, and saves the week's outputs under `data/players/history/`. The Pages workflow
 then rebuilds and deploys the site. It needs the `CFBD_API_KEY` repository secret, and `RATINGS_REPO_TOKEN` for the pre-game
@@ -89,6 +90,7 @@ nil simulate                     # test the estimation methods on synthetic mark
 nil players                      # CFBD rosters, recruiting, portal, production; A4 roster market values (needs CFBD_API_KEY in .env)
 nil portal --fresh               # transfer portal entries, production and last cycle's outcomes (needs CFBD_API_KEY);
                                  # named players go to data/private/, which git ignores
+nil retention                    # cost of keeping each A4 program's returning players (after `nil ratings` and `nil portal`)
 nil dashboard-data               # rewrite data/dashboard/*.json for the dashboard
 nil status
 ```

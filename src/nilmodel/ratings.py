@@ -366,21 +366,19 @@ def group_values(a4: pd.DataFrame, per_player: pd.Series, by_group: dict[str, pd
     """Each A4 program's position groups: players, market value (its players' mean estimates) and on-field value
     under each published rating (the group's rating points at that rating's price per point), with their median
     and range. A team's medians are not the sums of its groups' medians, so both columns are scaled to add up to
-    the team's own market and on-field values (a few percent); the range keeps the same scale. Groups the unit
-    model doesn't value (long snappers, unspecified) get no on-field value."""
-    p = a4.assign(market=per_player.reindex(a4.id).to_numpy())
+    the team's own market and on-field values (a few percent); the range keeps the same scale. Kickers, punters,
+    long snappers and players without a position are one group, so that no figure is a single player's."""
+    p = a4.assign(market=per_player.reindex(a4.id).to_numpy(), group=a4.group.replace(pl.POOLED))
     g = p.groupby(["team", "group"]).agg(conference=("conference", "first"), players=("id", "size"), market=("market", "sum"))
-    on = pd.DataFrame({src: v for src, v in by_group.items()}).reindex(g.index)
-    valued = g.index.get_level_values("group").isin(list(SLOTS))
-    on.loc[valued] = on.loc[valued].fillna(0.0)
-    on = on.fillna(0.0)
+    on = pd.DataFrame({src: v.rename(index=pl.POOLED, level="group").groupby(level=["team", "group"]).sum()
+                       for src, v in by_group.items()}).reindex(g.index).fillna(0.0)
     team = g.index.get_level_values("team")
     g["market"] *= (team_market / g.market.groupby(level="team").sum()).reindex(team).to_numpy()
     mid = on.median(axis=1)
     k = (team_on_field / mid.groupby(level="team").sum()).reindex(team).to_numpy()
     g["on_field"], g["on_field_low"], g["on_field_high"] = mid * k, on.min(axis=1) * k, on.max(axis=1) * k
     g["surplus"] = g.on_field - g.market
-    g["unit"] = [next((u for u, slots in su.UNITS.items() if grp in slots), None) for grp in g.index.get_level_values("group")]
+    g["unit"] = [next((u for u, slots in su.UNITS.items() if grp in {pl.POOLED.get(s, s) for s in slots}), None) for grp in g.index.get_level_values("group")]
     return g.reset_index()
 
 

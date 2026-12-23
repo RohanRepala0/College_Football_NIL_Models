@@ -1,0 +1,126 @@
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from nilmodel import config
+from nilmodel import players as pl
+from nilmodel import retention as kp
+
+
+def _roster(rows, year=1):
+    return pd.DataFrame([{"id": i, "firstName": f, "lastName": n, "team": t, "position": p, "year": year, "recruitIds": r}
+                         for i, f, n, t, p, r in rows])
+
+
+def _entry(first, last, origin, destination=None, season=2027, eligibility="Immediate"):
+    return {"season": season, "firstName": first, "lastName": last, "position": "WR", "origin": origin, "destination": destination,
+            "transferDate": f"{season - 1}-12-10T00:00:00.000Z", "rating": None, "stars": 3, "eligibility": eligibility}
+
+
+def _name(k):
+    return "Wide" + "abcdefghijklmnopqrst"[k]
+
+
+@pytest.fixture
+def season(con, monkeypatch):
+    """Two SEC programs with ten receivers each; one record or first season per player decides who can come back."""
+    pl._store(con, "cfbd_teams", pd.DataFrame({"school": ["LSU", "Texas", "Ohio"], "conference": ["SEC", "SEC", "Mid-American"]}))
+    year = {k: 2024 for k in range(20)} | {0: 2023, 1: 2023, 2: 2023, 3: 2022, 4: 2021}
+    now = [(f"w{k}", _name(k), "Receiver", "LSU" if k < 10 else "Texas", "WR", [] if k == 5 else [f"r{k}"]) for k in range(20)]
+    pl._store(con, "cfbd_roster", _roster(now))
+    # last season: w10 to w12 were at LSU and moved, x1 and x2 are gone, the rest were where they are now
+    before = [(i, f, n, "LSU" if i in ("w10", "w11", "w12") else t, p, r) for i, f, n, t, p, r in now]
+    before += [("x1", "Gone", "Pro", "LSU", "WR", ["rx1"]), ("x2", "Old", "Timer", "LSU", "WR", ["rx2"])]
+    pl._store(con, "cfbd_roster_2025", _roster(before))
+    pl._store(con, "cfbd_recruits", pd.DataFrame({"id": [f"r{k}" for k in range(20) if k != 5] + ["rx1", "rx2"], "rating": 0.9,
+                                                  "year": [year[k] for k in range(20) if k != 5] + [2023, 2021]}))
+    pl._store(con, "cfbd_recruits_2020", pd.DataFrame({"id": ["old"], "rating": [0.8], "year": [2020]}))
+    pl._store(con, "cfbd_first_seen", pd.DataFrame({"id": ["w5", "w0"], "season": [2022, 2024]}))
+    pl._store(con, "cfbd_portal", pd.DataFrame([_entry(_name(10), "Receiver", "LSU", "Texas", 2026)]))
+    for s in ("", "_2026"):
+        ids = [f"w{k}" for k in range(20)] + ([] if s else ["x1", "x2"])
+        pl._store(con, f"cfbd_usage{s}", pd.DataFrame({"id": ids, "usage.overall": np.linspace(0.3, 0.05, len(ids))}))
+        pl._store(con, f"cfbd_ppa{s}", pd.DataFrame({"id": ids, "totalPPA.all": np.linspace(60, 1, len(ids))}))
+        pl._store(con, f"cfbd_stats{s}", pd.DataFrame([{"playerId": "w0", "category": "receiving", "statType": "REC", "stat": "1"},
+                                                            {"playerId": "lb", "category": "defensive", "statType": "TOT", "stat": "9"}]))
+    pl._store(con, "cfbd_portal_past", pd.DataFrame([_entry(_name(k), "Receiver", "LSU", "Texas", 2026) for k in (10, 11, 12)]))
+    pl._store(con, "cfbd_portal_next", pd.DataFrame([
+        _entry(_name(6), "Receiver Jr.", "LSU"), _entry(_name(7), "Receiver", "LSU", eligibility="Withdrawn"),
+        _entry(_name(3), "Receiver", "LSU")]))
+    monkeypatch.setattr(kp, "_pay", lambda con, p: np.vstack([np.full(len(p), v) for v in (50_000.0, 100_000.0, 150_000.0)]))
+    return con
+
+
+def test_who_can_come_back(season):
+    p = kp.players(season).set_index("id")
+    assert p.loc["w0", "status"] == "back" and p.loc["w0", "fifth"]          # the 2023 record beats a later first sighting
+    assert p.loc["w8", "status"] == "back" and not p.loc["w8", "fifth"]
+    assert p.loc["w4", "status"] == "done"                                   # five years up
+    assert p.loc["w5", "status"] == "done" and not p.loc["w5", "from_record"]  # no record: first seen on a 2022 roster
+    assert p.loc["w6", "status"] == "portal" and p.loc["w7", "status"] == "back"      # withdrew, so still on the team
+    assert p.loc["w3", "status"] == "portal"                                 # in the portal, whatever his year
+
+
+def test_program_and_position_costs(season):
+    t = kp.tables(season)
+    lsu = next(r for r in t["retention_programs"] if r["team"] == "LSU")
+    assert (lsu["players"], lsu["fifth_players"], lsu["portal"], lsu["done"]) == (6, 3, 2, 2)
+    assert lsu["cost"] == 600_000 and lsu["fifth_cost"] == 300_000 and lsu["leaving_value"] == 400_000
+    assert lsu["roster_value"] == lsu["cost"] + lsu["leaving_value"] and lsu["low"] < lsu["cost"] < lsu["high"]
+    s = t["retention_summary"][0]
+    assert s["programs"] == 2 and s["as_of"] == "2026-12-10" and s["fund"] == 22_500_000
+
+
+def test_no_dollar_figure_for_one_or_two_players(season):
+    season.execute("UPDATE cfbd_roster SET position = 'QB' WHERE id IN ('w8', 'w9')")
+    t = kp.tables(season)
+    qb = next(r for r in t["retention_groups"] if r["id"] == "LSU|Quarterback")
+    assert qb["players"] == 2 and qb["cost"] is None and qb["low"] is None
+    wr = next(r for r in t["retention_groups"] if r["id"] == "LSU|Wide Receiver")
+    assert wr["players"] == 4 and wr["cost"] is None                         # or the program total would give the quarterbacks away
+    names = {_name(k) for k in range(20)}
+    text = json.dumps(t)
+    assert not any(n in text for n in names) and '"w0"' not in text          # totals only, never a player
+
+
+def test_check_scores_the_rule_on_last_cycle(season):
+    c = kp.check(season)
+    # last season at LSU with years left: w0 w1 w2 w6 w7 w8 w9 stayed, w10 w11 w12 left by the portal, x1 is gone
+    assert c["portal_value"] == pytest.approx(3 / 18) and c["kept_value"] == pytest.approx(14 / 15)
+    assert c["portal_value"] + c["stayed_value"] + c["other_value"] == pytest.approx(1)
+
+
+def test_a_default_class_year_is_ignored(season):
+    """When nearly every roster row says first-year, one stray fourth-year must not outrank his whole position."""
+    for k in range(30):
+        season.execute("INSERT INTO cfbd_roster SELECT 'z' || ?, firstName, lastName || ?, team, position, year, recruitIds FROM cfbd_roster WHERE id = 'w19'",
+                       [k, "abcdefghijklmnopqrstuvwxyzABCD"[k]])
+    season.execute("UPDATE cfbd_roster SET year = 4 WHERE id = 'w19'")
+    f = pl.base_frame(season, "a4", usage="cfbd_usage_2026", ppa="cfbd_ppa_2026", stats="cfbd_stats_2026")
+    assert f.experience.isna().all() and (f.experience_z == 0).all()
+
+
+
+def test_a_withheld_position_takes_a_second_one_with_it():
+    g = lambda name, n, cost: {"group": name, "players": n, "cost": cost, "low": cost, "high": cost}      # noqa: E731
+    rows = [g("Quarterback", 1, None), g("Running Back", 5, 700_000), g("Tight End", 4, 600_000), g(pl.OTHER, 6, 100_000)]
+    kp._protect(rows)
+    assert [r["cost"] for r in rows] == [None, 700_000, None, 100_000]
+    full = [g("Quarterback", 3, 900_000), g("Tight End", 4, 600_000)]
+    kp._protect(full)
+    assert all(r["cost"] for r in full)
+
+
+def test_published_files_never_price_one_or_two_players():
+    root = config.DATA_DIR / "dashboard"
+    programs = {r["team"]: r for r in json.loads((root / "retention_programs.json").read_text())}
+    for name, field in (("retention_groups", "cost"), ("roster_groups", "market")):
+        rows = json.loads((root / f"{name}.json").read_text())
+        assert not [r["id"] for r in rows if r[field] and r["players"] < pl.MIN_PLAYERS], name
+    hidden = {}
+    for r in json.loads((root / "retention_groups.json").read_text()):
+        if r["cost"] is None:
+            hidden.setdefault(r["team"], []).append(r["players"])
+    assert all(len(v) >= 2 and sum(v) >= pl.MIN_PLAYERS for v in hidden.values()) and len(programs) == 68

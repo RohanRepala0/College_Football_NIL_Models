@@ -22,7 +22,8 @@ PRIVATE_DATA = HERE.parent / "data" / "private"
 PRIVATE_SETS = {"portal"}
 PRIVATE_MARKS = re.compile(r"[ \t]*<!-- private -->\n?(.*?)<!-- /private -->\n?", re.S)
 DATASETS = ["cohorts", "curves", "releases", "validation", "rosters", "roster_groups", "totals", "season_games", "nil_flow",
-            "football_validation", "portal", "portal_groups", "portal_programs", "portal_carry"]
+            "football_validation", "portal", "portal_groups", "portal_programs", "portal_carry",
+            "retention_programs", "retention_groups", "retention_summary"]
 DEFAULT_PARAMS = {"cohort": "A4", "cut": "A4", "gender": "men", "nil": 40000, "position": "Linebacker",
                   "report": "revenue_share", "rs": 150000, "sport": "Football"}
 
@@ -178,13 +179,13 @@ SEARCH = {
     "index.html": "College athlete pay benchmarks for every sport, from published percentiles. Check an offer against the "
                   "market, compare positions and conferences, and browse every published group. Charts, filters and a table.",
     "football.html": "College football roster market: pay by position, what each roster costs against what it returns on the "
-                     "field, a one-program view, a transfer portal player list with filters, an offer check and results against "
+                     "field, a one-program view, a transfer portal player list with filters, what each program would pay to keep its returning players, an offer check and results against "
                      "projections. A dashboard with tabs, charts and sortable tables.",
     "football_review.html": "Model review for the football roster market: which figures are ready to use, which need caution, "
                             "the stress tests behind each verdict, and how the data refreshes.",
     "home.html": "Home page linking the college football pay and roster value pages."}
 # Data each page leaves out (the review page carries only what it shows).
-PORTAL = {"portal", "portal_groups", "portal_programs", "portal_carry"}
+PORTAL = {"portal", "portal_groups", "portal_programs", "portal_carry", "retention_programs", "retention_groups", "retention_summary"}
 PAGE_SKIP = {"index.html": {"season_games", "football_validation", "roster_groups"} | PORTAL,
              "football.html": {"football_validation", "nil_flow"},
              "football_review.html": {"cohorts", "curves", "releases", "validation", "rosters", "roster_groups", "season_games",

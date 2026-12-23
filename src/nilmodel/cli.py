@@ -248,6 +248,18 @@ def portal_cmd(cycle: int = typer.Option(2027, help="The portal cycle: the seaso
         typer.echo(f"wrote {path} ({path.stat().st_size:,} bytes)")
 
 
+@app.command("retention")
+def retention_cmd(cycle: int = typer.Option(2027, help="The season players would come back for.")):
+    """What each A4 program's returning players would cost at market rates (after `nil ratings` and `nil portal`)."""
+    from . import retention as kp
+    from .fetch import Fetcher
+
+    con = _con()
+    typer.echo(kp.pull(con, Fetcher(con, min_interval=0.5), cycle - 1))
+    for path in kp.export(con, cycle):
+        typer.echo(f"wrote {path} ({path.stat().st_size:,} bytes)")
+
+
 @app.command("dashboard-data")
 def dashboard_data():
     """Write the dashboard's data files to data/dashboard/ from the latest releases."""

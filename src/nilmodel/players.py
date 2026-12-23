@@ -41,6 +41,10 @@ DEFENSE = {"Defensive Lineman", "Linebacker", "Defensive Back"}
 WEIGHTS = {"production": 0.45, "rating": 0.35, "experience": 0.20}
 WEIGHTS_NO_PRODUCTION = {"rating": 0.60, "experience": 0.40}
 STAR_RATING = {2: 0.80, 3: 0.86, 4: 0.92, 5: 0.98}   # a rating for a transfer listed with stars only
+MIN_PLAYERS = 3     # no published dollar figure may cover fewer players than this: the model isn't tested for one player
+OTHER = "Specialists and other"      # small groups published as one
+POOLED = {"Kicker": OTHER, "Punter": OTHER, "Long Snapper": OTHER, "Position Unspecified": OTHER}
+SAME_CLASS = 0.9     # when more of a season's rosters than this share one class year, CFBD's `year` is a default, not a fact
 RANK_CORR = 0.5      # how well the features are assumed to rank pay; the simulation's weak-to-strong range is 0.43-0.66
 
 
@@ -112,6 +116,8 @@ def base_frame(con: duckdb.DuckDBPyConnection, scope: str = "a4", usage: str = "
     p["id"] = p["id"].astype(str)
     p["group"] = p.position.map(POSITION_GROUPS).fillna("Position Unspecified")
     p["experience"] = pd.to_numeric(p.year, errors="coerce").clip(1, 6)
+    if len(p) and p.experience.value_counts(normalize=True).max() > SAME_CLASS:
+        p["experience"] = np.nan        # in 2026 all but 3 A4 players read first-year; those 3 ranked first at their positions
 
     rec = pd.concat([con.execute(f"SELECT id, rating FROM {t}").df() for t in recruits], ignore_index=True)
     rating_by_id = dict(zip(rec.id.astype(str), pd.to_numeric(rec.rating, errors="coerce")))
@@ -159,7 +165,7 @@ def base_frame(con: duckdb.DuckDBPyConnection, scope: str = "a4", usage: str = "
         g["has_production"] = bool(g.production.notna().any())
         g["production_z"] = _z(g.production.fillna(g.production.min() if g.has_production.iloc[0] else 0))
         g["rating_z"] = _z(g.rating.fillna(g.rating.quantile(0.10) if g.rating.notna().any() else 0))
-        g["experience_z"] = _z(g.experience.fillna(g.experience.median()))
+        g["experience_z"] = _z(g.experience.fillna(g.experience.median())).fillna(0.0)
         parts.append(g)
     return pd.concat(parts, ignore_index=True)
 
@@ -182,6 +188,23 @@ def features(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     return out
 
 
+def pay_draws(players: pd.DataFrame, transports: dict, rho: float = RANK_CORR, draws: int = 300, seed: int = 0) -> np.ndarray:
+    """(draws, players): each player's A4 revenue share at the rank a noisy draw of his score gives him within
+    his position (the score ranks pay at about `rho`)."""
+    cohort = players.group.to_numpy()
+    scores = players.score.to_numpy(float)
+    z = np.zeros(len(scores))
+    for key in transports:
+        m = cohort == key
+        if m.sum() > 1:
+            z[m] = (scores[m] - scores[m].mean()) / (scores[m].std() or 1)
+    rng = np.random.default_rng(seed)
+    out = np.empty((draws, len(scores)))
+    for d in range(draws):
+        out[d] = ex.transport_all(rho * z + np.sqrt(1 - rho ** 2) * rng.standard_normal(len(z)), cohort, transports)
+    return out
+
+
 def roster_values(players: pd.DataFrame, transports: dict, rho: float = RANK_CORR, draws: int = 300,
                   seed: int = 0, player_stat: str = "median") -> tuple[pd.DataFrame, pd.Series]:
     """Each A4 roster's market value: the sum, over its players, of their position's A4 revenue-share
@@ -189,23 +212,12 @@ def roster_values(players: pd.DataFrame, transports: dict, rho: float = RANK_COR
     pay at about `rho`), so each draw re-ranks a noisy latent and re-totals; the team value is the
     middle draw and its range the central 80%. Returns (team table, each player's median estimate, or mean
     with `player_stat="mean"`: means add up to a team's total, medians of skewed pay don't)."""
-    cohort = players.group.to_numpy()
-    scores = players.score.to_numpy(float)
     team = players.team.to_numpy()
-    z = np.zeros(len(scores))
-    for key in transports:
-        m = cohort == key
-        if m.sum() > 1:
-            z[m] = (scores[m] - scores[m].mean()) / (scores[m].std() or 1)
-    rng = np.random.default_rng(seed)
+    pay_draw = pay_draws(players, transports, rho, draws, seed)
     teams = np.unique(team)
     idx = {t: team == t for t in teams}
     totals, top5, paid = (np.empty((draws, len(teams))) for _ in range(3))
-    pay_draws = np.empty((draws, len(scores)))
-    for d in range(draws):
-        latent = rho * z + np.sqrt(1 - rho ** 2) * rng.standard_normal(len(z))
-        pay = ex.transport_all(latent, cohort, transports)
-        pay_draws[d] = pay
+    for d, pay in enumerate(pay_draw):
         for j, t in enumerate(teams):
             v = pay[idx[t]]
             totals[d, j] = v.sum()
@@ -220,7 +232,7 @@ def roster_values(players: pd.DataFrame, transports: dict, rho: float = RANK_COR
         "paid_players": np.median(paid, axis=0),
     }).sort_values("value", ascending=False).reset_index(drop=True)
     stat = np.mean if player_stat == "mean" else np.median
-    return table, pd.Series(stat(pay_draws, axis=0), index=players.id)
+    return table, pd.Series(stat(pay_draw, axis=0), index=players.id)
 
 
 def roster_check(players: pd.DataFrame, published: pd.DataFrame) -> pd.DataFrame:
