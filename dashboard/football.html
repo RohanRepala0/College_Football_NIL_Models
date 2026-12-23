@@ -13,6 +13,11 @@
 .pb-lede { margin: 0; max-width: 72ch; font-size: var(--cds-font-size-body); line-height: 1.55; color: var(--color-fg); }
 .pb-finds-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 .pb-sw-ring { background: none; border: 1.5px solid var(--color-fg-muted); box-sizing: border-box; }
+.pt-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; color: var(--color-fg-muted); }
+.pt-level { white-space: nowrap; }
+.pt-tight th, .pt-tight td { padding-inline: 10px; }
+.pt-sw-none { background: var(--cds-chart-grid); }
+.pt-line { min-width: 17rem; white-space: normal !important; font-weight: 400 !important; color: var(--color-fg-muted) !important; }
 .pb-table tbody tr.pb-row-on td { background: var(--pb-hover); font-weight: 500; color: var(--color-fg); }
 </style>
 
@@ -25,6 +30,7 @@
   <nav class="pb-tabs" role="tablist" aria-label="Views">
     <button class="pb-tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
     <button class="pb-tab" role="tab" data-tab="program" aria-selected="false">Program</button>
+    <button class="pb-tab" role="tab" data-tab="portal" aria-selected="false">Portal</button>
     <button class="pb-tab" role="tab" data-tab="offer" aria-selected="false">Offer check</button>
     <button class="pb-tab" role="tab" data-tab="market" aria-selected="false">Position market</button>
     <button class="pb-tab" role="tab" data-tab="rosters" aria-selected="false">Rosters</button>
@@ -38,7 +44,7 @@
       <article class="pb-find">
         <span class="pb-find-k">Who gets paid</span>
         <span class="pb-find-v" data-draw="f-paid-a4" data-source="paid_share" data-field="share" data-where="key=A4|All positions">—</span>
-        <p>of A4 football players were paid revenue share in calendar 2026, <b data-draw="f-paid-a4-paid" data-source="paid_share" data-field="paid" data-where="key=A4|All positions">—</b> of <b data-draw="f-paid-a4-rostered" data-source="paid_share" data-field="rostered" data-where="key=A4|All positions">—</b>. Outside the A4 it was <b data-draw="f-paid-non" data-source="paid_share" data-field="share" data-where="key=Non-A4|All positions">—</b>. The position paid most often is <b data-draw="f-top-label" data-source="top_paid" data-field="label" data-row="0">—</b>: <b data-draw="f-top-a4" data-source="top_paid" data-field="a4_share" data-row="0">—</b> of them.</p>
+        <p>of A4 football players were paid revenue share in calendar 2026, <b data-draw="f-paid-a4-paid" data-source="paid_share" data-field="paid" data-where="key=A4|All positions">—</b> of <b data-draw="f-paid-a4-rostered" data-source="paid_share" data-field="rostered" data-where="key=A4|All positions">—</b>. In the rest of FBS it was <b data-draw="f-paid-non" data-source="paid_share" data-field="share" data-where="key=Non-A4 FBS|All positions">—</b>, and in FCS <b data-draw="f-paid-fcs" data-source="paid_share" data-field="share" data-where="key=Non-A4 FCS|All positions">—</b>. The position paid most often is <b data-draw="f-top-label" data-source="top_paid" data-field="label" data-row="0">—</b>: <b data-draw="f-top-a4" data-source="top_paid" data-field="a4_share" data-row="0">—</b> of them.</p>
         <button class="pb-go" data-go="market">Position market</button>
       </article>
       <article class="pb-find">
@@ -143,6 +149,97 @@
     </article>
   </section>
 
+  <section class="pb-page" id="portal" hidden>
+    <p class="pb-lede" data-draw="pt-lede" data-source="portal">—</p>
+    <div class="pb-finds pb-finds-4" data-draw="pt-tiles" data-source="portal_groups"></div>
+    <article class="pb-card">
+      <h2>Players in the portal</h2>
+      <p>Production is a percentile within the position, among FBS players with statistics this season: usage and expected points added on offense; tackles, sacks, tackles for loss, passes defended and interceptions on defense. It is not adjusted for opponents, so a 95th percentile in Conference USA and one in the SEC are not equal. Offensive linemen and specialists have no such statistics.</p>
+      <div class="pb-filters">
+        <label>Position <select id="pt-group" data-draw="pt-group-select" data-source="portal"></select></label>
+        <label>Leaving <select id="pt-origin" data-draw="pt-origin-select" data-source="portal"></select></label>
+        <label>Player <input id="pt-search" type="search" placeholder="Name" autocomplete="off"></label>
+        <div class="pb-seg" role="group" aria-label="Level">
+          <button class="pt-level" data-level="All" aria-pressed="true">All FBS</button>
+          <button class="pt-level" data-level="A4" aria-pressed="false">A4</button>
+          <button class="pt-level" data-level="Non-A4 FBS" aria-pressed="false">Rest of FBS</button>
+        </div>
+      </div>
+      <div class="pb-scroll">
+        <table class="pb-table" data-source="portal" data-row-key="id">
+          <thead><tr>
+            <th data-field="name"><button data-pt-sort="name">Player</button></th><th data-field="position">Pos.</th>
+            <th data-field="origin"><button data-pt-sort="origin">Leaving</button></th>
+            <th class="num" data-field="production" aria-sort="descending"><button data-pt-sort="production">Production</button></th>
+            <th data-field="line">This season</th>
+            <th class="num" data-field="stars"><button data-pt-sort="stars">Stars</button></th>
+            <th class="num" data-field="class"><button data-pt-sort="class">HS class</button></th>
+            <th data-field="moved_before">Moved before</th>
+            <th data-field="reported"><button data-pt-sort="reported">Reported</button></th><th data-field="destination">Going to</th>
+          </tr></thead>
+          <tbody data-draw="pt-rows"></tbody>
+        </table>
+      </div>
+      <p class="pt-more"><span data-draw="pt-count" data-source="portal">—</span> <button class="pb-go" id="pt-more" data-draw="pt-more" data-source="portal">Show more</button></p>
+      <p>No pay estimate is shown for any player. The model review found the pay figures hold up for whole programs, not for one player, and no contracts are public to check them against. What each position pays is below.</p>
+    </article>
+    <div class="pb-grid">
+      <article class="pb-card">
+        <h2>Does production travel?</h2>
+        <p>Of last season's top-third producers still in FBS, the share who were top third again this season: those who stayed put against those who moved up to an A4 program. A player with no statistics this season counts as no.</p>
+        <div class="pb-legend">
+          <span><i class="pb-sw pb-sw-ring"></i>Stayed at his school</span>
+          <span><i class="pb-sw" data-color="0"></i>Moved up to the A4</span>
+        </div>
+        <div class="pb-chart" data-draw="pt-carry" data-source="portal_carry"></div>
+        <p>The line around each blue dot is its 80% range. Groups are small (hover for counts), so read the pattern, not one position's exact figure.</p>
+      </article>
+      <article class="pb-card">
+        <h2>Supply and price by position</h2>
+        <p>Who is available now, and what A4 players at the position are paid in revenue share: the median and 90th percentile among paid players, calendar 2026, from the CSC.</p>
+        <div class="pb-scroll">
+          <table class="pb-table pt-tight" data-source="portal_groups" data-row-key="id">
+            <thead><tr>
+              <th data-field="group">Position</th><th class="num" data-field="entered">In portal</th><th class="num" data-field="top_third">Top third</th>
+              <th class="num" data-source="cohorts" data-field="p50">Median pay</th><th class="num" data-source="cohorts" data-field="p90">90th pay</th>
+            </tr></thead>
+            <tbody data-draw="pt-group-rows"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+    <article class="pb-card">
+      <h2>Where last cycle's entries went</h2>
+      <p>Players who entered from FBS programs for this season, leaving out those who withdrew or returned. Levels are the A4, the rest of FBS, and below FBS. The figure on the right is the share who moved up.</p>
+      <div class="pb-legend">
+        <span><i class="pb-sw" data-color="0"></i>Moved up</span>
+        <span><i class="pb-sw" data-color="2"></i>Same level</span>
+        <span><i class="pb-sw" data-color="3"></i>Moved down</span>
+        <span><i class="pb-sw pt-sw-none"></i>No school listed</span>
+      </div>
+      <div class="pb-chart" data-draw="pt-last" data-source="portal_groups"></div>
+    </article>
+    <article class="pb-card">
+      <h2>What each program is losing</h2>
+      <p>The share of this season's offense (plays used) and tackles that belongs to players now in the portal. Seniors and early draft entries are not counted. Click a program to see its players.</p>
+      <div class="pb-scroll">
+        <table class="pb-table" data-source="portal_programs" data-row-key="id">
+          <thead><tr>
+            <th data-field="team"><button data-pp-sort="team">Program</button></th><th data-field="conference">Conference</th>
+            <th class="num" data-field="out" aria-sort="descending"><button data-pp-sort="out">In portal</button></th>
+            <th class="num" data-field="out_top_third"><button data-pp-sort="out_top_third">Top third</button></th>
+            <th class="num" data-field="offense_out"><button data-pp-sort="offense_out">Offense leaving</button></th>
+            <th class="num" data-field="tackles_out"><button data-pp-sort="tackles_out">Tackles leaving</button></th>
+            <th class="num" data-field="last_out"><button data-pp-sort="last_out">Left last cycle</button></th>
+            <th class="num" data-field="last_in"><button data-pp-sort="last_in">Joined last cycle</button></th>
+          </tr></thead>
+          <tbody data-draw="pt-program-rows"></tbody>
+        </table>
+      </div>
+    </article>
+    <p class="pb-foot">Portal entries come from CollegeFootballData, which lists players who have entered or said they will; the 2027 window runs January 4 to 13, 2027. "Moved before" is the last cycle since 2024 in which the player is listed as transferring to the school he is leaving. It matters because the Protect College Sports Act, passed by Congress on December 20, 2026 and not yet signed as of December 22, allows one transfer without losing eligibility. Reporting says earlier moves are not expected to count.</p>
+  </section>
+
   <section class="pb-page" id="offer" hidden>
     <div class="pb-filters">
       <label>Position <select id="pb-position" data-draw="position-select" data-source="cohorts"></select></label>
@@ -186,7 +283,8 @@
     <div class="pb-filters">
       <div class="pb-seg" role="group" aria-label="Group">
         <button class="pb-cut" data-cut="A4" aria-pressed="true">A4 conferences</button>
-        <button class="pb-cut" data-cut="Non-A4" aria-pressed="false">Non-A4</button>
+        <button class="pb-cut" data-cut="Non-A4 FBS" aria-pressed="false">Rest of FBS</button>
+        <button class="pb-cut" data-cut="Non-A4 FCS" aria-pressed="false">FCS</button>
       </div>
     </div>
     <div class="pb-grid">
@@ -197,17 +295,18 @@
       </article>
       <article class="pb-card">
         <h2>Share of the roster paid</h2>
-        <p>Revenue share: rostered players with any payment in calendar 2026, A4 and non-A4 side by side.</p>
+        <p>Revenue share: rostered players with any payment in calendar 2026. FCS covers only the eight positions with both counts published.</p>
         <div class="pb-legend">
           <span><i class="pb-sw" data-color="0"></i>A4 conferences</span>
-          <span><i class="pb-sw" data-color="2"></i>Non-A4</span>
+          <span><i class="pb-sw" data-color="2"></i>Rest of FBS</span>
+          <span><i class="pb-sw" data-color="4"></i>FCS</span>
         </div>
         <div class="pb-chart" data-draw="paid-share" data-source="paid_share"></div>
       </article>
     </div>
     <article class="pb-card">
       <h2>NIL Go by position</h2>
-      <p>Athletes with at least one cleared deal, Jan 1 to Sep 30, 2026, at full contract value. Same marks as above, on this report's own log scale.</p>
+      <p>Athletes with at least one cleared deal, <b data-draw="nil-window" data-source="cohorts" data-field="window_label">—</b>, at full contract value. Same marks as above, on this report's own log scale.</p>
       <div class="pb-chart" data-draw="market-nil" data-source="cohorts"></div>
     </article>
   </section>
@@ -339,7 +438,7 @@
         <li>Public data ranks players only moderately well; that uncertainty is the market-value range.</li>
         <li>Defense is explained less well than offense, and kickers and punters barely move any rating.</li>
         <li>Coaching, scheme and luck that the ratings capture but player scores can't explain are not credited to anyone.</li>
-        <li>The projections stop at week 8, where the CollegeFootballRatings2026 weekly files stop; the published ratings run through the latest week.</li>
+        <li>Projections run through week <b data-draw="mv-last-week" data-source="season_games" data-field="week">—</b>, where the CollegeFootballRatings2026 weekly files stop; bowls and playoff games are not included.</li>
       </ol>
       <h3>Releases on file</h3>
       <div class="pb-scroll">
@@ -751,4 +850,179 @@ dash.draw('pg-peers', (tb) => {
     tb.append(tr);
   }
 });
+fill('mv-last-week', () => { const g = rowsOf('season_games'); return g && g.length ? String(d3.max(g, (r) => r.week)) : null; });
+
+// ---- transfer portal
+const PT_PAGE = 40;
+let ptShown = PT_PAGE, ptSort = 'production', ptDir = -1, ppSort = 'out', ppDir = -1;
+const ptParam = (k, d) => dash.params()[k] || d;
+const ptSet = (p) => { ptShown = PT_PAGE; dash.setParams(p); };
+const ptPct = (v) => (v == null ? '—' : pct0(v));
+const ptCells = (tb, key, cells) => {
+  const tr = document.createElement('tr');
+  tr.dataset.key = key;
+  for (const [text, cls] of cells) { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text == null ? '' : text; tr.append(td); }
+  tb.append(tr);
+  return tr;
+};
+const ptCompare = (k, dir) => (a, b) => {
+  const x = a[k], y = b[k];
+  if (x == null || y == null) return (x == null) - (y == null);
+  return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir;
+};
+const ptFiltered = () => {
+  const rows = rowsOf('portal');
+  if (!rows) return null;
+  const g = ptParam('ptg', 'All'), o = ptParam('pto', 'All'), lv = ptParam('ptl', 'All');
+  const q = (document.getElementById('pt-search').value || '').trim().toLowerCase();
+  return rows.filter((r) => (g === 'All' || r.group === g) && (o === 'All' || r.origin === o) && (lv === 'All' || r.level === lv)
+    && (!q || r.name.toLowerCase().includes(q))).sort((a, b) => ptCompare(ptSort, ptDir)(a, b) || ptCompare('stars', -1)(a, b) || a.name.localeCompare(b.name));
+};
+const ptSelect = (name, param, all, values) => dash.draw(name, (sel) => {
+  const rows = rowsOf('portal');
+  if (!rows) return;
+  sel.replaceChildren(new Option(all, 'All'), ...values(rows).map((v) => new Option(v, v)));
+  sel.value = ptParam(param, 'All');
+  sel.onchange = () => ptSet({ [param]: sel.value });
+});
+ptSelect('pt-group-select', 'ptg', 'All positions', (rows) => [...new Set(rows.map((r) => r.group))].sort(orderBy(POS_ORDER)));
+ptSelect('pt-origin-select', 'pto', 'Any program', (rows) => [...new Set(rows.map((r) => r.origin))].sort((a, b) => a.localeCompare(b)));
+document.getElementById('pt-search').addEventListener('input', () => ptSet({}));
+document.querySelectorAll('.pt-level').forEach((b) => b.addEventListener('click', () => ptSet({ ptl: b.dataset.level })));
+document.getElementById('pt-more').addEventListener('click', () => { ptShown += PT_PAGE; dash.setParams({}); });
+const ptSortable = (attr, get, set) => document.querySelectorAll(`[data-${attr}]`).forEach((b) => b.addEventListener('click', () => {
+  const k = b.getAttribute('data-' + attr), text = ['name', 'origin', 'team'].includes(k);
+  const [cur, dir] = get();
+  const next = cur === k ? -dir : text ? 1 : -1;
+  set(k, next);
+  document.querySelectorAll(`[data-${attr}]`).forEach((o) => { const th = o.closest('th'); if (o === b) th.setAttribute('aria-sort', next > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
+  ptSet({});
+}));
+ptSortable('pt-sort', () => [ptSort, ptDir], (k, d) => { ptSort = k; ptDir = d; });
+ptSortable('pp-sort', () => [ppSort, ppDir], (k, d) => { ppSort = k; ppDir = d; });
+
+const ptAll = () => pick('portal_groups', (r) => r.group === 'All positions');
+const ptCarryOf = (move, group = 'All positions') => pick('portal_carry', (r) => r.move === move && r.group === group);
+dash.draw('pt-lede', (el) => {
+  const rows = rowsOf('portal'), a = ptAll();
+  if (!rows || !rows.length || !a) { el.textContent = '—'; return; }
+  const asOf = d3.utcFormat('%B %-d')(new Date(d3.max(rows, (r) => r.reported) + 'T00:00:00Z'));
+  const n = d3.format(',');
+  el.textContent = `${n(a.entered)} players at FBS programs have entered the transfer portal for 2027 or said they will, ${n(a.from_a4)} of them from the A4, as of ${asOf}. ${n(a.top_third)} were top-third producers at their position this season, and ${n(rows.filter((r) => r.moved_before != null).length)} would be moving for at least the second time since 2024.`;
+});
+dash.draw('pt-tiles', (el) => {
+  el.replaceChildren();
+  const a = ptAll(), up = ptCarryOf('up'), stay = ptCarryOf('stayed'), wr = ptCarryOf('up', 'Wide Receiver'), wrS = ptCarryOf('stayed', 'Wide Receiver');
+  if (!a || !up || !stay) return;
+  const n = d3.format(',');
+  const tile = (k, v, p) => {
+    const box = document.createElement('article'); box.className = 'pb-find';
+    const kk = document.createElement('span'); kk.className = 'pb-find-k'; kk.textContent = k;
+    const vv = document.createElement('span'); vv.className = 'pb-find-v'; vv.textContent = v;
+    const pp = document.createElement('p'); pp.textContent = p;
+    box.append(kk, vv, pp); el.append(box);
+  };
+  tile('In the portal', n(a.entered), `from FBS programs, ${n(a.from_a4)} from the A4. ${n(a.entered - a.open)} ${a.entered - a.open === 1 ? 'has' : 'have'} a new school listed.`);
+  tile('Moved up, still produced', ptPct(up.share), `of top-third producers who moved up to the A4 last cycle were top third again (${up.again} of ${up.players}). Of those who stayed put, ${ptPct(stay.share)} were.`);
+  if (wr && wr.share != null && wrS) tile('Receivers moving up', ptPct(wr.share), `repeated as top-third producers (${wr.again} of ${wr.players}), against ${ptPct(wrS.share)} of receivers who stayed.`);
+  tile('No school listed', ptPct(a.last_none), `of last cycle's ${n(a.last_entered)} entries from FBS programs still have no new school in the data. ${ptPct(a.last_up)} moved up a level.`);
+});
+dash.draw('pt-rows', (tb) => {
+  tb.replaceChildren();
+  const rows = ptFiltered();
+  if (!rows) return;
+  for (const r of rows.slice(0, ptShown)) {
+    ptCells(tb, r.id, [[r.name], [r.position], [r.origin], [r.production == null ? '—' : pgNth(r.production), 'num'], [r.line || '', 'pt-line'], [r.stars, 'num'],
+      [r.class, 'num'], [r.moved_before == null ? '' : String(r.moved_before)], [r.reported ? d3.utcFormat('%b %-d')(new Date(r.reported + 'T00:00:00Z')) : ''], [r.destination || 'Open']]);
+  }
+  if (!rows.length) { const tr = ptCells(tb, 'none', [['No players match these filters.']]); tr.firstChild.colSpan = 10; }
+});
+dash.draw('pt-count', (el) => { const rows = ptFiltered(); el.textContent = rows ? `Showing ${d3.format(',')(Math.min(ptShown, rows.length))} of ${d3.format(',')(rows.length)}` : '—'; });
+dash.draw('pt-more', (el) => { const rows = ptFiltered(); el.style.display = rows && rows.length > ptShown ? '' : 'none'; });
+dash.draw('pt-group-rows', (tb) => {
+  tb.replaceChildren();
+  const rows = rowsOf('portal_groups'), coh = rowsOf('cohorts');
+  if (!rows || !coh) return;
+  for (const r of [...rows].filter((x) => x.entered).sort((a, b) => orderBy(['All positions', ...POS_ORDER])(a.group, b.group))) {
+    const c = coh.find((x) => x.report === 'revenue_share' && x.sport === 'Football' && x.cohort === 'A4' && x.population === 'paid' && x.position === r.group);
+    const none = ['Offensive Lineman', 'Kicker', 'Punter', 'Long Snapper'].includes(r.group);
+    ptCells(tb, r.id, [[r.group], [d3.format(',')(r.entered), 'num'], [none ? '—' : String(r.top_third), 'num'], [c && c.p50 != null ? fmtUsd(c.p50) : '—', 'num'], [c && c.p90 != null ? fmtUsd(c.p90) : '—', 'num']]);
+  }
+});
+dash.draw('pt-program-rows', (tb) => {
+  tb.replaceChildren();
+  const rows = rowsOf('portal_programs');
+  if (!rows) return;
+  const lv = ptParam('ptl', 'All'), on = ptParam('pto', 'All');
+  for (const r of rows.filter((x) => lv === 'All' || x.level === lv).sort((a, b) => ptCompare(ppSort, ppDir)(a, b) || ptCompare('out_top_third', -1)(a, b) || a.team.localeCompare(b.team))) {
+    const tr = ptCells(tb, r.id, [[r.team], [r.conference], [r.out, 'num'], [r.out_top_third, 'num'], [ptPct(r.offense_out), 'num'], [ptPct(r.tackles_out), 'num'], [r.last_out, 'num'], [r.last_in, 'num']]);
+    if (r.team === on) tr.className = 'pb-row-on';
+    if (r.out) {
+      tr.style.cursor = 'pointer';
+      tr.addEventListener('click', () => { ptSet({ pto: r.team, ptg: 'All', ptl: 'All' }); document.getElementById('pt-group').scrollIntoView({ block: 'center' }); });
+    }
+  }
+});
+dash.draw('pt-last', (el) => {
+  el.replaceChildren();
+  const all = rowsOf('portal_groups');
+  if (!all) return;
+  const rows = [...all].filter((r) => r.last_up != null).sort((a, b) => orderBy(['All positions', ...POS_ORDER])(a.group, b.group));
+  const parts = [['last_up', 'Moved up', dash.colors[0]], ['last_same', 'Same level', dash.colors[2]], ['last_down', 'Moved down', dash.colors[3]], ['last_none', 'No school listed', 'var(--cds-chart-grid)']];
+  const W = Math.max(260, el.clientWidth), rowH = 26, H = rows.length * rowH + 4;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('role', 'img').attr('aria-label', 'Where last cycle\'s portal entries went, by position');
+  const ml = measure(svg, rows.map((r) => r.group)) + 14, mr = 44, x = d3.scaleLinear([0, 1], [ml, W - mr]), t = tip(el);
+  rows.forEach((r, i) => {
+    const y = 2 + i * rowH, cy = y + rowH / 2;
+    svg.append('text').attr('class', r.group === 'All positions' ? 'pb-lab-strong' : 'pb-lab').attr('x', ml - 12).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(r.group);
+    let at = 0;
+    for (const [k, , c] of parts) {
+      const w = x(at + r[k]) - x(at);
+      if (w > 0.5) svg.append('rect').attr('x', x(at)).attr('y', cy - 7).attr('width', Math.max(1, w - 2)).attr('height', 14).attr('rx', 2).attr('fill', c);
+      at += r[k];
+    }
+    svg.append('text').attr('class', 'pb-lab-strong').attr('x', x(1) + 8).attr('y', cy).attr('dy', '0.32em').text(ptPct(r.last_up));
+    svg.append('rect').attr('x', 0).attr('y', y).attr('width', W).attr('height', rowH).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        tipLines(t, `${r.group} · ${d3.format(',')(r.last_entered)} entries`, parts.map(([k, name, c]) => [c, `${name}: ${ptPct(r[k])}`]));
+        place(el, t, d3.pointer(ev)[0], d3.pointer(ev)[1]);
+      })
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+});
+// The 80% range of a share: Wilson's interval.
+const ptWilson = (k, n) => { const z = 1.2816, p = k / n, d = 1 + z * z / n, m = p + z * z / (2 * n), h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)); return [(m - h) / d, (m + h) / d]; };
+dash.draw('pt-carry', (el) => {
+  el.replaceChildren();
+  const all = rowsOf('portal_carry');
+  if (!all) return;
+  const rows = ['All positions', ...POS_ORDER].map((g) => ({ group: g, stay: all.find((r) => r.move === 'stayed' && r.group === g), up: all.find((r) => r.move === 'up' && r.group === g) }))
+    .filter((r) => r.stay && r.up && r.stay.share != null && r.up.share != null);
+  if (!rows.length) return;
+  const W = Math.max(260, el.clientWidth), rowH = 32, mt = 4, mb = 26, H = mt + rows.length * rowH + mb;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('role', 'img').attr('aria-label', 'Share of top-third producers who repeated, stayed against moved up, by position');
+  const ml = measure(svg, rows.map((r) => r.group)) + 14, mr = 14;
+  const x = d3.scaleLinear([0, 1], [ml, W - mr]), xt = W < 420 ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1];
+  svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'pb-gridline')
+    .attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', mt).attr('y2', H - mb);
+  svg.append('g').attr('class', 'pb-axis').selectAll('text').data(xt).join('text')
+    .attr('x', (v) => x(v)).attr('y', H - 8).attr('text-anchor', (v) => (v === 1 ? 'end' : 'middle')).text(pct0);
+  const t = tip(el), c = dash.colors[0];
+  rows.forEach((r, i) => {
+    const cy = mt + i * rowH + rowH / 2, [lo, hi] = ptWilson(r.up.again, r.up.players);
+    svg.append('text').attr('class', i === 0 ? 'pb-lab-strong' : 'pb-lab').attr('x', ml - 12).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(r.group);
+    svg.append('line').attr('x1', x(lo)).attr('x2', x(hi)).attr('y1', cy).attr('y2', cy).attr('stroke', c).attr('stroke-opacity', 0.35).attr('stroke-width', 6).attr('stroke-linecap', 'round');
+    svg.append('circle').attr('cx', x(r.stay.share)).attr('cy', cy).attr('r', 4.5).attr('fill', 'var(--color-panel)').attr('stroke', 'var(--color-fg-muted)').attr('stroke-width', 1.5);
+    svg.append('circle').attr('cx', x(r.up.share)).attr('cy', cy).attr('r', 5).attr('fill', c).attr('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    svg.append('rect').attr('x', 0).attr('y', cy - rowH / 2).attr('width', W).attr('height', rowH).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        tipLines(t, r.group, [[c, `Moved up: ${pct0(r.up.share)} (${r.up.again} of ${r.up.players}), 80% range ${pct0(lo)} to ${pct0(hi)}`], [null, `Stayed: ${pct0(r.stay.share)} (${r.stay.again} of ${r.stay.players})`]]);
+        place(el, t, x(r.up.share), d3.pointer(ev)[1]);
+      })
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+});
+dash.onData(() => { document.querySelectorAll('.pt-level').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.level === ptParam('ptl', 'All')))); });
 </script>

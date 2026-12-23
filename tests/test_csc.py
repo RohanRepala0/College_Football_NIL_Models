@@ -109,6 +109,34 @@ def test_extract_payload_from_both_pages():
         csc.extract_payload(_page("var nothing=1;"))
 
 
+def test_december_2026_pages_split_non_a4_and_drop_the_svgs():
+    """The December 2026 release: a new variable name for NIL Go, no SVG copies, and football's Non-A4 in two."""
+    nil = copy.deepcopy(NIL)
+    bands = nil["sports"][0]["horizons"][0]["bands"]
+    bands[0]["cut"], bands[1]["cut"] = "FBS: A4", "FBS: Non-A4"
+    bands.append({"cut": "FCS: Non-A4", "rows": [{"label": "Quarterback", "count": 39, "values": [None, None, 3500.0, None, None]}]})
+    b64 = base64.b64encode(json.dumps(nil).encode()).decode()
+    report, payload = csc.extract_payload(_page(f'window.TRANSPARENCY_DATA_B64="{b64}";'))
+    qb = {c.cohort: c.values[50] for c in csc.parse_nil_go(payload)[0] if c.position == "Quarterback"}
+    assert (report, qb) == ("nil_go", {"A4": 65550.0, "Non-A4 FBS": 1570.0, "Non-A4 FCS": 3500.0})
+
+    rows = [["With $0 (n=370)", "$1,253,000", "$350,000", "$77,500", "$0", "$0"], ["Without $0 (n=263)", "$1,637,000", "$621,000", "$200,000", "$59,500", "$22,500"],
+            ["With $0 (n=326)", "$232,500", "$68,500", "$8,500", "$0", "$0"], ["Without $0 (n=188)", "$311,000", "$160,500", "$47,000", "$16,000", "$5,500"],
+            ["With $0 (n=502)", "$6,000", "$0", "$0", "$0", "$0"], ["Without $0 (n=74)", "-", "$26,000", "$15,000", "$5,000", "-"]]
+    table = {"title": "Football", "subtitle": "Quarterback", "basis": "Payments in calendar year 2026 · agreements as of November 30, 2026",
+             "groups": [{"label": g, "span": 2} for g in ("A4", "Non-A4 (FBS)", "Non-A4 (FCS)")], "columns": COLUMNS, "rows": rows}
+    rev = {"sportsData": {"mens": {"Football": {"Quarterback": {"combined": "qb.svg"}}}}, "tablesData": {"qb.svg": table}}
+    js = "".join(f"const {k}={json.dumps(v)};" for k, v in rev.items())
+    assert csc.extract_payload(_page(js)) == ("revenue_share", rev)
+    cohorts, issues = csc.parse_revenue_share(rev)
+    paid = {c.cohort: (c.n, c.values[50], c.as_of) for c in cohorts if c.population == "paid"}
+    assert issues == []
+    assert paid == {"A4": (263, 200000.0, date(2026, 11, 30)), "Non-A4 FBS": (188, 47000.0, date(2026, 11, 30)),
+                    "Non-A4 FCS": (74, 15000.0, date(2026, 11, 30))}
+    df = csc.to_frame(cohorts, "x")
+    assert dict(df[["cohort", "a4"]].drop_duplicates().itertuples(index=False, name=None)) == {"A4": True, "Non-A4 FBS": False, "Non-A4 FCS": False}
+
+
 def test_parse_nil_go():
     cohorts, issues = csc.parse_nil_go(NIL)
     by = {(c.sport, c.position, c.cohort): c for c in cohorts}
@@ -241,3 +269,13 @@ def test_first_real_release(con, tmp_path):
     assert cell("revenue_share", "Baseball", "All Positions", "Non-A4", "paid") == 747      # the one-row group
     assert cell("nil_go", "Football", "Quarterback", "A4", "deal_holders") == 194
     assert cell("nil_go", "Basketball", "All Positions", "SEC", "deal_holders") == 155
+
+
+def test_every_archived_release_parses_and_passes_its_checks(con):
+    """The live archive, newest releases included, whatever the CSC has changed since."""
+    from conftest import LIVE_ARCHIVE
+
+    results = csc.ingest_archive(con, LIVE_ARCHIVE)
+    assert results and all(r["cohorts"] >= 100 for r in results)
+    assert [i for r in results for i in r["issues"] if i["severity"] == "error"] == []
+    assert [i for i in csc.check(con.execute("SELECT * FROM csc_latest").df()) if i["severity"] == "error"] == []

@@ -40,7 +40,8 @@ The two reports are never compared or combined.
 `dashboard/build_html.py` from `dashboard/*.html` and `data/dashboard/*.json` (`nil dashboard-data` rewrites the data).
 
 - [Football Roster Market](https://claude.ai/artifact/9v4QgdKc6xqCNpqV6FuWuB), for NIL analysts and roster managers: an
-  overview of the A4 football market, an offer check, pay by position, each A4 roster's market value against its
+  overview of the A4 football market, one program's season, the transfer portal (who has entered, what each produced,
+  what the position pays, and how last cycle's moves turned out; `nil portal`), an offer check, pay by position, each A4 roster's market value against its
   on-field value under SP+, ESPN FPI, SRS and Elo (median and range; `nil ratings`), and expectations: SP+ and
   BCF Toys FEI pre-game projections (from CollegeFootballRatings2026's weekly files) against results, with a
   week-by-week walk through the season. The page has no betting content (no lines, picks or units), so it suits
@@ -53,8 +54,8 @@ The two reports are never compared or combined.
 - [College Athlete Pay Benchmarks](https://claude.ai/artifact/HddyzuWahnocHREU1FsbXD), every sport: findings, an offer
   check, football and basketball markets, every published cohort, and the method. `python dashboard/build_html.py OUT.html`
 
-Weekly, `.github/workflows/football-weekly.yml` (Mondays) runs the football refresh from an empty database: CSC
-releases from the archive, `nil players`, `nil surplus` and `nil ratings` (about 23 CollegeFootballData calls),
+`.github/workflows/football-weekly.yml` (Mondays, and daily January 1 to 20 for the transfer portal) runs the football refresh from an empty database: CSC
+releases from the archive, `nil players`, `nil surplus`, `nil ratings` and `nil portal` (about 27 CollegeFootballData calls),
 `nil dashboard-data`, then `nil validate-football --gate --snapshot`, which stops the job before anything is
 committed when a quality gate fails, and saves the week's outputs under `data/players/history/`. The Pages workflow
 then rebuilds and deploys the site. It needs the `CFBD_API_KEY` repository secret, and `RATINGS_REPO_TOKEN` for the pre-game
@@ -85,11 +86,12 @@ nil triangulate                  # floors and calibrated tails for football tota
 nil claims my_claims.csv         # credibility of reported deals (columns: data/claims/template.csv)
 nil simulate                     # test the estimation methods on synthetic markets (about 2 minutes)
 nil players                      # CFBD rosters, recruiting, portal, production; A4 roster market values (needs CFBD_API_KEY in .env)
+nil portal --fresh               # transfer portal entries, production and last cycle's outcomes (needs CFBD_API_KEY)
 nil dashboard-data               # rewrite data/dashboard/*.json for the dashboard
 nil status
 ```
 
-`--cohort` is `A4` or `Non-A4`, or `ACC`, `Big Ten`, `Big 12` or `SEC` for basketball. `--gender men|women`
+`--cohort` is `A4`, `Non-A4 FBS` or `Non-A4 FCS` for football (`A4` or `Non-A4` for other sports), or `ACC`, `Big Ten`, `Big 12` or `SEC` for basketball. `--gender men|women`
 is needed where a sport has both.
 
 ## Files

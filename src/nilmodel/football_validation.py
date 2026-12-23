@@ -265,7 +265,15 @@ def run(con: duckdb.DuckDBPyConnection, boots: int = 200, perms: int = 20) -> di
     df = con.execute("SELECT * FROM csc_latest").df()
     return {"benchmark": benchmark_accuracy(df), "tails": tail_sensitivity(df), "market": market_sensitivity(con, df),
             "surplus": surplus_tests(con, df, boots=boots, perms=perms), "season": out_of_season(con),
-            "premise": market_premise(con), "quality": data_quality(con, df)}
+            "premise": market_premise(con), "quality": data_quality(con, df), **_portal(con)}
+
+
+def _portal(con: duckdb.DuckDBPyConnection) -> dict:
+    """The portal view's checks, once `nil portal` has pulled the cycle."""
+    from . import portal
+
+    have = {r[0] for r in con.execute("SELECT table_name FROM information_schema.tables").fetchall()}
+    return {"portal": portal.quality(con)} if {"cfbd_portal_next", "cfbd_portal_past", "cfbd_roster_2025"} <= have else {}
 
 
 def to_json(result: dict) -> dict:
@@ -397,6 +405,11 @@ def verdicts(result: dict) -> pd.DataFrame:
         ("Individual player values", "not ready",
          "No individual contracts exist to test against, so only program totals are shown."),
     ]
+    if p := result.get("portal"):
+        rows.insert(-1, ("Transfer portal: player production", "caution",
+                         f"{p['matched']:.0%} of entries match a roster, and production repeats: {p['stayed_again']:.0%} of "
+                         "top-third producers who stayed put were top third again, where noise would give a third. It is "
+                         "not adjusted for opponents, and offensive linemen have none."))
     return pd.DataFrame(rows, columns=["output", "status", "evidence"])
 
 

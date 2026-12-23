@@ -55,3 +55,12 @@ def test_nil_go_cleared_prorates_a_straddling_period(tmp_path):
     total, note = tri.nil_go_cleared(date(2026, 1, 1), date(2026, 9, 30), csv)
     assert total == pytest.approx(227.25e6 + 192.62e6 * 30 / 61)
     assert "30 of the 61 days" in note
+
+
+def test_nil_go_cleared_extends_past_the_last_published_period(tmp_path):
+    csv = tmp_path / "periods.csv"
+    csv.write_text("period,period_start,period_end,cleared_value,as_of\n"
+                   "Sep-Oct,2026-09-01,2026-10-31,192620000,2026-11-01\n")
+    total, note = tri.nil_go_cleared(date(2026, 9, 1), date(2026, 11, 30), csv)
+    assert total == pytest.approx(192.62e6 * (1 + 30 / 61))
+    assert "30 days after Oct 31" in note and "not yet published" in note

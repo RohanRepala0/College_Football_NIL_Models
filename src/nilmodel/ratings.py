@@ -47,7 +47,7 @@ SLOTS = {g: k for unit in su.UNITS.values() for g, k in unit.items()}   # every 
 PUBLIC = ["sp", "fpi", "srs", "elo"]          # the published ratings the roster numbers use
 MARGIN_CAP = 28.0
 LABELS = {"sp": "SP+", "fpi": "ESPN FPI", "srs": "SRS", "elo": "Elo", "results": "2026 results only",
-          "projected": "SP+ and FEI projections (weeks 1-8)", "yours": "Your model (weeks 1-8)"}
+          "projected": "SP+ and FEI projections", "yours": "Your model"}
 PRIOR = {"sp": "yes, fading", "fpi": "yes", "srs": "no", "elo": "carries over last season", "results": "no",
          "projected": "yes: pre-game projections", "yours": "market and SP+/FEI, which have priors"}
 

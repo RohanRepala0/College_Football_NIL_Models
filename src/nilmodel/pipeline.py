@@ -13,7 +13,7 @@ from __future__ import annotations
 import duckdb
 
 from . import benchmark, config, csc, dashboard, nil_data, reports
-from .fetch import Fetcher
+from .fetch import Challenged, Fetcher
 
 
 def refresh(con: duckdb.DuckDBPyConnection, fetcher: Fetcher | None = None, archive_dir=None,
@@ -23,13 +23,19 @@ def refresh(con: duckdb.DuckDBPyConnection, fetcher: Fetcher | None = None, arch
     fetched = csc.ingest(con, fetcher, fresh=True, archive_dir=archive_dir) if fetcher else []
     nil_dir = nil_data.ARCHIVE_DIR if archive_dir == csc.ARCHIVE_DIR else archive_dir.parent / "nil_data"
     nil_data.ingest_archive(con, nil_dir)
-    nil_new = [r for r in (nil_data.capture(con, fetcher, nil_dir) if fetcher and nil_data_enabled(fetcher) else []) if r["new"]]
+    nil_seen, blocked = [], []
+    if fetcher and nil_data_enabled(fetcher):
+        try:
+            nil_seen = nil_data.capture(con, fetcher, nil_dir)
+        except Challenged as e:         # the pay pages are already stored; the bimonthly reports can wait a day
+            blocked = [{"check": "nil_data_blocked", "severity": "warning", "report": "nil_data", "key": "listing", "detail": str(e)}]
+    nil_new = [r for r in nil_seen if r["new"]]
     files = []
     if nil_new or export:           # before the curves: the NIL tail calibration reads this file
         files.append(nil_data.export_periods(con, nil_dir.parent / "nil_data_periods.csv"))
     latest = dict(con.execute("SELECT DISTINCT report, left(payload_sha256, 12) FROM csc_latest").fetchall())
 
-    issues, reported = [], set()
+    issues, reported = blocked, set()
     for r in reversed(archived + fetched):          # the newest parse of each report's latest release
         if latest.get(r["report"]) == r["release"] and r["report"] not in reported:
             reported.add(r["report"])

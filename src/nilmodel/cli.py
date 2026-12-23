@@ -14,7 +14,7 @@ from .reports import POPULATIONS, benchmark_rows, ordinal
 
 app = typer.Typer(no_args_is_help=True, help="College Sports Commission compensation data and the offer benchmark.")
 
-COHORT_HELP = "A4, Non-A4, or a conference where the report has one (basketball: ACC, Big Ten, Big 12, SEC)."
+COHORT_HELP = "A4 or Non-A4; for football Non-A4 FBS or Non-A4 FCS; a conference where the report has one (basketball: ACC, Big Ten, Big 12, SEC)."
 GENDER_HELP = "men | women, where the sport has both."
 
 
@@ -183,6 +183,10 @@ def ratings_cmd(season: int = typer.Option(2026), fresh: bool = typer.Option(Fal
     con = _con()
     if fresh or not con.execute(f"SELECT count(*) FROM information_schema.tables WHERE table_name = 'cfbd_games_{season}'").fetchone()[0]:
         typer.echo(rt.pull(con, Fetcher(con, min_interval=0.5), season, fresh))
+    if not rt.prior_season_ready(con, season):      # without it the run falls back to one season and writes no groups
+        from .football_validation import pull_prior
+
+        typer.echo(pull_prior(con, Fetcher(con, min_interval=0.5), season))
     from .season import RATINGS_SEASON_DIR
 
     weeks_dir = weeks_dir or RATINGS_SEASON_DIR
@@ -229,6 +233,19 @@ def validate_football(gate: bool = typer.Option(False, help="Exit 1 when a quali
         typer.echo(f"GATE FAILED: {r.check} (value {r.value})", err=True)
     if gate and len(failed):
         raise typer.Exit(1)
+
+
+@app.command("portal")
+def portal_cmd(cycle: int = typer.Option(2027, help="The portal cycle: the season players are transferring for."),
+               fresh: bool = typer.Option(False, help="Call CFBD again for the cycle's entries (1 call).")):
+    """Transfer portal: who has entered, what they produced this season, and how last cycle's moves turned out."""
+    from . import portal as pt
+    from .fetch import Fetcher
+
+    con = _con()
+    typer.echo(pt.pull(con, Fetcher(con, min_interval=0.5), cycle, fresh))
+    for path in pt.export(con, cycle):
+        typer.echo(f"wrote {path} ({path.stat().st_size:,} bytes)")
 
 
 @app.command("dashboard-data")

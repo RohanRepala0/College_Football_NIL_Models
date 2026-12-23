@@ -34,6 +34,16 @@ class Snapshot:
     url: str
 
 
+class Challenged(RuntimeError):
+    """The site answered with a browser-verification page instead of the content. Not worked around: try again later."""
+
+
+def check_challenge(body: str, url: str) -> str:
+    if len(body) < 50_000 and re.search(r"your request is being verified|Just a moment\.\.\.", body):
+        raise Challenged(f"{url} asked for browser verification; nothing read")
+    return body
+
+
 class Fetcher:
     def __init__(self, con: duckdb.DuckDBPyConnection, raw_dir: Path | None = None,
                  client: httpx.Client | None = None, min_interval: float = 1.0):

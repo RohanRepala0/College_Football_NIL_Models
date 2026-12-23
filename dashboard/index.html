@@ -143,7 +143,7 @@
       <article class="pb-find" id="find-paid">
         <span class="pb-find-k">Who gets paid</span>
         <span class="pb-find-v" data-draw="f-paid-a4" data-source="paid_share" data-field="share" data-where="key=A4|All positions">—</span>
-        <p>of A4 football players were paid revenue share in calendar 2026, <b data-draw="f-paid-a4-paid" data-source="paid_share" data-field="paid" data-where="key=A4|All positions">—</b> of <b data-draw="f-paid-a4-rostered" data-source="paid_share" data-field="rostered" data-where="key=A4|All positions">—</b>. Outside the A4 it was <b data-draw="f-paid-non" data-source="paid_share" data-field="share" data-where="key=Non-A4|All positions">—</b>.</p>
+        <p>of A4 football players were paid revenue share in calendar 2026, <b data-draw="f-paid-a4-paid" data-source="paid_share" data-field="paid" data-where="key=A4|All positions">—</b> of <b data-draw="f-paid-a4-rostered" data-source="paid_share" data-field="rostered" data-where="key=A4|All positions">—</b>. In the rest of FBS it was <b data-draw="f-paid-non" data-source="paid_share" data-field="share" data-where="key=Non-A4 FBS|All positions">—</b>, and in FCS <b data-draw="f-paid-fcs" data-source="paid_share" data-field="share" data-where="key=Non-A4 FCS|All positions">—</b>.</p>
         <button class="pb-go" data-go="football">Football market</button>
       </article>
       <article class="pb-find" id="find-position">
@@ -248,7 +248,8 @@
     <div class="pb-filters">
       <div class="pb-seg" role="group" aria-label="Group">
         <button class="pb-cut" data-cut="A4" aria-pressed="true">A4 conferences</button>
-        <button class="pb-cut" data-cut="Non-A4" aria-pressed="false">Non-A4</button>
+        <button class="pb-cut" data-cut="Non-A4 FBS" aria-pressed="false">Rest of FBS</button>
+        <button class="pb-cut" data-cut="Non-A4 FCS" aria-pressed="false">FCS</button>
       </div>
     </div>
     <div class="pb-grid">
@@ -259,17 +260,18 @@
       </article>
       <article class="pb-card" id="paid-share">
         <h2>Share of the roster paid</h2>
-        <p>Revenue share: rostered players with any payment in calendar 2026, A4 and non-A4 side by side.</p>
+        <p>Revenue share: rostered players with any payment in calendar 2026. FCS covers only the eight positions with both counts published.</p>
         <div class="pb-legend">
           <span><i class="pb-sw" data-color="0"></i>A4 conferences</span>
-          <span><i class="pb-sw" data-color="2"></i>Non-A4</span>
+          <span><i class="pb-sw" data-color="2"></i>Rest of FBS</span>
+          <span><i class="pb-sw" data-color="4"></i>FCS</span>
         </div>
         <div class="pb-chart" data-draw="paid-share" data-source="paid_share"></div>
       </article>
     </div>
     <article class="pb-card" id="market-nil">
       <h2>NIL Go by position</h2>
-      <p>Athletes with at least one cleared deal, Jan 1 to Sep 30, 2026, at full contract value. Same marks as above, on this report's own log scale.</p>
+      <p>Athletes with at least one cleared deal, <b data-draw="nil-window" data-source="cohorts" data-field="window_label">—</b>, at full contract value. Same marks as above, on this report's own log scale.</p>
       <div class="pb-chart" data-draw="market-nil" data-source="cohorts"></div>
     </article>
   </section>
@@ -368,7 +370,7 @@
         <h3>Checked against what schools actually paid</h3>
         <p>In the first cap year, July 1, 2025 to June 30, 2026, schools paid <b data-draw="caps-total" data-source="totals" data-field="caps_total" data-row="0">—</b> in revenue share to <b data-draw="caps-ath" data-source="totals" data-field="caps_athletes" data-row="0">—</b> athletes. The published cohorts' floors add up to <b data-draw="caps-floor" data-source="totals" data-field="caps_floor" data-row="0">—</b>, safely under that. With fitted tails they would add up to <b data-draw="caps-fit" data-source="totals" data-field="caps_fitted" data-row="0">—</b>, more than was paid, so the non-A4 tails are held to what is left once the 68 schools at the cap are counted: <b data-draw="caps-na" data-source="totals" data-field="non_a4_mult" data-row="0">—</b> of the fitted slope past the 90th, which brings the published cohorts to <b data-draw="caps-est" data-source="totals" data-field="caps_estimate" data-row="0">—</b>. A4 football can take at most <b data-draw="caps-max" data-source="totals" data-field="football_share_max" data-row="0">—</b> of the cap, because the schools' other sports were paid at least their floor; the calibration assumes 75%.</p>
         <h3>NIL Go totals in the tail calibration</h3>
-        <p>The A4 football NIL tail past the 90th is held to a share of all sports' cleared value from January 1 to September 30, 2026: <b data-draw="flow-window" data-source="nil_flow">—</b> from the NIL Data Reports, counting September as its share of the September–October period's days.</p>
+        <p>The A4 football NIL tail past the 90th is held to a share of all sports' cleared value over football's window, <b data-draw="nil-window-2" data-source="cohorts" data-field="window_label">—</b>: <b data-draw="flow-window" data-source="nil_flow">—</b> from the NIL Data Reports. A period that straddles the window counts by its days, and days no report covers yet count at the latest period's pace.</p>
         <h3>Releases on file</h3>
         <p>A release is one distinct version of a report. A daily job checks both pages and keeps every new version.</p>
         <div class="pb-scroll">
@@ -391,7 +393,8 @@ const BASE = { revenue_share: 'paid', nil_go: 'deal_holders' };
 const POP_LABEL = { paid: 'Paid athletes', all_rostered: 'Everyone rostered', deal_holders: 'Athletes with a deal' };
 const POS_ORDER = ['All Positions', 'Quarterback', 'Running Back', 'Wide Receiver', 'Tight End', 'Offensive Lineman',
   'Defensive Lineman', 'Linebacker', 'Defensive Back', 'Kicker', 'Punter', 'Long Snapper', 'Position Unspecified'];
-const COHORT_ORDER = ['A4', 'ACC', 'Big Ten', 'Big 12', 'SEC', 'Non-A4'];
+const COHORT_ORDER = ['A4', 'ACC', 'Big Ten', 'Big 12', 'SEC', 'Non-A4', 'Non-A4 FBS', 'Non-A4 FCS'];
+const CUT_LABEL = { A4: 'A4', 'Non-A4 FBS': 'Rest of FBS', 'Non-A4 FCS': 'FCS' };
 const GENDER_LABEL = { men: "Men's", women: "Women's", mixed: 'Mixed' };
 
 const fmtUsd = (v) => (v == null ? '—' : '$' + d3.format(',.0f')(v));
@@ -728,7 +731,7 @@ function drawMarket(el, report) {
   const cut = dash.params().cut || 'A4';
   const rows = coh ? POS_ORDER.map((pos) => coh.find((r) => r.report === report && r.sport === 'Football' && r.gender === 'men'
     && r.position === pos && r.cohort === cut && r.population === BASE[report])).filter(Boolean) : null;
-  drawRanges(el, rows, (r) => r.position, (r) => `${r.position} · ${cut}`, 'Pay range by position');
+  drawRanges(el, rows, (r) => r.position, (r) => `${r.position} · ${CUT_LABEL[cut] || cut}`, 'Pay range by position');
 }
 // Bars of a share (0-1) per row, one bar per series.
 function drawShare(el, rows, labelOf, series, aria) {
@@ -777,7 +780,7 @@ dash.calc('paid_share', {
   fn: (cohorts) => {
     const fb = cohorts.filter((r) => r.report === 'revenue_share' && r.sport === 'Football' && r.gender === 'men');
     const out = [];
-    for (const cut of ['A4', 'Non-A4']) {
+    for (const cut of ['A4', 'Non-A4 FBS', 'Non-A4 FCS']) {
       let rostered = 0, paidTotal = 0;
       for (const all of fb.filter((r) => r.cohort === cut && r.population === 'all_rostered')) {
         const paid = fb.find((r) => r.cohort === cut && r.position === all.position && r.population === 'paid');
@@ -795,11 +798,13 @@ dash.draw('paid-share', (el) => {
   const d = rowsOf('paid_share');
   const order = ['All positions', ...POS_ORDER];
   const rows = d ? [...new Set(d.map((r) => r.position))].sort(orderBy(order)).map((pos) => ({
-    position: pos, a4: d.find((r) => r.cut === 'A4' && r.position === pos), non: d.find((r) => r.cut === 'Non-A4' && r.position === pos) })) : null;
+    position: pos, a4: d.find((r) => r.cut === 'A4' && r.position === pos), non: d.find((r) => r.cut === 'Non-A4 FBS' && r.position === pos),
+    fcs: d.find((r) => r.cut === 'Non-A4 FCS' && r.position === pos) })) : null;
   drawShare(el, rows, (r) => r.position, [
     { name: 'A4', color: dash.colors[0], get: (r) => r.a4 },
-    { name: 'Non-A4', color: dash.colors[2], get: (r) => r.non },
-  ], 'Share of the roster paid, by position, A4 and non-A4');
+    { name: 'Rest of FBS', color: dash.colors[2], get: (r) => r.non },
+    { name: 'FCS', color: dash.colors[4], get: (r) => r.fcs },
+  ], 'Share of the roster paid, by position: A4, the rest of FBS, and FCS');
 });
 
 // ---- all sports table
@@ -1081,14 +1086,14 @@ dash.draw('nsports', summaryField('sports', String));
 dash.calc('top_paid', {
   inputs: ['paid_share'],
   title: 'Football position most often paid',
-  description: 'The A4 football position with the largest share of rostered players paid revenue share, and the same position outside the A4.',
+  description: 'The A4 football position with the largest share of rostered players paid revenue share, and the same position in the rest of FBS.',
   fn: (paid_share) => {
     const plural = { 'Quarterback': 'quarterbacks', 'Running Back': 'running backs', 'Wide Receiver': 'wide receivers', 'Tight End': 'tight ends',
       'Offensive Lineman': 'offensive linemen', 'Defensive Lineman': 'defensive linemen', 'Linebacker': 'linebackers',
       'Defensive Back': 'defensive backs', 'Kicker': 'kickers', 'Punter': 'punters', 'Long Snapper': 'long snappers' };
     const a4 = paid_share.filter((r) => r.cut === 'A4' && plural[r.position]).sort((a, b) => b.share - a.share)[0];
     if (!a4) return [];
-    const non = paid_share.find((r) => r.cut === 'Non-A4' && r.position === a4.position);
+    const non = paid_share.find((r) => r.cut === 'Non-A4 FBS' && r.position === a4.position);
     return [{ position: a4.position, label: plural[a4.position], a4_share: a4.share, non_share: non ? non.share : null }];
   },
 });
@@ -1147,7 +1152,17 @@ const paidKey = (k) => () => pick('paid_share', (r) => r.key === k);
 fill('f-paid-a4', () => { const r = paidKey('A4|All positions')(); return r && pct0(r.share); });
 fill('f-paid-a4-paid', () => { const r = paidKey('A4|All positions')(); return r && d3.format(',')(r.paid); });
 fill('f-paid-a4-rostered', () => { const r = paidKey('A4|All positions')(); return r && d3.format(',')(r.rostered); });
-fill('f-paid-non', () => { const r = paidKey('Non-A4|All positions')(); return r && pct0(r.share); });
+fill('f-paid-non', () => { const r = paidKey('Non-A4 FBS|All positions')(); return r && pct0(r.share); });
+fill('f-paid-fcs', () => { const r = paidKey('Non-A4 FCS|All positions')(); return r && pct0(r.share); });
+// football's NIL Go window as the CSC labels it, '1/1/26 – 11/30/26', written out
+const nilWindow = () => {
+  const r = pick('cohorts', (x) => x.report === 'nil_go' && x.sport === 'Football');
+  const m = r && String(r.window_label).match(/(\d+)\/(\d+)\/(\d+)\D+(\d+)\/(\d+)\/(\d+)/);
+  return m ? [new Date(Date.UTC(2000 + +m[3], m[1] - 1, +m[2])), new Date(Date.UTC(2000 + +m[6], m[4] - 1, +m[5]))] : null;
+};
+const nilWindowText = () => { const w = nilWindow(); return w && `${d3.utcFormat('%b %-d')(w[0])} to ${d3.utcFormat('%b %-d, %Y')(w[1])}`; };
+fill('nil-window', nilWindowText);
+fill('nil-window-2', nilWindowText);
 fill('f-top-a4', () => { const r = pick('top_paid'); return r && pct0(r.a4_share); });
 fill('f-top-label', () => { const r = pick('top_paid'); return r && r.label; });
 fill('f-top-non', () => { const r = pick('top_paid'); return r && r.non_share != null ? pct0(r.non_share) : null; });
@@ -1205,14 +1220,16 @@ fill('flow-assoc', () => { const r = pick('flow_totals'); return r && r.associat
 fill('flow-not', () => { const r = pick('flow_totals'); return r && fmtM(r.not_cleared_value); });
 fill('flow-not-n', () => { const r = pick('flow_totals'); return r && d3.format(',')(r.not_cleared_deals); });
 fill('flow-window', () => {
-  const rows = rowsOf('nil_flow');
-  if (!rows) return null;
-  const a = new Date('2026-01-01T00:00:00Z'), b = new Date('2026-09-30T00:00:00Z'), day = 864e5;
-  const v = rows.reduce((t, r) => {
+  const rows = rowsOf('nil_flow'), w = nilWindow();
+  if (!rows || !rows.length || !w) return null;
+  const [a, b] = w, day = 864e5;
+  let v = rows.reduce((t, r) => {
     const s = new Date(r.start + 'T00:00:00Z'), e = new Date(r.end + 'T00:00:00Z');
     const lo = Math.max(s, a), hi = Math.min(e, b);
     return hi < lo ? t : t + r.cleared_value * ((hi - lo) / day + 1) / ((e - s) / day + 1);
   }, 0);
+  const last = [...rows].sort((x, y) => (x.end < y.end ? 1 : -1))[0], end = new Date(last.end + 'T00:00:00Z');
+  if (b > end) v += last.cleared_value / ((end - new Date(last.start + 'T00:00:00Z')) / day + 1) * ((b - end) / day);
   return fmtM(v);
 });
 dash.draw('flow-chart', (el) => {
@@ -1356,7 +1373,7 @@ const showTab = (id) => {
   document.querySelectorAll('.pb-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
 };
 document.querySelectorAll('.pb-tab').forEach((b) => b.addEventListener('click', () => { showTab(b.dataset.tab); dash.setLink(b.dataset.tab); }));
-document.querySelectorAll('.pb-go').forEach((b) => b.addEventListener('click', () => { showTab(b.dataset.go); dash.setLink(b.dataset.go); }));
+document.querySelectorAll('.pb-go[data-go]').forEach((b) => b.addEventListener('click', () => { showTab(b.dataset.go); dash.setLink(b.dataset.go); }));
 const named = location.hash.slice(1);
 if ([...document.querySelectorAll('.pb-tab')].some((b) => b.dataset.tab === named)) showTab(named);
 dash.onData(() => {

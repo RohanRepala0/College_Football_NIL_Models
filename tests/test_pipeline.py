@@ -91,3 +91,16 @@ def test_a_page_without_its_payload_fails_loudly(con, workspace):
     pages[csc.REPORTS["revenue_share"]] = "<html>" + _script("var nothing=1;") + "</html>"
     with pytest.raises(ValueError, match="layout changed"):
         pipeline.refresh(con, FakeFetcher(pages, datetime(2026, 11, 1, tzinfo=timezone.utc)), archive)
+
+
+def test_a_browser_check_on_the_nil_reports_is_a_warning(con, workspace):
+    """The site sometimes answers with a verification page. The pay pages are kept and the run still passes."""
+    from nilmodel import nil_data
+
+    archive, payloads = workspace
+    check = "<html><p>Please wait while your request is being verified...</p></html>"
+    fetcher = FakeFetcher({**_pages(payloads), nil_data.LISTING_URL: check}, datetime(2026, 11, 1, tzinfo=timezone.utc))
+    fetcher.nil_data = True
+    out = pipeline.refresh(con, fetcher, archive)
+    assert [r["report"] for r in out["fetched"]] == ["nil_go", "revenue_share"]
+    assert [(i["check"], i["severity"]) for i in out["issues"]] == [("nil_data_blocked", "warning")]

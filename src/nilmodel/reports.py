@@ -16,9 +16,9 @@ from .csc import FOOTBALL_POSITIONS
 
 POPULATIONS = {"paid": "paid athletes", "all_rostered": "everyone rostered", "deal_holders": "athletes with a deal"}
 EXAMPLES = [("revenue_share", "Football", "Quarterback", "A4", 400_000),
-            ("revenue_share", "Football", "Offensive Lineman", "Non-A4", 25_000),
+            ("revenue_share", "Football", "Offensive Lineman", "Non-A4 FBS", 25_000),
             ("nil_go", "Football", "Wide Receiver", "A4", 50_000),
-            ("nil_go", "Football", "Running Back", "Non-A4", 1_500)]
+            ("nil_go", "Football", "Running Back", "Non-A4 FBS", 1_500)]
 
 
 def _md(df: pd.DataFrame, floatfmt: str = ".1f") -> str:
@@ -98,6 +98,10 @@ def release_report(con, issues: list[dict], errors: pd.DataFrame, curves: list[b
         except LookupError:
             continue
 
+    from .triangulate import nil_go_window
+
+    start, end = nil_go_window(df)
+    window = f"{start:%b} {start.day} to {end:%b} {end.day}, {end.year}"
     parts = [
         f"# CSC release, {newest}\n",
         "Written by `nil refresh` whenever a new release appears. Each report is read on its own; the two are "
@@ -109,7 +113,7 @@ def release_report(con, issues: list[dict], errors: pd.DataFrame, curves: list[b
         "Payments in calendar 2026, including scheduled performance incentives. Medians and 90th percentiles are "
         "among paid athletes.\n", _md(_football(df, "revenue_share")),
         "## Football: NIL Go\n",
-        "Full contracted value of third-party deals cleared Jan 1 to Sep 30, 2026, among athletes with at least "
+        f"Full contracted value of third-party deals cleared {window}, among athletes with at least "
         "one such deal.\n", _md(_football(df, "nil_go")),
         "## Offer benchmark: validation\n",
         f"Mean miss in percentile points when a published percentile is held out (`loo_*`) or, for revenue share, "
@@ -493,7 +497,7 @@ def ratings_report(season: int, result: dict, path: Path | None = None) -> Path:
         f"- **2026 results only** is fit here from {r['games']} completed FBS-vs-FBS games through week {r['through_week']} "
         f"(last game {r['last_game']}), margins capped at {rt.MARGIN_CAP:.0f}; home edge {r['home_edge']:.1f} points. No prior.",
         (f"- **Your model** is the team rating implied by CollegeFootballRatings2026's posted model margins, {y['games']} "
-         f"games, {y['weeks'].replace('-', ' ')}; home edge {y['home_edge']:.1f}. Those files stop at week 8.\n" if y else ""),
+         f"games, {y['weeks'].replace('-', ' ')}; home edge {y['home_edge']:.1f}.\n" if y else ""),
         "- SP+, ESPN FPI, SRS and Elo are CollegeFootballData's current 2026 ratings. Player production is this season's.\n",
         *_pooled_lines(result),
         "## How well each rating is explained\n",

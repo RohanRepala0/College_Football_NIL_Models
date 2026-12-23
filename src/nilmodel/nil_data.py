@@ -26,7 +26,7 @@ import duckdb
 import pandas as pd
 
 from . import config
-from .fetch import Fetcher
+from .fetch import Fetcher, check_challenge
 
 LISTING_URL = "https://www.collegesportscommission.org/news/nil-data-reports/"
 ARCHIVE_DIR = config.DATA_DIR / "csc" / "nil_data"
@@ -173,13 +173,14 @@ def ingest_archive(con: duckdb.DuckDBPyConnection, archive_dir: Path = ARCHIVE_D
 
 def capture(con: duckdb.DuckDBPyConnection, fetcher: Fetcher, archive_dir: Path = ARCHIVE_DIR) -> list[dict]:
     """Fetch the listing and every report on it; store each one's content."""
-    listing = fetcher.fetch("csc_nil_data", LISTING_URL, fresh=True, ext="html").body.decode("utf-8", "replace")
-    links = report_links(listing)
+    def page(url: str) -> str:
+        return check_challenge(fetcher.fetch("csc_nil_data", url, fresh=True, ext="html").body.decode("utf-8", "replace"), url)
+
+    links = report_links(page(LISTING_URL))
     if not links:
         raise RuntimeError("the NIL Data Reports listing links no reports; its layout may have changed")
     seen_at = datetime.now(timezone.utc)
-    return [store(con, url, parse_report(fetcher.fetch("csc_nil_data", url, fresh=True, ext="html").body.decode("utf-8", "replace")), seen_at, archive_dir)
-            for _, url in links]
+    return [store(con, url, parse_report(page(url)), seen_at, archive_dir) for _, url in links]
 
 
 def latest_periods(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:

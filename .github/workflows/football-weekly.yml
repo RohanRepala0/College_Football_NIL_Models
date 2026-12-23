@@ -1,12 +1,14 @@
 # Weekly football refresh: this season's games, production and ratings, the roster models, the stress tests and
-# the page data. Runs Monday after the weekend's games; the Pages workflow then rebuilds and deploys the site.
+# the page data. Runs Monday after the weekend's games, and daily January 1 to 20 while the transfer portal is open;
+# the Pages workflow then rebuilds and deploys the site.
 #
 # It starts from an empty database: the CSC releases come from the archive in the repository, everything else from
-# CollegeFootballData (about 23 calls a week, well inside the free tier's monthly limit). The quality gates in
+# CollegeFootballData (about 27 calls a run, well inside the free tier's monthly limit). The quality gates in
 # `nil validate-football --gate` run before anything is committed: when one fails, the job stops, nothing is
 # committed (so the site keeps last week's numbers), and the report is kept as a workflow artifact for 30 days.
 #
-# Needs the CFBD_API_KEY secret (Settings > Secrets and variables > Actions). For the Expectations tab, a
+# Needs the CFBD_API_KEY secret (Settings > Secrets and variables > Actions). Without it the Monday run fails, so the
+# gap is noticed, and the daily January runs are skipped. For the Expectations tab, a
 # RATINGS_REPO_TOKEN secret that can read RohanRepala0/CollegeFootballRatings2026; without it the job keeps last
 # week's projections.
 name: Football weekly
@@ -14,6 +16,7 @@ name: Football weekly
 on:
   schedule:
     - cron: "41 14 * * 1"     # Mondays at 14:41 UTC
+    - cron: "11 15 1-20 1 *"  # every day from January 1 to 20 at 15:11 UTC: the portal window is January 4 to 13
   workflow_dispatch:
 
 permissions:
@@ -24,7 +27,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  key:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - name: Check the API key
+        id: check
+        env:
+          KEY: ${{ secrets.CFBD_API_KEY }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          if [ -n "$KEY" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif [ "$CRON" = "11 15 1-20 1 *" ]; then
+            echo "::warning::No CFBD_API_KEY secret: the daily portal refresh was skipped."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Add the CFBD_API_KEY secret."
+            exit 1
+          fi
   football:
+    needs: key
+    if: needs.key.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -42,8 +67,6 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
       - run: uv run pytest
-      - name: Check the API key
-        run: test -n "$CFBD_API_KEY" || { echo "Add the CFBD_API_KEY secret."; exit 1; }
       - name: CSC releases from the archive
         run: uv run nil refresh --offline
       - name: Rosters, recruiting, portal and last season's production
@@ -54,6 +77,8 @@ jobs:
         run: |
           if [ -d ratings-repo/2026 ]; then export NIL_RATINGS_DIR="$PWD/ratings-repo/2026"; fi
           uv run nil ratings --fresh
+      - name: Transfer portal
+        run: uv run nil portal --fresh
       - name: Page data
         run: |
           if [ -d ratings-repo/2026 ]; then export NIL_RATINGS_DIR="$PWD/ratings-repo/2026"; fi

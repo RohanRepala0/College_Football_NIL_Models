@@ -12,7 +12,7 @@ Each report is totalled on its own; revenue share and NIL Go are never added tog
 from __future__ import annotations
 
 import math
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +20,7 @@ import pandas as pd
 from scipy.stats import norm
 
 from . import benchmark as bm
+from .csc import NON_A4_COHORTS
 
 # CSC participants in the ACC, Big Ten, Big 12 and SEC (69), less Johns Hopkins (Big Ten for lacrosse
 # only). Notre Dame is listed in the ACC and counted. Checked against the participant list 2026-10-30.
@@ -51,8 +52,9 @@ A4_SPEND_SHARE = (0.975, 0.95, 1.0)
 CAPS_SOURCE = ("https://www.collegesportscommission.org/college-sports-commission-tracks-1-8-billion-in-payments-"
                "to-student-athletes-during-first-year-of-revenue-sharing/")
 # NIL Go: football deal holders can't have more cleared value than all sports together, over football's NIL Go
-# window (Jan 1 to Sep 30, 2026). All-sports cleared value comes from the CSC's NIL Data Reports as captured in
-# data/csc/nil_data_periods.csv (`nil_data`); a period that straddles the window counts in proportion to its days.
+# window (Jan 1 to Nov 30, 2026 in the December release). All-sports cleared value comes from the CSC's NIL Data
+# Reports as captured in data/csc/nil_data_periods.csv (`nil_data`); a period that straddles the window counts in
+# proportion to its days, and days after the last published period count at that period's daily pace.
 # Without the capture, the totals published through August plus an assumed September are used.
 NIL_GO_WINDOW = (date(2026, 1, 1), date(2026, 9, 30))
 NIL_ALL_SPORTS_JAN_AUG_2026 = 39.29e6 + 75.85e6 + 112.89e6 + 227.25e6     # fallback only
@@ -80,9 +82,26 @@ def nil_go_cleared(start: date = NIL_GO_WINDOW[0], end: date = NIL_GO_WINDOW[1],
         total += r.cleared_value * used / days
         if used < days:
             partial.append(f"{used} of the {days} days of {r.period} (${r.cleared_value * used / days / 1e6:.1f}M)")
+    last = p.loc[p.period_end.idxmax()]
+    late = (end - max(last.period_end.date(), start - timedelta(days=1))).days
+    if late > 0:        # the reports come out every two months, after the percentile releases
+        pace = last.cleared_value / ((last.period_end - last.period_start).days + 1)
+        total += pace * late
+        partial.append(f"{late} days after {last.period_end:%b} {last.period_end.day} at the pace of {last.period} "
+                       f"(${pace * late / 1e6:.1f}M, not yet published)")
     as_of = p.as_of.iloc[0] if "as_of" in p and len(p) else "?"
     note = f"from the CSC's NIL Data Reports (current as of {as_of}), ${total / 1e6:.2f}M"
     return total, note + (f", counting {'; '.join(partial)}" if partial else "")
+
+
+def nil_go_window(df: pd.DataFrame | None) -> tuple[date, date]:
+    """Football's NIL Go window as published in the release at hand."""
+    if df is not None:
+        w = df[(df.report == "nil_go") & (df.sport == "Football")]
+        w = w[w.window_start.notna() & w.window_end.notna()] if len(w) else w
+        if len(w):
+            return pd.Timestamp(w.window_start.min()).date(), pd.Timestamp(w.window_end.max()).date()
+    return NIL_GO_WINDOW
 
 
 def _base_floors(df: pd.DataFrame, report: str = "revenue_share") -> pd.DataFrame:
@@ -105,7 +124,7 @@ def _base_floors(df: pd.DataFrame, report: str = "revenue_share") -> pd.DataFram
                      "window_end": g.window_end.iloc[0]})
     out = pd.DataFrame(rows)
     out["group"] = np.select([out.sport == "Football", out.sport == "Basketball"], ["Football", "Basketball"], "Other sports")
-    out["a4"] = out.cohort != "Non-A4"
+    out["a4"] = ~out.cohort.isin(NON_A4_COHORTS)
     return out
 
 
@@ -132,7 +151,7 @@ def caps_check(df: pd.DataFrame, football_a4_total: float | None = None, non_a4_
         c = by_key.get((r.sport, r.gender, r.position, r.cohort))
         ok = c is not None and c.fitted
         fitted.append(r.athletes * curve_mean(c, 1.0) if ok else r.floor)
-        mult = non_a4_mult if (non_a4_mult is not None and r.cohort == "Non-A4") else 1.0
+        mult = non_a4_mult if (non_a4_mult is not None and r.cohort in NON_A4_COHORTS) else 1.0
         est.append(r.athletes * curve_mean(c, mult) if ok else r.floor)
     f["estimate"], f["fitted"] = est, fitted
     if football_a4_total is not None:
@@ -159,7 +178,8 @@ def football_cap_share(df: pd.DataFrame) -> tuple[float, float, float]:
 
 
 def constraint_notes(df: pd.DataFrame | None = None) -> list[str]:
-    nil_total, how = nil_go_cleared()
+    start, end = nil_go_window(df)
+    nil_total, how = nil_go_cleared(start, end)
     mid, low, high = football_cap_share(df) if df is not None else FOOTBALL_CAP_SHARE
     held = (f" (the assumed {FOOTBALL_CAP_SHARE[2]:.0%} is above what CAPS's year-one totals allow)"
             if df is not None and high < FOOTBALL_CAP_SHARE[2] else "")
@@ -167,7 +187,8 @@ def constraint_notes(df: pd.DataFrame | None = None) -> list[str]:
         "Revenue share: A4 football spending per program = football's share of the calendar-2026 cap "
         f"(${CAP_CALENDAR_2026 / 1e6:.2f}M, the average of the 2025-26 and 2026-27 caps). Football's share is assumed "
         f"to be {mid:.0%}, tested from {low:.0%} to {high:.0%}{held}.",
-        f"NIL Go: football's cleared value, Jan 1 to Sep 30, 2026, is a share of all sports' cleared value: {how}. "
+        f"NIL Go: football's cleared value, {start:%b} {start.day} to {end:%b} {end.day}, {end.year}, is a share of all sports' "
+        f"cleared value: {how}. "
         f"Football's share is assumed to be {NIL_FOOTBALL_SHARE[0]:.0%}, tested from {NIL_FOOTBALL_SHARE[1]:.0%} to "
         f"{NIL_FOOTBALL_SHARE[2]:.0%}.",
     ]
@@ -283,7 +304,7 @@ def solve_tail(parts: list[_Part], target: float, hi: float = 3.0) -> float | No
 def non_a4_parts(df: pd.DataFrame) -> list[_Part]:
     """Every published non-A4 revenue-share cohort (all sports); one without a curve counts at its floor."""
     return [_Part(c) for c in bm.curves(df)[0]
-            if c.key.report == "revenue_share" and c.key.cohort == "Non-A4" and c.n is not None]
+            if c.key.report == "revenue_share" and c.key.cohort in NON_A4_COHORTS and c.n is not None]
 
 
 def calibrate_non_a4(df: pd.DataFrame) -> pd.DataFrame:
@@ -304,7 +325,7 @@ def calibrate(df: pd.DataFrame) -> pd.DataFrame:
     """Tail multipliers that make each report's football total match its outside constraint, at the
     central assumption and at each end of its range."""
     specs = [("revenue_share", ("A4",), A4_FOOTBALL_PROGRAMS * CAP_CALENDAR_2026, football_cap_share(df)),
-             ("nil_go", ("A4", "Non-A4"), nil_go_cleared()[0], NIL_FOOTBALL_SHARE)]
+             ("nil_go", ("A4", *sorted(NON_A4_COHORTS)), nil_go_cleared(*nil_go_window(df))[0], NIL_FOOTBALL_SHARE)]
     rows = []
     for report, cohorts, base, (mid, low, high) in specs:
         parts = football_parts(df, report, cohorts)

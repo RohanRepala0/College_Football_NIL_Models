@@ -53,8 +53,7 @@ def test_first_real_release(con):
 
 @pytest.mark.skipif(len(REAL) != 2, reason="the 2026-10-30 releases are not on disk")
 def test_caps_year_one_bounds_footballs_share(con):
-    for path in REAL:
-        csc.ingest_archive(con, path.parent)
+    csc.ingest_archive(con, csc.ARCHIVE_DIR)
     df = con.execute("SELECT * FROM csc_latest").df()
     bound = tri.football_share_bound(df)
     assert 0.75 < bound < 0.90                                   # other A4 sports' floor leaves football at most ~88%
@@ -67,8 +66,7 @@ def test_caps_year_one_bounds_footballs_share(con):
 
 @pytest.mark.skipif(len(REAL) != 2, reason="the 2026-10-30 releases are not on disk")
 def test_non_a4_tails_fit_what_caps_leaves(con):
-    for path in REAL:
-        csc.ingest_archive(con, path.parent)
+    csc.ingest_archive(con, csc.ARCHIVE_DIR)
     df = con.execute("SELECT * FROM csc_latest").df()
     na = tri.calibrate_non_a4(df).set_index("case")
     assert 0 < na.tail_mult["low"] < na.tail_mult["central"] < na.tail_mult["high"] < 1    # thinner than fitted

@@ -195,6 +195,7 @@ def calibrated_mults(df: pd.DataFrame) -> dict[tuple[str, str, str], float]:
     totals an outside constraint pins: A4 football revenue share (the cap), football NIL Go (NIL Go's all-sports
     totals), and every non-A4 revenue-share cohort (CAPS's year-one total less the A4 schools). Every other
     cohort keeps the fitted tail."""
+    from .csc import NON_A4_COHORTS
     from .triangulate import calibrate, calibrate_non_a4
 
     cal = calibrate(df)
@@ -203,13 +204,14 @@ def calibrated_mults(df: pd.DataFrame) -> dict[tuple[str, str, str], float]:
     if pd.notna(central.get("revenue_share")):
         out[("revenue_share", "Football", "A4")] = float(central["revenue_share"])
     if pd.notna(central.get("nil_go")):
-        for cut in ("A4", "Non-A4"):
+        for cut in ("A4", *sorted(NON_A4_COHORTS)):
             out[("nil_go", "Football", cut)] = float(central["nil_go"])
     na = calibrate_non_a4(df)
     m = na[na.case == "central"].tail_mult.iloc[0]
     if pd.notna(m):
-        for sport in df[(df.report == "revenue_share") & (df.cohort == "Non-A4")].sport.unique():
-            out[("revenue_share", sport, "Non-A4")] = float(m)
+        rs = df[(df.report == "revenue_share") & df.cohort.isin(NON_A4_COHORTS)]
+        for sport, cut in rs[["sport", "cohort"]].drop_duplicates().itertuples(index=False):
+            out[("revenue_share", sport, cut)] = float(m)
     return out
 
 

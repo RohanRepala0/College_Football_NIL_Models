@@ -16,6 +16,11 @@ on the real pages (2026-10-30):
   only "Without $0"); tablesData gives each group's span. The SVG is parsed too, by geometry (rows
   belong to the band between full-width rules that holds them, never by order), and must agree.
 
+Changed by the release of December 2026 (football through November 30): NIL Go's payload is
+`window.TRANSPARENCY_DATA_B64="..."`; the revenue-share page no longer ships the SVGs; and football's
+Non-A4 is split into FBS and FCS, which are cohorts of their own here ("Non-A4 FBS", "Non-A4 FCS").
+Other sports keep a single "Non-A4". Releases archived before the split keep football's blended Non-A4.
+
 A release is the sha256 of the decoded payload, not of the HTML, which also carries form nonces and
 asset versions that can change while the data does not. The CSC says the data "may be updated" and
 nothing archives old versions (the Wayback Machine has no captures), so each release is also written
@@ -44,7 +49,7 @@ import pandas as pd
 
 from . import config
 from .db import insert_df
-from .fetch import Fetcher
+from .fetch import Fetcher, check_challenge
 
 SOURCE = "csc"
 REPORTS = {
@@ -66,7 +71,10 @@ COHORTS = {
     "Atlantic Coast Conference": "ACC", "Big Ten Conference": "Big Ten", "Big 12 Conference": "Big 12",
     "Southeastern Conference": "SEC", "A4 Conferences": "A4", "Non-A4 Conferences": "Non-A4",
     "A4": "A4", "Non-A4": "Non-A4",
+    "FBS: A4": "A4", "FBS: Non-A4": "Non-A4 FBS", "FCS: Non-A4": "Non-A4 FCS",
+    "Non-A4 (FBS)": "Non-A4 FBS", "Non-A4 (FCS)": "Non-A4 FCS",
 }
+NON_A4_COHORTS = {"Non-A4", "Non-A4 FBS", "Non-A4 FCS"}
 A4_COHORTS = {"A4", "ACC", "Big Ten", "Big 12", "SEC"}
 # Sport names follow the revenue-share page; NIL Go's differ only here.
 SPORT_ALIASES = {"Track, Outdoor": "Track & Field (Outdoor)", "Track, Indoor": "Track & Field (Indoor)"}
@@ -114,12 +122,12 @@ def extract_payload(html: str) -> tuple[str, dict]:
     """(report, payload) from a CSC page. Raises ValueError when no known payload is on it."""
     for b64 in _DATA_SCRIPT.findall(html):
         js = base64.b64decode(b64).decode("utf-8", "replace")
-        m = re.search(r'var B64="([A-Za-z0-9+/=]+)"', js)
+        m = re.search(r'(?:var B64|window\.TRANSPARENCY_DATA_B64)="([A-Za-z0-9+/=]+)"', js)
         if m:
             return "nil_go", json.loads(base64.b64decode(m.group(1)))
-        if "const TABLE_SVGS=" in js:
+        if "const tablesData=" in js and "const sportsData=" in js:      # the SVG copies went in December 2026
             return "revenue_share", {k: _js_object(js, f"const {k}=")
-                                     for k in ("tablesData", "sportsData", "TABLE_SVGS")}
+                                     for k in ("tablesData", "sportsData", "TABLE_SVGS") if f"const {k}=" in js}
     raise ValueError("no CSC data payload on the page; its layout changed")
 
 
@@ -284,8 +292,8 @@ def table_rows(table: dict) -> tuple[list[int], list[tuple[str | None, str, list
 
 
 def parse_revenue_share(payload: dict) -> tuple[list[Cohort], list[dict]]:
-    """Cohorts from `tablesData` (explicit group spans); every SVG must say the same thing."""
-    tables, index, svgs = payload["tablesData"], payload["sportsData"], payload["TABLE_SVGS"]
+    """Cohorts from `tablesData` (explicit group spans); where the page ships SVGs, each must say the same thing."""
+    tables, index, svgs = payload["tablesData"], payload["sportsData"], payload.get("TABLE_SVGS")
     cohorts: list[Cohort] = []
     issues: list[dict] = []
     indexed = set()
@@ -305,6 +313,8 @@ def parse_revenue_share(payload: dict) -> tuple[list[Cohort], list[dict]]:
                     issues += [_issue("table_layout", "error", "revenue_share", fname, p) for p in problems]
                     cohorts += _table_cohorts(rows, percentiles, tables[fname].get("basis", ""), fname, kind,
                                               gender, SPORT_ALIASES.get(sport, sport), position, issues)
+                    if svgs is None:
+                        continue
                     if fname not in svgs:
                         issues.append(_issue("svg_mismatch", "warning", "revenue_share", fname, "no SVG"))
                         continue
@@ -386,7 +396,8 @@ def check(df: pd.DataFrame) -> list[dict]:
       z = 1 - n_paid / n_all, the all-rostered percentile p is $0 below z and above z must sit between
       the paid percentiles around q = (p - z) / (1 - z). This also catches rows parsed into the wrong
       group, since a misassigned row breaks n_paid <= n_all or the bracket.
-    - football_coverage: every position x {A4, Non-A4} in both reports.
+    - football_coverage: every position x {A4, Non-A4} in both reports, or x {A4, Non-A4 FBS} once
+      a report splits its Non-A4 (the CSC leaves out FCS cohorts that are too small, such as punters).
     """
     issues: list[dict] = []
     if df.empty:
@@ -440,8 +451,9 @@ def check(df: pd.DataFrame) -> list[dict]:
     fb = df[(df.sport == "Football") & (df.gender == "men")]
     have = set(fb[["report", "population", "position", "cohort"]].drop_duplicates().itertuples(index=False, name=None))
     for report, population in (("nil_go", "deal_holders"), ("revenue_share", "all_rostered"), ("revenue_share", "paid")):
+        split = any(r == report and c == "Non-A4 FBS" for r, _, _, c in have)
         for pos in FOOTBALL_POSITIONS:
-            for cut in ("A4", "Non-A4"):
+            for cut in ("A4", "Non-A4 FBS") if split else ("A4", "Non-A4"):
                 if (report, population, pos, cut) not in have:
                     issues.append(_issue("football_coverage", "error", report, f"{pos} / {cut} / {population}", "missing"))
 
@@ -500,7 +512,7 @@ def ingest(con: duckdb.DuckDBPyConnection, fetcher: Fetcher, fresh: bool = False
     out = []
     for report, url in REPORTS.items():
         snap = fetcher.fetch(SOURCE, url, fresh=fresh, ext="html")
-        found, payload = extract_payload(snap.body.decode("utf-8", "replace"))
+        found, payload = extract_payload(check_challenge(snap.body.decode("utf-8", "replace"), url))
         if found != report:
             raise ValueError(f"{url} carried a {found} payload, expected {report}")
         out.append(store_release(con, report, url, payload, snap.fetched_at, archive_dir))
