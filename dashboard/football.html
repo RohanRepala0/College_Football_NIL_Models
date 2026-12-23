@@ -737,10 +737,11 @@ dash.draw('pg-lede', (el) => {
   if (r.games) {
     const d = r.wins - r.expected_wins, rec = `${r.wins}–${r.losses}`;
     const played = r.perf_rating != null && r.expected_rating != null
-      ? (r.perf_rating >= r.expected_rating ? `playing better than projected (rated ${r.perf_rating.toFixed(1)}, against ${r.expected_rating.toFixed(1)} projected)`
+      ? (Math.abs(r.perf_rating - r.expected_rating) < 0.5 ? `playing about as projected (rated ${r.perf_rating.toFixed(1)}, against ${r.expected_rating.toFixed(1)} projected)`
+        : r.perf_rating > r.expected_rating ? `playing better than projected (rated ${r.perf_rating.toFixed(1)}, against ${r.expected_rating.toFixed(1)} projected)`
         : `playing below its projections (rated ${r.perf_rating.toFixed(1)}, against ${r.expected_rating.toFixed(1)} projected)`) : null;
     if (d <= -0.75) {
-      text += ` At ${rec} it has won ${Math.abs(d).toFixed(1)} fewer games than its projections expected${played ? (r.perf_rating >= r.expected_rating ? ', while ' : ', and is ') + played : ''}`;
+      text += ` At ${rec} it has won ${Math.abs(d).toFixed(1)} fewer games than its projections expected${played ? (r.perf_rating > r.expected_rating - 0.5 ? ', while ' : ', and is ') + played : ''}`;
       text += r.close_losses ? `; ${r.close_losses} of its ${r.losses} losses were by 8 points or fewer.` : '.';
     } else if (d >= 0.75) {
       text += ` At ${rec} it has won ${d.toFixed(1)} more games than its projections expected${played ? ', ' + played : ''}.`;
