@@ -1,6 +1,9 @@
 """The transfer portal: who has entered for next season, what each produced this season, and how last
 cycle's moves turned out. Entries, rosters and statistics are CollegeFootballData's.
 
+The list of named players is written to data/private/, which git ignores: the repository and the site are public,
+and CollegeFootballData grants no rights to player names. The public files hold counts by position and program.
+
 Players carry public facts and a production percentile, never a pay estimate: the stress tests show only
 program totals (`football_validation`), and no contracts exist to check a single player's figure against.
 What the market pays is shown by position group, straight from the CSC's percentiles.
@@ -43,6 +46,7 @@ RANK = {"A4": 2, "Non-A4 FBS": 1, "Below FBS": 0}
 POSITIONS = {**pl.POSITION_GROUPS, "ATH": "Position Unspecified"}
 TOP_THIRD = 200 / 3
 MIN_GROUP = 10              # groups smaller than this get no rate
+PRIVATE = {"portal"}        # tables with one row per player: never written to the public data directory
 
 
 def pull(con: duckdb.DuckDBPyConnection, fetcher: Fetcher, cycle: int = 2027, fresh: bool = False) -> dict:
@@ -220,6 +224,7 @@ def tables(con: duckdb.DuckDBPyConnection, cycle: int = 2027) -> dict[str, list[
         rate = lambda k: _r((left.outcome == k).mean(), 4) if len(left) >= MIN_GROUP else None      # noqa: E731, B023
         row = {"id": g, "group": g, "entered": len(now), "open": int(now.destination.isna().sum()),
                "from_a4": int((now.level == "A4").sum()), "top_third": int((now.percentile >= TOP_THIRD).sum()),
+               "moved_before": int(now.moved_before.notna().sum()), "latest": max((str(d)[:10] for d in now.transferDate if _text(d)), default=None),
                "last_entered": len(left), "last_up": rate("up"), "last_same": rate("same"), "last_down": rate("down"), "last_none": rate("none")}
         groups.append(row)
 
@@ -243,12 +248,15 @@ def tables(con: duckdb.DuckDBPyConnection, cycle: int = 2027) -> dict[str, list[
     return {"portal": players, "portal_groups": groups, "portal_programs": programs, "portal_carry": carry}
 
 
-def export(con: duckdb.DuckDBPyConnection, cycle: int = 2027, out_dir: Path | None = None) -> list[Path]:
-    out_dir = out_dir or config.DATA_DIR / "dashboard"
-    out_dir.mkdir(parents=True, exist_ok=True)
+def export(con: duckdb.DuckDBPyConnection, cycle: int = 2027, out_dir: Path | None = None,
+           private_dir: Path | None = None) -> list[Path]:
+    """Counts to `out_dir` (committed, public); the named player list to `private_dir` (ignored by git)."""
+    out_dir, private_dir = out_dir or config.DATA_DIR / "dashboard", private_dir or config.DATA_DIR / "private"
     paths = []
     for name, rows in tables(con, cycle).items():
-        p = out_dir / f"{name}.json"
+        folder = private_dir if name in PRIVATE else out_dir
+        folder.mkdir(parents=True, exist_ok=True)
+        p = folder / f"{name}.json"
         p.write_text(json.dumps(rows, separators=(",", ":"), ensure_ascii=False, allow_nan=False))
         paths.append(p)
     return paths

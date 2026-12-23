@@ -150,8 +150,9 @@
   </section>
 
   <section class="pb-page" id="portal" hidden>
-    <p class="pb-lede" data-draw="pt-lede" data-source="portal">—</p>
+    <p class="pb-lede" data-draw="pt-lede" data-source="portal_groups">—</p>
     <div class="pb-finds pb-finds-4" data-draw="pt-tiles" data-source="portal_groups"></div>
+    <!-- private -->
     <article class="pb-card">
       <h2>Players in the portal</h2>
       <p>Production is a percentile within the position, among FBS players with statistics this season: usage and expected points added on offense; tackles, sacks, tackles for loss, passes defended and interceptions on defense. It is not adjusted for opponents, so a 95th percentile in Conference USA and one in the SEC are not equal. Offensive linemen and specialists have no such statistics.</p>
@@ -183,6 +184,7 @@
       <p class="pt-more"><span data-draw="pt-count" data-source="portal">—</span> <button class="pb-go" id="pt-more" data-draw="pt-more" data-source="portal">Show more</button></p>
       <p>No pay estimate is shown for any player. The model review found the pay figures hold up for whole programs, not for one player, and no contracts are public to check them against. What each position pays is below.</p>
     </article>
+    <!-- /private -->
     <div class="pb-grid">
       <article class="pb-card">
         <h2>Does production travel?</h2>
@@ -196,7 +198,7 @@
       </article>
       <article class="pb-card">
         <h2>Supply and price by position</h2>
-        <p>Who is available now, and what A4 players at the position are paid in revenue share: the median and 90th percentile among paid players, calendar 2026, from the CSC.</p>
+        <p>Who is available now, and what A4 players at the position are paid in revenue share: the median and 90th percentile among paid players, calendar 2026, from the CSC. Top third is by production within the position, among FBS players with statistics this season, not adjusted for opponents.</p>
         <div class="pb-scroll">
           <table class="pb-table pt-tight" data-source="portal_groups" data-row-key="id">
             <thead><tr>
@@ -221,7 +223,14 @@
     </article>
     <article class="pb-card">
       <h2>What each program is losing</h2>
-      <p>The share of this season's offense (plays used) and tackles that belongs to players now in the portal. Seniors and early draft entries are not counted. Click a program to see its players.</p>
+      <p>The share of this season's offense (plays used) and tackles that belongs to players now in the portal. Seniors and early draft entries are not counted.<!-- private --> Click a program to see its players.<!-- /private --></p>
+      <div class="pb-filters">
+        <div class="pb-seg" role="group" aria-label="Level">
+          <button class="pt-level" data-level="All" aria-pressed="true">All FBS</button>
+          <button class="pt-level" data-level="A4" aria-pressed="false">A4</button>
+          <button class="pt-level" data-level="Non-A4 FBS" aria-pressed="false">Rest of FBS</button>
+        </div>
+      </div>
       <div class="pb-scroll">
         <table class="pb-table" data-source="portal_programs" data-row-key="id">
           <thead><tr>
@@ -237,7 +246,7 @@
         </table>
       </div>
     </article>
-    <p class="pb-foot">Portal entries come from CollegeFootballData, which lists players who have entered or said they will; the 2027 window runs January 4 to 13, 2027. "Moved before" is the last cycle since 2024 in which the player is listed as transferring to the school he is leaving. It matters because the Protect College Sports Act, passed by Congress on December 20, 2026 and not yet signed as of December 22, allows one transfer without losing eligibility. Reporting says earlier moves are not expected to count.</p>
+    <p class="pb-foot">Portal entries come from CollegeFootballData, which lists players who have entered or said they will; the 2027 window runs January 4 to 13, 2027. A player has moved before if a cycle since 2024 lists a transfer to the school now being left. That matters because the Protect College Sports Act, passed by Congress on December 20, 2026 and not yet signed as of December 22, allows one transfer without losing eligibility. Reporting says earlier moves are not expected to count.</p>
   </section>
 
   <section class="pb-page" id="offer" hidden>
@@ -875,7 +884,7 @@ const ptFiltered = () => {
   const rows = rowsOf('portal');
   if (!rows) return null;
   const g = ptParam('ptg', 'All'), o = ptParam('pto', 'All'), lv = ptParam('ptl', 'All');
-  const q = (document.getElementById('pt-search').value || '').trim().toLowerCase();
+  const q = (document.getElementById('pt-search')?.value || '').trim().toLowerCase();
   return rows.filter((r) => (g === 'All' || r.group === g) && (o === 'All' || r.origin === o) && (lv === 'All' || r.level === lv)
     && (!q || r.name.toLowerCase().includes(q))).sort((a, b) => ptCompare(ptSort, ptDir)(a, b) || ptCompare('stars', -1)(a, b) || a.name.localeCompare(b.name));
 };
@@ -888,9 +897,10 @@ const ptSelect = (name, param, all, values) => dash.draw(name, (sel) => {
 });
 ptSelect('pt-group-select', 'ptg', 'All positions', (rows) => [...new Set(rows.map((r) => r.group))].sort(orderBy(POS_ORDER)));
 ptSelect('pt-origin-select', 'pto', 'Any program', (rows) => [...new Set(rows.map((r) => r.origin))].sort((a, b) => a.localeCompare(b)));
-document.getElementById('pt-search').addEventListener('input', () => ptSet({}));
+// the player list and its controls are absent from the public site
+document.getElementById('pt-search')?.addEventListener('input', () => ptSet({}));
 document.querySelectorAll('.pt-level').forEach((b) => b.addEventListener('click', () => ptSet({ ptl: b.dataset.level })));
-document.getElementById('pt-more').addEventListener('click', () => { ptShown += PT_PAGE; dash.setParams({}); });
+document.getElementById('pt-more')?.addEventListener('click', () => { ptShown += PT_PAGE; dash.setParams({}); });
 const ptSortable = (attr, get, set) => document.querySelectorAll(`[data-${attr}]`).forEach((b) => b.addEventListener('click', () => {
   const k = b.getAttribute('data-' + attr), text = ['name', 'origin', 'team'].includes(k);
   const [cur, dir] = get();
@@ -905,11 +915,11 @@ ptSortable('pp-sort', () => [ppSort, ppDir], (k, d) => { ppSort = k; ppDir = d; 
 const ptAll = () => pick('portal_groups', (r) => r.group === 'All positions');
 const ptCarryOf = (move, group = 'All positions') => pick('portal_carry', (r) => r.move === move && r.group === group);
 dash.draw('pt-lede', (el) => {
-  const rows = rowsOf('portal'), a = ptAll();
-  if (!rows || !rows.length || !a) { el.textContent = '—'; return; }
-  const asOf = d3.utcFormat('%B %-d')(new Date(d3.max(rows, (r) => r.reported) + 'T00:00:00Z'));
+  const a = ptAll();
+  if (!a || !a.latest) { el.textContent = '—'; return; }
+  const asOf = d3.utcFormat('%B %-d')(new Date(a.latest + 'T00:00:00Z'));
   const n = d3.format(',');
-  el.textContent = `${n(a.entered)} players at FBS programs have entered the transfer portal for 2027 or said they will, ${n(a.from_a4)} of them from the A4, as of ${asOf}. ${n(a.top_third)} were top-third producers at their position this season, and ${n(rows.filter((r) => r.moved_before != null).length)} would be moving for at least the second time since 2024.`;
+  el.textContent = `${n(a.entered)} players at FBS programs have entered the transfer portal for 2027 or said they will, ${n(a.from_a4)} of them from the A4, as of ${asOf}. ${n(a.top_third)} were top-third producers at their position this season, and ${n(a.moved_before)} would be moving for at least the second time since 2024.`;
 });
 dash.draw('pt-tiles', (el) => {
   el.replaceChildren();
@@ -958,7 +968,7 @@ dash.draw('pt-program-rows', (tb) => {
   for (const r of rows.filter((x) => lv === 'All' || x.level === lv).sort((a, b) => ptCompare(ppSort, ppDir)(a, b) || ptCompare('out_top_third', -1)(a, b) || a.team.localeCompare(b.team))) {
     const tr = ptCells(tb, r.id, [[r.team], [r.conference], [r.out, 'num'], [r.out_top_third, 'num'], [ptPct(r.offense_out), 'num'], [ptPct(r.tackles_out), 'num'], [r.last_out, 'num'], [r.last_in, 'num']]);
     if (r.team === on) tr.className = 'pb-row-on';
-    if (r.out) {
+    if (r.out && document.getElementById('pt-group')) {
       tr.style.cursor = 'pointer';
       tr.addEventListener('click', () => { ptSet({ pto: r.team, ptg: 'All', ptl: 'All' }); document.getElementById('pt-group').scrollIntoView({ block: 'center' }); });
     }

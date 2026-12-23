@@ -104,6 +104,15 @@ def test_tables_show_facts_and_never_a_pay_figure(season, tmp_path):
     assert lsu["out"] == 2 and lsu["in"] == 1 and lsu["last_out"] == 2 and lsu["last_in"] == 1
     assert lsu["offense_out"] == pytest.approx(0.10 / 0.50, abs=1e-3) and lsu["tackles_out"] == pytest.approx(30 / 40, abs=1e-3)
     assert all(r["share"] is None for r in t["portal_carry"] if r["players"] < pt.MIN_GROUP)
-    for p in pt.export(season, out_dir=tmp_path):
-        assert json.loads(p.read_text())                             # strict JSON: no NaN
-        assert "NaN" not in p.read_text()
+    everyone = next(r for r in t["portal_groups"] if r["group"] == "All positions")
+    assert everyone["moved_before"] == 1 and everyone["latest"] == "2026-12-10"
+
+
+def test_export_keeps_named_players_out_of_the_public_files(season, tmp_path):
+    names = [r["name"] for r in pt.tables(season)["portal"]]
+    paths = pt.export(season, out_dir=tmp_path / "public", private_dir=tmp_path / "private")
+    for p in paths:
+        assert json.loads(p.read_text()) and "NaN" not in p.read_text()      # strict JSON: no NaN
+    assert [p.name for p in paths if p.parent.name == "private"] == ["portal.json"]
+    public = "".join(p.read_text() for p in (tmp_path / "public").iterdir())
+    assert names and not any(n in public for n in names)

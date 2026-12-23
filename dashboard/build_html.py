@@ -10,11 +10,17 @@ for the dashboard host's `dash` API, styled in Board UI's look. Run after `nil d
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data" / "dashboard"
+# Named players (`nil portal` writes them here; git ignores it). Only a claude.ai artifact, private to its owner,
+# may carry them. The site never does, and markup between the PRIVATE marks is dropped with them.
+PRIVATE_DATA = HERE.parent / "data" / "private"
+PRIVATE_SETS = {"portal"}
+PRIVATE_MARKS = re.compile(r"[ \t]*<!-- private -->\n?(.*?)<!-- /private -->\n?", re.S)
 DATASETS = ["cohorts", "curves", "releases", "validation", "rosters", "roster_groups", "totals", "season_games", "nil_flow",
             "football_validation", "portal", "portal_groups", "portal_programs", "portal_carry"]
 DEFAULT_PARAMS = {"cohort": "A4", "cut": "A4", "gender": "men", "nil": 40000, "position": "Linebacker",
@@ -206,7 +212,11 @@ def build(out: Path, page: str = "index.html", site: bool = False) -> None:
         own_css, markup, own_script = _parts((HERE / page).read_text())
         css, scripts = base_css + own_css, [base_script, own_script]
     skip = set(DATASETS) if page == "home.html" else PAGE_SKIP.get(page, set())
-    data = {k: json.loads(p.read_text()) for k in DATASETS if k not in skip and (p := DATA / f"{k}.json").exists()}
+    if site:
+        skip = skip | PRIVATE_SETS
+    data = {k: json.loads(p.read_text()) for k in DATASETS
+            if k not in skip and (p := (PRIVATE_DATA if k in PRIVATE_SETS else DATA) / f"{k}.json").exists()}
+    markup = PRIVATE_MARKS.sub(r"\1" if PRIVATE_SETS & set(data) else "", markup)
     data = {k: (v if isinstance(v, list) else v.get("rows", v)) for k, v in data.items()}
     as_json = lambda o: json.dumps(o, separators=(",", ":")).replace("</", "<\\/")
     foot = ('<p class="pb-source">Data: College Sports Commission, NIL Go Transparency Report and School Revenue-Share '
