@@ -148,7 +148,7 @@ def triangulation_report(con, path: Path | None = None) -> Path:
         "fitted tail (x1.0)": rolled.fitted.map(m), "heavy tail (x1.5)": rolled.heavy.map(m)})
     cal = tri.calibrate(df)
     cal_table = pd.DataFrame({
-        "report": cal.report, "assumption": cal.case, "football share": cal.assumed_share.map("{:.0%}".format),
+        "report": cal.report, "assumption": cal.case, "set by": cal.basis, "football share": cal.assumed_share.map("{:.0%}".format),
         "target": cal.target.map(m), "flat-tail total": cal.flat_tail_total.map(m),
         "fitted-tail total": cal.fitted_total.map(m),
         "tail multiplier": ["below a flat tail" if pd.isna(v) else f"x{v:.2f}" for v in cal.tail_mult]})

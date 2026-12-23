@@ -11,7 +11,8 @@ differs from the one behind the program totals, because one player's rank matter
   are worth together, covering far more players than any list of reported deals, and none of the test's dollars.
 
 The range also covers the top of the market. The CSC publishes nothing past the 90th percentile, and outside totals
-allow a thin or a heavy top end (triangulate.calibrate), so half the draws use each.
+allow a thin or a heavy top end, so half the draws use each. Both leave out what reported deals say about the top
+(triangulate.REPORTED_QB_P99, which the program totals use), so that the deals stay a fair test here.
 
 `check` sets the values against a list of reported deals (data/private/deals.csv, claims.CLAIM_COLUMNS plus `season`
 and `note`). A deal described as revenue share is compared in dollars. A package, or a report that doesn't say what it

@@ -42,88 +42,88 @@ Within each group: last season's production (usage and expected points added on 
 
 ## Market value by program
 
-Average $15.7M against a calendar-2026 cap of $21.04M. 5 rosters would cost more than the cap at market rates, so their players must take less than market in revenue share or be paid through NIL.
+Average $16.2M against a calendar-2026 cap of $21.04M. 8 rosters would cost more than the cap at market rates, so their players must take less than market in revenue share or be paid through NIL.
 
 |   rank | program           | conference       |   players | market value   | 80% range        | vs cap   | top-5 share   |
 |-------:|:------------------|:-----------------|----------:|:---------------|:-----------------|:---------|:--------------|
-|      1 | Georgia           | SEC              |       128 | $23.7M         | $21.1M to $26.0M | 113%     | 17%           |
-|      2 | Texas             | SEC              |       111 | $21.9M         | $19.7M to $24.1M | 104%     | 20%           |
-|      3 | Notre Dame        | FBS Independents |       111 | $21.4M         | $19.1M to $23.6M | 102%     | 17%           |
-|      4 | Texas A&M         | SEC              |       122 | $21.3M         | $18.9M to $23.7M | 101%     | 17%           |
-|      5 | Ohio State        | Big Ten          |       119 | $21.2M         | $19.1M to $23.7M | 101%     | 20%           |
-|      6 | LSU               | SEC              |       113 | $21.0M         | $18.7M to $23.2M | 100%     | 19%           |
-|      7 | Alabama           | SEC              |       128 | $20.3M         | $18.0M to $22.8M | 96%      | 17%           |
-|      8 | Ole Miss          | SEC              |       121 | $20.1M         | $17.6M to $22.2M | 95%      | 20%           |
-|      9 | USC               | Big Ten          |       128 | $19.5M         | $17.3M to $21.9M | 93%      | 20%           |
-|     10 | Miami             | ACC              |       117 | $19.3M         | $17.1M to $21.4M | 92%      | 17%           |
-|     11 | Michigan          | Big Ten          |       119 | $19.0M         | $16.8M to $21.1M | 90%      | 20%           |
-|     12 | Oregon            | Big Ten          |       113 | $19.0M         | $16.8M to $21.0M | 90%      | 23%           |
-|     13 | Tennessee         | SEC              |       112 | $18.8M         | $16.4M to $21.4M | 89%      | 17%           |
-|     14 | Florida           | SEC              |       117 | $18.2M         | $16.0M to $20.3M | 86%      | 17%           |
-|     15 | Clemson           | ACC              |       121 | $18.1M         | $16.2M to $20.4M | 86%      | 17%           |
-|     16 | Oklahoma          | SEC              |       114 | $17.5M         | $15.4M to $19.9M | 83%      | 18%           |
-|     17 | South Carolina    | SEC              |       112 | $17.3M         | $15.3M to $19.5M | 82%      | 20%           |
-|     18 | Auburn            | SEC              |       113 | $16.7M         | $14.7M to $19.1M | 79%      | 21%           |
-|     19 | Nebraska          | Big Ten          |       115 | $16.6M         | $14.4M to $18.9M | 79%      | 21%           |
-|     20 | Texas Tech        | Big 12           |       110 | $16.5M         | $14.4M to $19.0M | 79%      | 22%           |
-|     21 | UCLA              | Big Ten          |       120 | $16.5M         | $14.4M to $18.6M | 78%      | 22%           |
-|     22 | Virginia Tech     | ACC              |       120 | $16.2M         | $13.9M to $18.4M | 77%      | 20%           |
-|     23 | Penn State        | Big Ten          |       112 | $16.1M         | $13.7M to $18.2M | 76%      | 20%           |
-|     24 | Mississippi State | SEC              |       116 | $15.7M         | $13.8M to $18.3M | 75%      | 21%           |
-|     25 | Missouri          | SEC              |       113 | $15.5M         | $13.6M to $17.6M | 74%      | 21%           |
-|     26 | NC State          | ACC              |       128 | $15.4M         | $13.5M to $18.1M | 73%      | 22%           |
-|     27 | Syracuse          | ACC              |       112 | $15.3M         | $13.2M to $18.0M | 73%      | 25%           |
-|     28 | Oklahoma State    | Big 12           |       116 | $15.2M         | $13.1M to $17.1M | 72%      | 25%           |
-|     29 | SMU               | ACC              |       107 | $15.1M         | $13.4M to $17.3M | 72%      | 21%           |
-|     30 | Virginia          | ACC              |       122 | $15.1M         | $13.0M to $17.7M | 72%      | 22%           |
-|     31 | Rutgers           | Big Ten          |       134 | $15.1M         | $13.0M to $17.1M | 72%      | 20%           |
-|     32 | Minnesota         | Big Ten          |       113 | $15.0M         | $12.9M to $17.2M | 71%      | 21%           |
-|     33 | Florida State     | ACC              |       108 | $14.7M         | $12.9M to $17.3M | 70%      | 21%           |
-|     34 | Northwestern      | Big Ten          |       124 | $14.7M         | $12.5M to $17.1M | 70%      | 25%           |
-|     35 | Arkansas          | SEC              |       122 | $14.6M         | $12.7M to $17.0M | 69%      | 20%           |
-|     36 | West Virginia     | Big 12           |       124 | $14.6M         | $12.6M to $16.6M | 69%      | 20%           |
-|     37 | Colorado          | Big 12           |       106 | $14.6M         | $12.6M to $16.5M | 69%      | 21%           |
-|     38 | Wisconsin         | Big Ten          |       113 | $14.5M         | $12.6M to $16.8M | 69%      | 23%           |
-|     39 | Arizona State     | Big 12           |       107 | $14.5M         | $12.1M to $16.4M | 69%      | 23%           |
-|     40 | Kentucky          | SEC              |       111 | $14.5M         | $12.4M to $16.6M | 69%      | 21%           |
-|     41 | Indiana           | Big Ten          |       106 | $14.4M         | $12.5M to $16.7M | 69%      | 22%           |
-|     42 | Vanderbilt        | SEC              |       117 | $14.4M         | $12.5M to $16.7M | 68%      | 20%           |
-|     43 | Kansas State      | Big 12           |       112 | $14.4M         | $12.6M to $16.5M | 68%      | 23%           |
-|     44 | Houston           | Big 12           |       115 | $14.2M         | $12.1M to $16.4M | 68%      | 27%           |
-|     45 | Utah              | Big 12           |       112 | $14.2M         | $12.1M to $16.4M | 67%      | 22%           |
-|     46 | Louisville        | ACC              |       108 | $14.1M         | $12.1M to $16.3M | 67%      | 22%           |
-|     47 | Washington        | Big Ten          |       104 | $14.0M         | $12.1M to $16.3M | 67%      | 23%           |
-|     48 | Georgia Tech      | ACC              |       108 | $14.0M         | $12.2M to $16.2M | 67%      | 20%           |
-|     49 | Baylor            | Big 12           |       112 | $13.9M         | $11.9M to $16.2M | 66%      | 24%           |
-|     50 | Kansas            | Big 12           |       116 | $13.8M         | $11.9M to $15.7M | 66%      | 20%           |
-|     51 | North Carolina    | ACC              |       111 | $13.6M         | $12.0M to $15.9M | 65%      | 20%           |
-|     52 | Maryland          | Big Ten          |       110 | $13.6M         | $11.5M to $15.7M | 64%      | 26%           |
-|     53 | California        | ACC              |       112 | $13.5M         | $11.6M to $16.0M | 64%      | 22%           |
-|     54 | Illinois          | Big Ten          |       117 | $13.5M         | $11.9M to $15.6M | 64%      | 23%           |
-|     55 | Iowa              | Big Ten          |       111 | $13.5M         | $11.4M to $15.5M | 64%      | 21%           |
-|     56 | Iowa State        | Big 12           |       126 | $13.4M         | $11.5M to $15.8M | 64%      | 23%           |
-|     57 | Purdue            | Big Ten          |       118 | $13.3M         | $11.7M to $15.4M | 63%      | 21%           |
-|     58 | TCU               | Big 12           |       114 | $13.3M         | $11.4M to $15.3M | 63%      | 23%           |
-|     59 | Cincinnati        | Big 12           |       112 | $13.3M         | $11.4M to $15.7M | 63%      | 25%           |
-|     60 | Boston College    | ACC              |       123 | $13.2M         | $11.5M to $15.1M | 63%      | 21%           |
-|     61 | UCF               | Big 12           |       109 | $13.2M         | $11.3M to $15.4M | 63%      | 22%           |
-|     62 | Wake Forest       | ACC              |       118 | $12.8M         | $10.8M to $14.8M | 61%      | 22%           |
-|     63 | Pittsburgh        | ACC              |       113 | $12.7M         | $10.9M to $14.9M | 60%      | 23%           |
-|     64 | Arizona           | Big 12           |       109 | $12.6M         | $11.0M to $14.8M | 60%      | 23%           |
-|     65 | Stanford          | ACC              |       113 | $12.4M         | $10.7M to $14.3M | 59%      | 21%           |
-|     66 | BYU               | Big 12           |       119 | $12.4M         | $10.6M to $14.3M | 59%      | 23%           |
-|     67 | Duke              | ACC              |       102 | $12.2M         | $10.1M to $14.4M | 58%      | 25%           |
-|     68 | Michigan State    | Big Ten          |       110 | $11.8M         | $10.1M to $13.9M | 56%      | 24%           |
+|      1 | Georgia           | SEC              |       128 | $25.0M         | $22.1M to $27.7M | 119%     | 19%           |
+|      2 | Texas             | SEC              |       111 | $23.2M         | $20.7M to $25.8M | 110%     | 22%           |
+|      3 | Ohio State        | Big Ten          |       119 | $22.6M         | $20.1M to $25.3M | 107%     | 23%           |
+|      4 | Notre Dame        | FBS Independents |       111 | $22.4M         | $20.0M to $24.9M | 106%     | 19%           |
+|      5 | Texas A&M         | SEC              |       122 | $22.3M         | $19.5M to $24.9M | 106%     | 18%           |
+|      6 | LSU               | SEC              |       113 | $22.2M         | $19.5M to $24.8M | 105%     | 20%           |
+|      7 | Alabama           | SEC              |       128 | $21.3M         | $18.8M to $24.1M | 101%     | 19%           |
+|      8 | Ole Miss          | SEC              |       121 | $21.1M         | $18.4M to $23.7M | 100%     | 22%           |
+|      9 | USC               | Big Ten          |       128 | $20.2M         | $17.9M to $23.0M | 96%      | 21%           |
+|     10 | Miami             | ACC              |       117 | $20.2M         | $18.0M to $22.5M | 96%      | 19%           |
+|     11 | Oregon            | Big Ten          |       113 | $20.1M         | $17.6M to $22.7M | 95%      | 26%           |
+|     12 | Michigan          | Big Ten          |       119 | $19.9M         | $17.5M to $22.3M | 95%      | 22%           |
+|     13 | Tennessee         | SEC              |       112 | $19.6M         | $17.1M to $22.3M | 93%      | 19%           |
+|     14 | Florida           | SEC              |       117 | $18.9M         | $16.5M to $21.3M | 90%      | 18%           |
+|     15 | Clemson           | ACC              |       121 | $18.8M         | $16.7M to $21.2M | 89%      | 19%           |
+|     16 | Oklahoma          | SEC              |       114 | $18.2M         | $16.0M to $20.7M | 86%      | 20%           |
+|     17 | South Carolina    | SEC              |       112 | $18.0M         | $15.8M to $20.3M | 85%      | 22%           |
+|     18 | Auburn            | SEC              |       113 | $17.2M         | $15.1M to $19.9M | 82%      | 22%           |
+|     19 | UCLA              | Big Ten          |       120 | $17.1M         | $14.9M to $19.5M | 81%      | 24%           |
+|     20 | Texas Tech        | Big 12           |       110 | $17.1M         | $14.8M to $19.9M | 81%      | 22%           |
+|     21 | Nebraska          | Big Ten          |       115 | $17.0M         | $14.7M to $19.7M | 81%      | 22%           |
+|     22 | Penn State        | Big Ten          |       112 | $16.7M         | $14.1M to $18.9M | 79%      | 21%           |
+|     23 | Virginia Tech     | ACC              |       120 | $16.5M         | $14.2M to $18.9M | 79%      | 21%           |
+|     24 | Mississippi State | SEC              |       116 | $16.2M         | $14.1M to $19.0M | 77%      | 22%           |
+|     25 | Missouri          | SEC              |       113 | $16.0M         | $13.9M to $18.2M | 76%      | 22%           |
+|     26 | Oklahoma State    | Big 12           |       116 | $15.9M         | $13.4M to $18.1M | 75%      | 27%           |
+|     27 | NC State          | ACC              |       128 | $15.9M         | $13.8M to $18.8M | 75%      | 24%           |
+|     28 | Syracuse          | ACC              |       112 | $15.9M         | $13.6M to $18.9M | 75%      | 26%           |
+|     29 | SMU               | ACC              |       107 | $15.6M         | $13.9M to $18.0M | 74%      | 22%           |
+|     30 | Rutgers           | Big Ten          |       134 | $15.5M         | $13.3M to $17.5M | 74%      | 22%           |
+|     31 | Virginia          | ACC              |       122 | $15.5M         | $13.4M to $18.3M | 74%      | 23%           |
+|     32 | Minnesota         | Big Ten          |       113 | $15.4M         | $13.2M to $17.9M | 73%      | 22%           |
+|     33 | Northwestern      | Big Ten          |       124 | $15.2M         | $12.6M to $17.7M | 72%      | 26%           |
+|     34 | Florida State     | ACC              |       108 | $15.1M         | $13.1M to $17.9M | 72%      | 22%           |
+|     35 | West Virginia     | Big 12           |       124 | $15.0M         | $12.9M to $17.2M | 71%      | 22%           |
+|     36 | Colorado          | Big 12           |       106 | $15.0M         | $12.9M to $17.1M | 71%      | 23%           |
+|     37 | Arkansas          | SEC              |       122 | $15.0M         | $12.8M to $17.5M | 71%      | 21%           |
+|     38 | Indiana           | Big Ten          |       106 | $14.9M         | $13.0M to $17.4M | 71%      | 24%           |
+|     39 | Wisconsin         | Big Ten          |       113 | $14.9M         | $12.9M to $17.5M | 71%      | 24%           |
+|     40 | Kentucky          | SEC              |       111 | $14.9M         | $12.7M to $17.1M | 71%      | 23%           |
+|     41 | Arizona State     | Big 12           |       107 | $14.8M         | $12.4M to $17.1M | 71%      | 24%           |
+|     42 | Houston           | Big 12           |       115 | $14.8M         | $12.5M to $17.0M | 70%      | 29%           |
+|     43 | Kansas State      | Big 12           |       112 | $14.7M         | $12.9M to $17.3M | 70%      | 24%           |
+|     44 | Vanderbilt        | SEC              |       117 | $14.7M         | $12.8M to $17.1M | 70%      | 21%           |
+|     45 | Louisville        | ACC              |       108 | $14.6M         | $12.5M to $17.0M | 69%      | 23%           |
+|     46 | Utah              | Big 12           |       112 | $14.5M         | $12.4M to $17.0M | 69%      | 24%           |
+|     47 | Washington        | Big Ten          |       104 | $14.5M         | $12.3M to $17.0M | 69%      | 25%           |
+|     48 | Georgia Tech      | ACC              |       108 | $14.5M         | $12.4M to $16.6M | 69%      | 21%           |
+|     49 | Baylor            | Big 12           |       112 | $14.2M         | $12.1M to $16.7M | 67%      | 25%           |
+|     50 | Kansas            | Big 12           |       116 | $14.1M         | $12.1M to $16.1M | 67%      | 21%           |
+|     51 | North Carolina    | ACC              |       111 | $14.0M         | $12.2M to $16.5M | 67%      | 22%           |
+|     52 | Maryland          | Big Ten          |       110 | $13.9M         | $11.8M to $16.4M | 66%      | 27%           |
+|     53 | California        | ACC              |       112 | $13.9M         | $11.9M to $16.3M | 66%      | 23%           |
+|     54 | Illinois          | Big Ten          |       117 | $13.8M         | $12.0M to $16.1M | 66%      | 23%           |
+|     55 | Iowa              | Big Ten          |       111 | $13.7M         | $11.6M to $16.0M | 65%      | 22%           |
+|     56 | Iowa State        | Big 12           |       126 | $13.7M         | $11.6M to $16.2M | 65%      | 24%           |
+|     57 | TCU               | Big 12           |       114 | $13.6M         | $11.6M to $15.8M | 65%      | 24%           |
+|     58 | Purdue            | Big Ten          |       118 | $13.6M         | $11.9M to $15.8M | 64%      | 22%           |
+|     59 | Cincinnati        | Big 12           |       112 | $13.5M         | $11.5M to $16.3M | 64%      | 27%           |
+|     60 | UCF               | Big 12           |       109 | $13.5M         | $11.7M to $15.7M | 64%      | 23%           |
+|     61 | Boston College    | ACC              |       123 | $13.5M         | $11.6M to $15.5M | 64%      | 21%           |
+|     62 | Wake Forest       | ACC              |       118 | $13.0M         | $11.0M to $15.2M | 62%      | 23%           |
+|     63 | Pittsburgh        | ACC              |       113 | $12.9M         | $11.0M to $15.3M | 61%      | 24%           |
+|     64 | Arizona           | Big 12           |       109 | $12.9M         | $11.2M to $15.2M | 61%      | 24%           |
+|     65 | BYU               | Big 12           |       119 | $12.7M         | $10.8M to $14.6M | 61%      | 24%           |
+|     66 | Stanford          | ACC              |       113 | $12.7M         | $10.8M to $14.7M | 60%      | 22%           |
+|     67 | Duke              | ACC              |       102 | $12.5M         | $10.3M to $14.9M | 59%      | 26%           |
+|     68 | Michigan State    | Big Ten          |       110 | $12.1M         | $10.2M to $14.3M | 57%      | 25%           |
 
 ## By conference
 
 | conference       |   programs | mean   | low    | high   |
 |:-----------------|-----------:|:-------|:-------|:-------|
-| ACC              |         17 | $14.6M | $12.2M | $19.3M |
-| Big 12           |         16 | $14.0M | $12.4M | $16.5M |
-| Big Ten          |         18 | $15.6M | $11.8M | $21.2M |
-| FBS Independents |          1 | $21.4M | $21.4M | $21.4M |
-| SEC              |         16 | $18.2M | $14.4M | $23.7M |
+| ACC              |         17 | $15.0M | $12.5M | $20.2M |
+| Big 12           |         16 | $14.4M | $12.7M | $17.1M |
+| Big Ten          |         18 | $16.2M | $12.1M | $22.6M |
+| FBS Independents |          1 | $22.4M | $22.4M | $22.4M |
+| SEC              |         16 | $19.0M | $14.7M | $25.0M |
 
 ## Limits
 

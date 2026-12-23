@@ -138,12 +138,13 @@ def build(con: duckdb.DuckDBPyConnection) -> dict[str, list[dict]]:
 def totals(df: pd.DataFrame) -> list[dict]:
     """A4 football revenue share per program from the triangulation: the floor the percentiles imply with no
     model, its share of the calendar-2026 cap, and the A4 quarterback 99th percentile under the fitted tail
-    and under the tail calibrated to the cap."""
+    and under the calibrated one, with what set it and the share of the cap it gives football."""
     from . import triangulate as tri
 
     pp = tri.per_program(tri.roll_up(tri.cohort_totals(df)))
     cal = tri.calibrate(df)
-    mult = float(cal[(cal.report == "revenue_share") & (cal.case == "central")].tail_mult.iloc[0])
+    central = cal[(cal.report == "revenue_share") & (cal.case == "central")].iloc[0]
+    mult = float(central.tail_mult)
     qb = bm.find(bm.curves(df)[0], "revenue_share", "Football", "Quarterback", "A4")
     fb = tri.football_a4_cap_year(df)          # cap-year terms, to compare with CAPS
     na = tri.calibrate_non_a4(df)
@@ -152,7 +153,8 @@ def totals(df: pd.DataFrame) -> list[dict]:
     return [{"id": "revenue_share|A4", "report": "revenue_share", "cohort": "A4", "programs": pp["programs"],
              "rostered_per_program": round(pp["rostered_per_program"], 1), "floor_per_program": round(pp["floor"]),
              "floor_cap_share": round(pp["floor_cap_share"], 4), "cap": tri.CAP_CALENDAR_2026,
-             "tail_mult": round(mult, 4), "qb_p90": dict(qb.published[qb.population]).get(90),
+             "tail_mult": round(mult, 4), "tail_basis": central.basis, "football_share": round(float(central.assumed_share), 4),
+             "qb_p90": dict(qb.published[qb.population]).get(90),
              "qb_p99_fitted": round(tri.tail_value(qb, 99, 1.0)), "qb_p99_calibrated": round(tri.tail_value(qb, 99, mult)),
              "caps_total": caps["caps_total"], "caps_athletes": caps["athletes_caps"], "caps_floor": round(caps["floor_total"]),
              "caps_estimate": round(caps["estimate_total"]), "caps_fitted": round(caps["fitted_total"]),

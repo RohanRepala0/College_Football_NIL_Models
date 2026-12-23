@@ -60,7 +60,7 @@
       <article class="pb-find">
         <span class="pb-find-k">The top of the quarterback market</span>
         <span class="pb-find-v" data-draw="f-qb-p99" data-source="totals" data-field="qb_p99_calibrated" data-row="0">—</span>
-        <p>is about where the 99th percentile of A4 quarterback revenue share sits once football is held to its share of the cap. The CSC's table stops at the 90th, <b data-draw="f-qb-p90" data-source="totals" data-field="qb_p90" data-row="0">—</b>; a lognormal tail with no constraint would have said <b data-draw="f-qb-fit" data-source="totals" data-field="qb_p99_fitted" data-row="0">—</b>.</p>
+        <p>is about where the 99th percentile of A4 quarterback revenue share sits. The CSC's table stops at the 90th, <b data-draw="f-qb-p90" data-source="totals" data-field="qb_p90" data-row="0">—</b>. Past it, this is <span data-draw="f-qb-how" data-source="totals" data-field="tail_basis" data-row="0">—</span>, which puts football at <b data-draw="f-qb-share" data-source="totals" data-field="football_share" data-row="0">—</b> of the cap. A lognormal tail with no constraint would have said <b data-draw="f-qb-fit" data-source="totals" data-field="qb_p99_fitted" data-row="0">—</b>.</p>
         <button class="pb-go" data-go="offer">Offer check</button>
       </article>
       <article class="pb-find">
@@ -402,7 +402,7 @@
         <div class="pb-chart" data-draw="nil-chart" data-source="curves cohorts"></div>
       </article>
     </div>
-    <p class="pb-foot">The large number is the curve's estimate. Under it, "published" names the percentiles the CSC printed on either side of the amount, which hold with no model at all. A range such as "10th to 50th" means many athletes got exactly that amount. Past the 90th, the A4 tail is held to football's share of the revenue-share cap, and the non-A4 tail to what CAPS recorded schools paying in year one. Revenue share and NIL Go are separate reports and are never combined.</p>
+    <p class="pb-foot">The large number is the curve's estimate. Under it, "published" names the percentiles the CSC printed on either side of the amount, which hold with no model at all. A range such as "10th to 50th" means many athletes got exactly that amount. Past the 90th, the A4 tail is the higher of two: what an assumed 75% of the revenue-share cap leaves room for, and the lowest that fits press reports of revenue-share deals. The reports are few and all of stars, so treat the top as uncertain. The non-A4 tail is held to what CAPS recorded schools paying in year one. Revenue share and NIL Go are separate reports and are never combined.</p>
   </section>
 
   <section class="pb-page" id="market" hidden>
@@ -1203,7 +1203,7 @@ dash.draw('pv-tiles', (el) => {
   if (c.median_miss != null) tile('Typical miss in dollars', pct0(c.median_miss), `between our middle figure and the reported one, on ${c.revenue_share} revenue-share deals. That is too few to be sure of the size.`);
   if (c.order != null) tile('Puts deals in order', c.order.toFixed(2), `rank correlation with the reported amounts, where 1 is perfect. Giving every player his position's average scores ${c.order_average.toFixed(2)}, ${c.order_average > c.order ? 'which is better' : 'which is worse'}.`);
   const t = c.top_end;
-  if (t && t.qb_p99_needed) tile('Top of the market', pvUsd(t.qb_p99_needed), `is the lowest 99th percentile for quarterbacks that fits the reported deals. The other tabs use ${pvUsd(t.qb_p99)}, which looks too low.`);
+  if (t && t.qb_p99_needed) tile('Top of the market', pvUsd(t.qb_p99_needed), `is the lowest 99th percentile for quarterbacks that fits the reported deals. The other tabs now use it. The estimates here don't, so that the deals stay a fair test.`);
 });
 dash.draw('pv-deals', (tb) => {
   tb.replaceChildren();

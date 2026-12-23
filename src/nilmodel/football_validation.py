@@ -385,8 +385,8 @@ def verdicts(result: dict) -> pd.DataFrame:
         ("Offer check: NIL Go", "caution",
          f"Held-out values miss by {nil_in:.0f} percentile points: flat payment tiers and wide gaps make NIL percentiles coarse."),
         ("Anything past the published 90th", "caution",
-         f"The A4 quarterback revenue-share 99th is {_m(t.loc[('revenue_share', 'central'), 'qb_p99'])} at the central "
-         f"assumption and up to {_m(t.loc[('revenue_share', 'high'), 'qb_p99'])} under the most generous total; NIL "
+         f"The A4 quarterback revenue-share 99th is {_m(t.loc[('revenue_share', 'central'), 'qb_p99'])} in the central "
+         f"case, the lowest that fits press reports of revenue-share deals, and up to {_m(t.loc[('revenue_share', 'high'), 'qb_p99'])} under the most generous total; NIL "
          f"{_m(t.loc[('nil_go', 'central'), 'qb_p99'])} to {_m(t.loc[('nil_go', 'high'), 'qb_p99'])}. Quote ranges."),
         ("Floor on A4 program spending", "ready", "Needs no model: it follows from the published percentiles."),
         ("Roster market value, program level", "ready",

@@ -264,6 +264,7 @@ def retention_cmd(cycle: int = typer.Option(2027, help="The season players would
 def player_values_cmd(deals: Path = typer.Option(None, help="Reported deals (default: data/private/deals.csv).")):
     """A revenue-share range for each A4 player, tested on reported deals. Writes only to data/private (after `nil retention`)."""
     from . import playervalue as pv
+    from . import triangulate as tri
 
     paths, c = pv.export(_con(), deals)
     for path in paths:
@@ -271,6 +272,9 @@ def player_values_cmd(deals: Path = typer.Option(None, help="Reported deals (def
     if c:
         typer.echo(f"{c['inside']} of {c['revenue_share']} revenue-share deals inside the range; {c['top_tenth']} of {c['found']} "
                    "reported players ranked in the top tenth of their position")
+        needed = c["top_end"]["qb_p99_needed"]
+        typer.echo(f"the revenue-share deals fit a quarterback 99th percentile of ${needed:,.0f} or more; the program totals use at "
+                   f"least ${tri.REPORTED_QB_P99:,.0f}" if needed else "the revenue-share deals fit no top end the outside totals allow")
 
 
 @app.command("dashboard-data")

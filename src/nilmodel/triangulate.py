@@ -40,6 +40,11 @@ TAIL_SCENARIOS = {"light": 0.5, "fitted": 1.0, "heavy": 1.5}   # multipliers on 
 # CAPS year-one totals allow (`football_share_bound`): A4 schools can't pay more than the cap, and their
 # other sports were paid at least the published percentiles' floor.
 FOOTBALL_CAP_SHARE = (0.75, 0.60, 0.90)
+# At 75% the central tail leaves no room for the largest revenue-share deals in the press. This is the lowest A4
+# quarterback 99th percentile that three reported deals fit (`playervalue.top_end`, which `nil player-values` prints;
+# the deals themselves stay in data/private). The central case never sits below it. It is a floor from three press
+# reports, not an estimate of the top, and it is in dollars so that a new release's percentiles refit the tail to it.
+REPORTED_QB_P99 = 2_645_000
 # CAPS, the first cap year (July 1, 2025 to June 30, 2026), from the CSC's release of Oct 19, 2026: what schools
 # paid athletes directly, with 68 schools at the cap or within 5% of it.
 CAPS_2025_26 = {"revenue_share": 1_770_453_776, "alston": 42_034_090, "scholarships": 163_485_499,
@@ -186,7 +191,9 @@ def constraint_notes(df: pd.DataFrame | None = None) -> list[str]:
     return [
         "Revenue share: A4 football spending per program = football's share of the calendar-2026 cap "
         f"(${CAP_CALENDAR_2026 / 1e6:.2f}M, the average of the 2025-26 and 2026-27 caps). Football's share is assumed "
-        f"to be {mid:.0%}, tested from {low:.0%} to {high:.0%}{held}.",
+        f"to be {mid:.0%}, tested from {low:.0%} to {high:.0%}{held}. The central case is raised, where needed, until the A4 "
+        f"quarterback 99th percentile reaches ${REPORTED_QB_P99 / 1e6:.2f}M, the lowest that fits three press reports of "
+        "revenue-share deals.",
         f"NIL Go: football's cleared value, {start:%b} {start.day} to {end:%b} {end.day}, {end.year}, is a share of all sports' "
         f"cleared value: {how}. "
         f"Football's share is assumed to be {NIL_FOOTBALL_SHARE[0]:.0%}, tested from {NIL_FOOTBALL_SHARE[1]:.0%} to "
@@ -321,9 +328,21 @@ def calibrate_non_a4(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def calibrate(df: pd.DataFrame) -> pd.DataFrame:
+def reported_tail(df: pd.DataFrame) -> float | None:
+    """The A4 football revenue-share tail multiplier that puts the quarterback 99th percentile at REPORTED_QB_P99."""
+    qb = bm.find(bm.curves(df)[0], "revenue_share", "Football", "Quarterback", "A4")
+    if qb is None or not qb.fitted or not qb.tail_slope:
+        return None
+    q1, v1, _ = qb.knots[-1]
+    return max(0.0, math.log(REPORTED_QB_P99 / v1) / (qb.tail_slope * (norm.ppf(0.99) - norm.ppf(q1))))
+
+
+def calibrate(df: pd.DataFrame, reports: bool = True) -> pd.DataFrame:
     """Tail multipliers that make each report's football total match its outside constraint, at the
-    central assumption and at each end of its range."""
+    central assumption and at each end of its range. The revenue-share central case is then raised to
+    `reported_tail` when it falls short (never past the high case), and its share and target become the ones that
+    tail implies; `basis` says which set it. `reports=False` leaves reported deals out, for anything that is
+    itself a test of reported deals."""
     specs = [("revenue_share", ("A4",), A4_FOOTBALL_PROGRAMS * CAP_CALENDAR_2026, football_cap_share(df)),
              ("nil_go", ("A4", *sorted(NON_A4_COHORTS)), nil_go_cleared(*nil_go_window(df))[0], NIL_FOOTBALL_SHARE)]
     rows = []
@@ -331,8 +350,14 @@ def calibrate(df: pd.DataFrame) -> pd.DataFrame:
         parts = football_parts(df, report, cohorts)
         for case, share in (("central", mid), ("low", low), ("high", high)):
             rows.append({"report": report, "case": case, "assumed_share": share, "target": base * share,
-                         "tail_mult": solve_tail(parts, base * share),
+                         "tail_mult": solve_tail(parts, base * share), "basis": "total",
                          "fitted_total": parts_total(parts, 1.0), "flat_tail_total": parts_total(parts, 0.0)})
+        if report == "revenue_share" and reports and (floor := reported_tail(df)) is not None:
+            central, heaviest = rows[-3], rows[-1]["tail_mult"]
+            floor = floor if heaviest is None else min(floor, heaviest)
+            if central["tail_mult"] is None or central["tail_mult"] < floor:
+                total = parts_total(parts, floor)
+                central.update(tail_mult=floor, target=total, assumed_share=total / base, basis="reported deals")
     return pd.DataFrame(rows)
 
 
@@ -351,7 +376,9 @@ def tail_value(curve: bm.Curve, percentile: float, tail_mult: float) -> float:
     return float(tail_quantile(curve, percentile / 100, tail_mult))
 
 
-def football_a4_cap_year(df: pd.DataFrame) -> float:
-    """A4 football revenue share over CAPS's first cap year at the central share of the 2025-26 cap: the
+def football_a4_cap_year(df: pd.DataFrame, reports: bool = True) -> float:
+    """A4 football revenue share over CAPS's first cap year at the central case's share of the 2025-26 cap: the
     football figure that compares with CAPS's year-one totals (the calibration itself uses calendar 2026)."""
-    return football_cap_share(df)[0] * A4_FOOTBALL_PROGRAMS * CAP_2025_26
+    cal = calibrate(df, reports)
+    share = float(cal[(cal.report == "revenue_share") & (cal.case == "central")].assumed_share.iloc[0])
+    return share * A4_FOOTBALL_PROGRAMS * CAP_2025_26

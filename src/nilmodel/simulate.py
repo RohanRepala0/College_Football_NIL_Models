@@ -33,7 +33,7 @@ SCENARIOS = {"weak features": (0.5, 0.3), "strong features": (0.8, 0.6)}   # eac
 
 
 def football_transports(published: pd.DataFrame, tail_mult: float | None = None) -> dict[str, ex.Transport]:
-    """A4 football revenue-share transport per position, tail calibrated to the cap at the central case."""
+    """A4 football revenue-share transport per position, tail at the triangulation's central case."""
     if tail_mult is None:
         cal = tri.calibrate(published)
         tail_mult = float(cal[(cal.report == "revenue_share") & (cal.case == "central")].tail_mult.iloc[0])

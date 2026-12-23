@@ -139,8 +139,9 @@ def tail_counts(placed: pd.DataFrame, published: pd.DataFrame) -> pd.DataFrame:
 def lenient_tails(published: pd.DataFrame, case: str = "high") -> dict[str, float]:
     """Per report, a football tail multiplier from the triangulation: "high" is the heaviest tail the
     outside totals allow (strong evidence when a claim fails even under it); "central" is the best
-    estimate (moderate evidence)."""
-    cal = tri.calibrate(published)
+    estimate from those totals (moderate evidence). Reported deals are left out of both: a claim can't be
+    tested against a curve that claims helped set."""
+    cal = tri.calibrate(published, reports=False)
     mult = cal[cal.case == case].set_index("report").tail_mult
     return {r: (1.0 if pd.isna(m) else float(m)) for r, m in mult.items()}
 

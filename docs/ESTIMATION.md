@@ -68,7 +68,8 @@ flowchart LR
   every sport**, with no model.
 - The fitted lognormal tail would put football at 97% of the cap, and NIL Go football above every sport's
   cleared value through August. Calibrated to the cap (football at 75% of it) and to NIL Go's totals
-  (football at 55%), the upper tails are **x0.20 and x0.44** of the fitted slope. The A4 QB 99th percentile
+  (football at 55%), the upper tails are **x0.20 and x0.44** of the fitted slope. (Since December the revenue-share tail
+  is also held high enough to fit reported deals: see "What's next".) The A4 QB 99th percentile
   moves from $9.4M to $2.3M in revenue share, and from $13.6M to $3.2M in NIL. NIL Go's all-sports total for
   Jan 1 to Sep 30 comes from the captured NIL Data Reports ($550.01M; September is its share of the September-October
   report's days); before that report it was an assumed September, which gave x0.48 and $3.5M
@@ -139,10 +140,14 @@ and lets truth discovery compare sources.
   inside its 80% range and two above. It ranked 16 of 18 players with a reported deal in the top tenth of their
   position, but giving everyone his position's average put the amounts in better order (0.59 against 0.43). About 30
   revenue-share-only deals, not all of them stars, would be needed to know the range's real coverage within 15 points.
-- **The top of the market.** Those three deals are too large for the central tail used in the program totals. The
-  lightest tail they fit moves the quarterback 99th percentile from $2.0M to $2.6M and a typical program's total by
-  about 3%, with the order of programs nearly unchanged (rank correlation 0.998). The published figures still use the
-  central tail.
+- **The top of the market: raised.** Those three deals were too large for the central tail, which held A4 football to 75%
+  of the cap. The central case is now the higher of that and the lowest tail the deals fit (`tri.REPORTED_QB_P99`): the
+  quarterback 99th percentile goes from $2.0M to $2.6M, the tail from x0.10 to x0.27 of the fitted slope, and football's
+  share of the cap from 75% to 78%, close to the 77% the other A4 sports' published pay leaves for it. A typical program's
+  market value rises 2.9%; the order of programs hardly moves (rank correlation 0.999) and no surplus call changes. The
+  cost is a looser fit to CAPS's year one: the published cohorts now add up to 2% more than schools paid. This rests on
+  three press reports, all of stars, so it is a floor under the top, not an estimate of it. `nil claims` and the player
+  prototype's test still use the tail from outside totals alone, because a deal can't be tested against a curve it set.
 - **Football totals from public records.** UCLA ($14.1M) and California ($14.0M) disclosed football revenue share for
   2025-26. Adding up the prototype's players gives $13.6M to $20.2M and $11.9M to $17.0M.
 - **Your claims.** The ledger you research goes straight into `nil claims`; sources reporting the same

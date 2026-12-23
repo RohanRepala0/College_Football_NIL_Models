@@ -48,6 +48,18 @@ def test_first_real_release(con):
     cal = tri.calibrate(df).set_index(["report", "case"]).tail_mult
     assert 0 < cal["revenue_share", "central"] < cal["revenue_share", "high"] < 1
     assert 0 < cal["nil_go", "central"] < cal["nil_go", "high"] < 1
+    # reported deals raise the central revenue-share case, and nothing else
+    full, alone = (tri.calibrate(df, reports=r).set_index(["report", "case"]) for r in (True, False))
+    at = ("revenue_share", "central")
+    assert alone.loc[at, "assumed_share"] == 0.75 and (alone.basis == "total").all()
+    assert full.loc[at, "basis"] == "reported deals" and full.loc[at, "tail_mult"] > alone.loc[at, "tail_mult"]
+    assert full.loc[at, "assumed_share"] == pytest.approx(full.loc[at, "target"] / (68 * tri.CAP_CALENDAR_2026))
+    assert 0.75 < full.loc[at, "assumed_share"] < tri.football_share_bound(df)
+    pd.testing.assert_frame_equal(full.drop(index=at), alone.drop(index=at))
+    qb = tri.bm.find(tri.bm.curves(df)[0], "revenue_share", "Football", "Quarterback", "A4")
+    assert tri.tail_value(qb, 99, full.loc[at, "tail_mult"]) == pytest.approx(tri.REPORTED_QB_P99)
+    from nilmodel import claims as cl
+    assert cl.lenient_tails(df, "central")["revenue_share"] == alone.loc[at, "tail_mult"]      # claims are tested without claims
     assert np.isnan(cal["revenue_share", "low"]) and np.isnan(cal["nil_go", "low"])
 
 
@@ -76,6 +88,9 @@ def test_non_a4_tails_fit_what_caps_leaves(con):
     assert mults[("revenue_share", "Basketball", "Non-A4")] == pytest.approx(na.tail_mult["central"])
     assert mults[("revenue_share", "Football", "Non-A4")] == pytest.approx(na.tail_mult["central"])
     assert ("revenue_share", "Basketball", "SEC") not in mults                                 # A4 conferences keep the fitted tail
-    c = tri.caps_check(df, tri.football_a4_cap_year(df), na.tail_mult["central"])
+    c = tri.caps_check(df, tri.football_a4_cap_year(df, reports=False), na.tail_mult["central"])
     assert c["estimate_total"] == pytest.approx(c["caps_total"], rel=0.01)
     assert c["estimate_total"] < c["fitted_total"]
+    raised = tri.caps_check(df, tri.football_a4_cap_year(df), na.tail_mult["central"])      # reported deals add a little to that
+    assert 1.0 < raised["estimate_total"] / raised["caps_total"] < 1.03
+
