@@ -277,10 +277,12 @@ def _portal(con: duckdb.DuckDBPyConnection) -> dict:
 
 
 def _retention(con: duckdb.DuckDBPyConnection) -> dict:
-    """The retention view's rule for who can come back, run on last cycle's rosters, and what the seasons-left steps rest on."""
-    from . import ladder, retention
+    """The retention view's rule for who can come back, run on last cycle's rosters, what the seasons-left steps rest on,
+    and how the risk-of-leaving model did on the cycle it wasn't fit on."""
+    from . import ladder, retention, risk
 
-    return {"retention": retention.check(con), "ladder": ladder.check(con)} if retention.ready(con) else {}
+    out = {"retention": retention.check(con), "ladder": ladder.check(con)} if retention.ready(con) else {}
+    return out | ({"risk": risk.check(con)} if risk.ready(con) else {})
 
 
 def to_json(result: dict) -> dict:
@@ -428,6 +430,15 @@ def verdicts(result: dict) -> pd.DataFrame:
                          f"first roster gives the same year {d['year_agrees']:.1%} of the time. Portal entries and recruiting records agree on "
                          f"who is a transfer for {d['transfer_agrees']:.0%}. A step's share of the value typically has a "
                          f"{d['share_width'] * 100:.0f}-point range. It counts eligibility, not contracts, which aren't public."))
+    if m := result.get("risk"):
+        rows.insert(-1, ("Risk of leaving, program level", "caution",
+                         f"Fit on one portal cycle and tested on the other, with about a quarter of the entries in: program totals correlate "
+                         f"{m['total_low']:.2f} and {m['total_high']:.2f} with what was finally lost, and the part still to come "
+                         f"{m['more_low']:.2f} and {m['more_high']:.2f}. Totals miss by {m['miss'] * 100:.0f} points on average, and "
+                         f"{m['in_range']:.0%} fall inside the 80% range. "
+                         + (f"So far this cycle its order of programs correlates {m['so_far']:.2f} with who has left. " if m["so_far"] is not None else "")
+                         + f"It barely tells players apart (it ranks a leaver above a stayer {m['auc']:.0%} of the time), so none is shown. "
+                         "Two cycles is a short record, and the draft isn't covered."))
     return pd.DataFrame(rows, columns=["output", "status", "evidence"])
 
 

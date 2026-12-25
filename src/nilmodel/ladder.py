@@ -40,6 +40,19 @@ def _signed_with(con: duckdb.DuckDBPyConnection, season: int) -> dict[str, str]:
             for i, s in con.execute(f"SELECT id, committedTo FROM {t}").fetchall() if s and s not in ("None", "nan")}
 
 
+def transferred(con: duckdb.DuckDBPyConnection, p: pd.DataFrame, season: int = 2026, through: int | None = None) -> pd.DataFrame:
+    """Whether each player arrived from another college program, and how that is known. `through` is the last portal
+    cycle to read, for an earlier season's roster."""
+    e = pt._entries(con, "cfbd_portal_past", f"WHERE CAST(season AS INT) <= {through}" if through else "")
+    moved = set(zip(e.key, e.destination)) - set(zip(e.key, e.origin))
+    by_portal = [(pt.name_key(a, b), t) in moved for a, b, t in zip(p.firstName, p.lastName, p.team)]
+    school = _signed_with(con, season)
+    signed = [next((school[str(i)] for i in (ids if ids is not None else []) if str(i) in school), None) for ids in p.recruitIds]
+    out = pd.DataFrame({"by_portal": by_portal, "signed_with": pd.Series(signed, index=p.index, dtype=object)}, index=p.index)
+    out["transfer"] = out.by_portal | (out.signed_with.notna() & (out.signed_with != p.team))
+    return out
+
+
 def players(con: duckdb.DuckDBPyConnection, season: int = 2026) -> pd.DataFrame:
     """The Rosters view's players, each with his step (`left`), whether he is a transfer, and how that is known."""
     p = pl.base_frame(con, "a4")                              # what players.features scores, without storing it again
@@ -48,13 +61,7 @@ def players(con: duckdb.DuckDBPyConnection, season: int = 2026) -> pd.DataFrame:
     p = p.join(kp.enrolled(con, p, season))
     p["seasons"] = (p.enrolled + kp.YEARS - 1 - season).clip(0, kp.YEARS - 1).astype(int)
     p["left"] = p.seasons.clip(upper=TOP)
-    e = pt._entries(con, "cfbd_portal_past")
-    moved = set(zip(e.key, e.destination)) - set(zip(e.key, e.origin))
-    p["by_portal"] = [(pt.name_key(a, b), t) in moved for a, b, t in zip(p.firstName, p.lastName, p.team)]
-    school = _signed_with(con, season)
-    p["signed_with"] = [next((school[str(i)] for i in (ids if ids is not None else []) if str(i) in school), None) for ids in p.recruitIds]
-    p["transfer"] = p.by_portal | (p.signed_with.notna() & (p.signed_with != p.team))
-    return p
+    return p.drop(columns=["transfer"]).join(transferred(con, p, season))
 
 
 def _share(pay: np.ndarray, m: np.ndarray) -> dict:

@@ -8,6 +8,7 @@ from nilmodel import config
 from nilmodel import ladder
 from nilmodel import players as pl
 from nilmodel import retention as kp
+from nilmodel import risk
 
 
 def _roster(rows, year=1):
@@ -175,3 +176,76 @@ def test_published_steps_are_whole_rosters_without_names_or_small_shares():
         assert len(rows) == 4 and sum(r["players"] for r in rows) == p["players"] and sum(r["transfers"] for r in rows) == p["transfers"]
         assert (len(hidden) >= 2 and sum(hidden) >= pl.MIN_PLAYERS) if hidden else sum(r["share"] for r in rows) == pytest.approx(1, abs=0.003)
         assert p["transfer_share"] is None or min(p["transfers"], p["players"] - p["transfers"]) >= pl.MIN_PLAYERS
+
+
+# ---- risk of leaving
+
+@pytest.fixture
+def risky(season, tmp_path):
+    """The same two programs with a season's results, a new head coach at LSU, and a model that only knows coaches and records."""
+    game = lambda h, a, x, y, kind="regular", done=True: {"seasonType": kind, "completed": done, "homeTeam": h, "awayTeam": a, "homePoints": x, "awayPoints": y}      # noqa: E731
+    pl._store(season, "cfbd_games_2026", pd.DataFrame([game("LSU", "Texas", 10, 20), game("Texas", "Ohio", 30, 3), game("LSU", "Ohio", 21, 7),
+                                                       game("LSU", "Ohio", 0, 50, "postseason"), game("Ohio", "LSU", 0, 0, done=False)]))
+    coaches = tmp_path / "coaches.csv"
+    coaches.write_text("cycle,team,source\n2026,Texas,x\n2027,LSU,x\n")
+    fitted = {"coef": {"intercept": -1.0, **dict.fromkeys(risk.FEATURES, 0.0), "new_coach": 0.5, "record": -1.0},
+              "tests": [{"entered": e, "corr_total": c, "corr_more": 0.4, "miss_total": 0.07} for e, c in ((0.2, 0.7), (0.3, 0.8))]}
+    return season, coaches, fitted
+
+
+def test_what_is_left_of_a_players_chance():
+    p, none = np.array([0.2, 0.4, 0.6, 0.8]), np.zeros(4, bool)
+    assert risk.remaining(p, none) == pytest.approx(p)                        # nobody has left: the full chance
+    one = risk.remaining(p, np.array([True, False, False, False]))
+    assert one[0] == 0 and (one[1:] < p[1:]).all() and (np.diff(one[1:]) > 0).all()     # half of two expected entries are in
+    assert one[1] == pytest.approx(0.4 * 0.5 / (1 - 0.4 * 0.5))
+    assert risk.remaining(p, np.array([True, True, False, False])) == pytest.approx(0)  # as many as expected: nothing more to come
+
+
+def test_the_model_reads_only_what_is_known_in_december(risky):
+    con, coaches, _ = risky
+    p = risk.players(con, coaches=coaches).set_index("id")
+    assert set(p[p.team == "LSU"].index) == {"w0", "w1", "w2", "w6", "w7", "w8", "w9"}  # five years up: w3, w4 and w5 can't return
+    assert p.loc["w6", "gone"] and not p.loc["w7", "gone"]                    # withdrew, so still on the team
+    assert p.loc["w0", "record"] == 0 and p.loc["w12", "record"] == 0.5       # 1-1 and 2-0: no bowl, no unplayed game
+    assert p.loc["w0", "new_coach"] == 1 and p.loc["w12", "new_coach"] == 0   # Texas changed a year earlier
+    assert p.loc["w12", "transfer"] == 1 and p.loc["w0", "transfer"] == 0
+
+
+def test_program_risk_adds_up_and_hides_one_or_two_players(risky):
+    con, coaches, fitted = risky
+    by = lambda: {r["team"]: r for r in risk.tables(con, fitted=fitted, coaches=coaches)["risk_programs"]}      # noqa: E731
+    lsu, texas = by()["LSU"], by()["Texas"]
+    assert lsu["portal_players"] == 1 and lsu["portal_share"] is None and lsu["total_share"] is None and lsu["total_rank"] is None
+    assert lsu["more_share"] > texas["more_share"] and lsu["more_rank"] == 1 and lsu["more_low"] <= lsu["more_share"] <= lsu["more_high"]
+    assert lsu["from_coach"] > 0 and texas["from_coach"] == 0 and texas["from_record"] < 0 and (lsu["wins"], lsu["losses"]) == (1, 1)
+    base = risk.tables(con, fitted=fitted, coaches=coaches)["risk_summary"][0]["base_share"]
+    for r in (lsu, texas):
+        assert base + r["from_coach"] + r["from_record"] + r["from_roster"] == pytest.approx(r["full_share"])
+    con.execute("DELETE FROM cfbd_portal_next WHERE firstName = ?", [_name(3)])          # leaves three whose years are up
+    for k in (8, 9):
+        con.execute("INSERT INTO cfbd_portal_next SELECT season, ?, lastName, position, origin, destination, transferDate, rating, stars, eligibility "
+                    "FROM cfbd_portal_next WHERE firstName = ?", [_name(k), _name(6)])
+    con.execute("UPDATE cfbd_portal_next SET lastName = 'Receiver'")
+    lsu = by()["LSU"]
+    assert lsu["portal_players"] == 3 and lsu["portal_share"] == pytest.approx(3 / 7, abs=0.01) and lsu["total_share"] >= lsu["portal_share"]
+
+
+def test_the_fit_finds_a_planted_effect():
+    rng = np.random.default_rng(0)
+    x = np.column_stack([np.ones(4000), rng.normal(size=4000), rng.normal(size=4000)])
+    b = risk._fit(x, (rng.random(4000) < 1 / (1 + np.exp(1 - 0.8 * x[:, 1]))).astype(float))
+    assert b == pytest.approx([-1, 0.8, 0], abs=0.12)
+
+
+def test_published_risk_is_by_program_only():
+    root = config.DATA_DIR / "dashboard"
+    rows = json.loads((root / "risk_programs.json").read_text())
+    assert len(rows) == 68 and set(risk.model()["coef"]) == {"intercept", *risk.FEATURES}
+    for r in rows:
+        if 0 < r["portal_players"] < pl.MIN_PLAYERS:
+            assert r["portal_share"] is None and r["total_share"] is None and r["total_rank"] is None, r["team"]
+        assert 0 <= r["more_low"] <= r["more_share"] <= r["more_high"] <= 1 and not {"name", "player"} & set(r)
+    known = {r["team"] for r in rows}
+    d = pd.read_csv(risk.COACHES)
+    assert set(d.team) <= known and not d.duplicated(["cycle", "team"]).any()

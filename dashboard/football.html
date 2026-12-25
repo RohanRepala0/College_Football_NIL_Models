@@ -12,6 +12,7 @@
 .pb-select-row select:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 1px; }
 .pb-lede { margin: 0; max-width: 72ch; font-size: var(--cds-font-size-body); line-height: 1.55; color: var(--color-fg); }
 .pb-finds-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.rk-table td:first-child { white-space: normal; }
 .ld-sw-range { border-radius: 0; width: 12px; height: 2px; background: var(--color-fg); }
 .ld-sw-mid { border-radius: 0; width: 2px; height: 12px; background: var(--color-fg-muted); }
 .pb-sw-ring { background: none; border: 1.5px solid var(--color-fg-muted); box-sizing: border-box; }
@@ -149,6 +150,30 @@
           </table>
         </div>
         <p data-draw="ld-a4" data-source="ladder_summary">—</p>
+      </article>
+    </div>
+    <div class="pb-grid">
+      <article class="pb-card">
+        <h2>Who could still leave</h2>
+        <p>Share of the value of everyone eligible to return in <b data-draw="rk-cycle" data-source="risk_summary" data-field="cycle">—</b>, priced on this season's production.</p>
+        <div class="pb-legend">
+          <span><i class="pb-sw" data-color="3"></i>In the portal now</span>
+          <span><i class="pb-sw" data-color="0"></i>Could still enter (estimate)</span>
+          <span><i class="pb-sw ld-sw-range"></i>Middle 80% of outcomes</span>
+        </div>
+        <div class="pb-chart" data-draw="rk-chart" data-source="risk_programs"></div>
+        <p data-draw="rk-note" data-source="risk_programs">—</p>
+      </article>
+      <article class="pb-card">
+        <h2>What moves the estimate</h2>
+        <p>The model's estimate before anyone had left. The chart swaps part of it for who has actually entered.</p>
+        <div class="pb-scroll">
+          <table class="pb-table pt-tight rk-table" data-source="risk_programs" data-row-key="id">
+            <thead><tr><th data-field="full_share">Driver</th><th class="num" data-field="full_share">Share of value</th></tr></thead>
+            <tbody data-draw="rk-rows"></tbody>
+          </table>
+        </div>
+        <p data-draw="rk-test" data-source="risk_summary">—</p>
       </article>
     </div>
     <article class="pb-card">
@@ -572,6 +597,7 @@
           <li><b>One program's position groups</b> (Program tab): a group's market value adds up its players' estimates, and its on-field value is its rating points at the same price, the median of the four ratings. Both are scaled by a few percent so the groups add up to the program's totals.</li>
           <li><b>Cost to keep</b> (Retention tab) prices players who can come back at the same A4 rates, but ranks them on this season's production. Someone can come back if they enrolled in the last four classes and haven't entered the portal. Run on last cycle's rosters, that rule held: <b data-draw="kp-kept" data-source="retention_summary" data-field="last_kept_value">—</b> of the value it said could stay, outside the portal, was on the same roster the next fall.</li>
           <li><b>Seasons left</b> (Program tab) puts each player on a step by the eligibility he has after this season: five seasons from when he enrolled, with no redshirts. The steps add up to the program's market value. A transfer is a player the portal lists as moving to the school in the last three cycles, or whose recruiting record names another school. It counts eligibility, not contracts, whose lengths aren't public.</li>
+          <li><b>Who could still leave</b> (Program tab) comes from a model of who entered the portal in the last two cycles. It uses seasons left, an earlier transfer, a new head coach, the team's record before the bowls, a player's place at his position, his recruiting rating and whether he plays quarterback. Players already in the portal count as gone, and the rest keep what is left of their chance if this cycle ends as big as the last one. It covers the portal, not the draft, and it describes a program: it can't say which player will leave.</li>
           <li><b>Expected wins</b> add up each game's chance of winning: the normal probability of the pre-game projected margin, given how far projections have missed final margins this season (a standard deviation of <b data-draw="pg-sigma" data-source="program_records">—</b> points).</li>
         </ol>
       </article>
@@ -1071,6 +1097,66 @@ dash.draw('ld-a4', (el) => {
   if (!s) { el.textContent = '—'; return; }
   el.textContent = `Across the A4, transfers have ${s.transfer_left.toFixed(1)} more seasons on average and players signed as recruits have ${s.signed_left.toFixed(1)}, weighted by value. Eligibility isn't a contract: contract lengths aren't public` +
     (k ? `, and last cycle only ${pct0(k.last_stayed_value)} of the value that could return stayed.` : '.');
+});
+// risk of leaving: what the portal has taken, and what the model says could follow
+const rkRow = () => (rowsOf('risk_programs') || []).find((x) => x.team === teamOf());
+const rkPts = (v) => (Math.round(v * 100) === 0 ? 'no change' : `${v > 0 ? '+' : '−'}${Math.abs(Math.round(v * 100))} pts`);
+const rkCount = (n) => (n === 1 ? '1 player' : `${n} players`);
+fill('rk-cycle', () => { const s = pick('risk_summary'); return s && String(s.cycle); });
+dash.draw('rk-chart', (el) => {
+  el.replaceChildren();
+  const r = rkRow(), s = pick('risk_summary');
+  if (!r || !s) return;
+  const rows = [{ name: r.team, gone: r.portal_share, more: r.more_share, low: r.more_low, high: r.more_high, total: r.total_share, n: r.portal_players },
+    { name: 'A4 average', gone: s.mean_portal, more: s.mean_more, total: s.mean_total }];
+  const W = Math.max(260, el.clientWidth), rowH = 46, mt = 4, mb = 26, H = mt + rows.length * rowH + mb;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', 'Share of returning value: ' + rows.map((d) => `${d.name}, ${d.gone == null ? 'portal share not shown' : pct0(d.gone) + ' in the portal'}, ${pct0(d.more)} could still enter`).join('; '));
+  const ml = measure(svg, rows.map((d) => d.name)) + 14, mr = 52, most = d3.max(rowsOf('risk_programs'), (x) => (x.portal_share || 0) + x.more_high);
+  const x = d3.scaleLinear([0, most], [ml, W - mr]).nice(), xt = x.ticks(W < 420 ? 3 : 5), t = tip(el);
+  svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'pb-gridline')
+    .attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', mt).attr('y2', H - mb);
+  svg.append('g').attr('class', 'pb-axis').selectAll('text').data(xt).join('text')
+    .attr('x', (v) => x(v)).attr('y', H - 8).attr('text-anchor', 'middle').text((v) => pct0(v));
+  rows.forEach((d, i) => {
+    const cy = mt + i * rowH + rowH / 2, g = d.gone || 0, h = 18, bar = (a, b, c) => b > a &&
+      svg.append('rect').attr('x', x(a) + (a > 0 ? 2 : 0)).attr('y', cy - h / 2).attr('width', Math.max(1, x(b) - x(a) - (a > 0 ? 2 : 0))).attr('height', h).attr('rx', 3).attr('fill', c).attr('opacity', i ? 0.55 : 1);
+    svg.append('text').attr('class', 'pb-lab').attr('x', ml - 12).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(d.name);
+    bar(0, g, dash.colors[3]);
+    bar(g, g + d.more, dash.colors[0]);
+    if (d.low != null) svg.append('line').attr('x1', x(g + d.low)).attr('x2', x(g + d.high)).attr('y1', cy).attr('y2', cy).attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.5);
+    svg.append('text').attr('class', 'pb-lab-strong').attr('x', W).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(pct0(d.total == null ? d.more : d.total));
+    svg.append('rect').attr('x', 0).attr('y', cy - rowH / 2).attr('width', W).attr('height', rowH).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        tipLines(t, d.name, [[dash.colors[3], d.gone == null ? `In the portal: ${rkCount(d.n)}, too few to price` : `In the portal now: ${pct0(d.gone)}`],
+          [dash.colors[0], `Could still enter: ${pct0(d.more)}` + (d.low == null ? '' : ` (${pct0(d.low)} to ${pct0(d.high)})`)]]);
+        place(el, t, x(g + d.more), d3.pointer(ev)[1]);
+      })
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+});
+dash.draw('rk-note', (el) => {
+  const r = rkRow(), all = rowsOf('risk_programs');
+  if (!r) { el.textContent = '—'; return; }
+  const first = r.portal_players === 0 ? `No ${r.team} player who could return is in the portal.`
+    : r.portal_share == null ? `${rkCount(r.portal_players)} who could return ${r.portal_players === 1 ? 'is' : 'are'} in the portal, too few to put a value on, so the chart leaves ${r.portal_players === 1 ? 'him' : 'them'} out.`
+      : `${rkCount(r.portal_players)} who could return ${r.portal_players === 1 ? 'is' : 'are'} in the portal, worth ${pct0(r.portal_share)}.`;
+  const rank = r.more_rank === 1 ? 'the highest' : r.more_rank === all.length ? 'the lowest' : `the ${pgNth(r.more_rank)} highest`;
+  el.textContent = `${first} Another ${pct0(r.more_share)} could follow (likely ${pct0(r.more_low)} to ${pct0(r.more_high)}): about ${rkCount(r.more_players)}, worth ${pgMoney(r.more_cost)}. That is ${rank} of ${all.length} A4 programs.`;
+});
+dash.draw('rk-rows', (tb) => {
+  tb.replaceChildren();
+  const r = rkRow(), s = pick('risk_summary');
+  if (!r || !s) return;
+  for (const [k, a, b] of [['base', 'Average A4 program', pct0(s.base_share)], ['coach', r.new_coach ? 'New head coach' : 'No new head coach', rkPts(r.from_coach)],
+    ['record', `Record (${r.wins}–${r.losses})`, rkPts(r.from_record)], ['roster', 'Its own players', rkPts(r.from_roster)], ['full', 'Starting estimate', pct0(r.full_share)]])
+    ptCells(tb, `${r.id}|${k}`, [[a], [b, 'num']]);
+  tb.lastElementChild.style.fontWeight = 600;
+});
+dash.draw('rk-test', (el) => {
+  const s = pick('risk_summary');
+  if (!s) { el.textContent = '—'; return; }
+  el.textContent = `${s.new_coaches} A4 programs changed head coach this winter. Tested on each of the last two cycles with about a quarter of the entries in, the total tracked what programs went on to lose (correlations of ${s.test_low.toFixed(2)} and ${s.test_high.toFixed(2)}) and missed by ${Math.round(s.test_miss * 100)} points on average. The part still to come is a rougher guide on its own (${s.test_more_low.toFixed(2)} and ${s.test_more_high.toFixed(2)}). It can't say which player will leave, and it doesn't count the draft.`;
 });
 fill('mv-last-week', () => { const g = rowsOf('season_games'); return g && g.length ? String(d3.max(g, (r) => r.week)) : null; });
 

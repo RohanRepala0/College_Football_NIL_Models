@@ -54,9 +54,10 @@ def ready(con: duckdb.DuckDBPyConnection) -> bool:
     return TABLES <= {r[0] for r in con.execute("SELECT table_name FROM information_schema.tables").fetchall()}
 
 
-def enrolled(con: duckdb.DuckDBPyConnection, players: pd.DataFrame, season: int = 2026) -> pd.DataFrame:
-    """(enrolled, from_record, ...) per row of `players` (a base_frame): see the module's note."""
-    record = {str(i): int(y) for t in (f"cfbd_recruits_{season - 6}", "cfbd_recruits")
+def enrolled(con: duckdb.DuckDBPyConnection, players: pd.DataFrame, season: int = 2026, older: tuple[str, ...] = ()) -> pd.DataFrame:
+    """(enrolled, from_record, ...) per row of `players` (a base_frame): see the module's note. `older` names the
+    tables of earlier recruiting classes, for rosters from before last season."""
+    record = {str(i): int(y) for t in (*older, f"cfbd_recruits_{season - 6}", "cfbd_recruits")
               for i, y in con.execute(f"SELECT id, year FROM {t} WHERE year IS NOT NULL").fetchall()}
     seen = {str(i): int(y) for i, y in con.execute("SELECT id, season FROM cfbd_first_seen").fetchall()}
     for t, y in ((f"cfbd_roster_{season - 1}", season - 1), ("cfbd_roster", season)):
@@ -69,16 +70,18 @@ def enrolled(con: duckdb.DuckDBPyConnection, players: pd.DataFrame, season: int 
 
 
 def _frame(con: duckdb.DuckDBPyConnection, season: int, current: int = 2026) -> pd.DataFrame:
-    """A4 players of one season scored on that season's production, with their enrollment year."""
+    """A4 players of one season scored on that season's production, with their enrollment year. Seasons before last
+    need the tables `risk.pull` stores."""
     s = "" if season == current else f"_{season}"
-    prod = f"_{season}" if season == current else ""        # last season's production sits in the unsuffixed tables
+    prod = "" if season == current - 1 else f"_{season}"    # last season's production sits in the unsuffixed tables
+    older = tuple(f"cfbd_recruits_{season - YEARS - k}" for k in range(current - 1 - season))
     p = pl.base_frame(con, "a4", usage=f"cfbd_usage{prod}", ppa=f"cfbd_ppa{prod}", stats=f"cfbd_stats{prod}",
-                      roster=f"cfbd_roster{s}", recruits=("cfbd_recruits", f"cfbd_recruits_{current - 6}"))
+                      roster=f"cfbd_roster{s}", recruits=("cfbd_recruits", f"cfbd_recruits_{current - 6}", *older))
     p["experience_z"] = 0.0                                 # unusable this season, so left out of both
     p["score"] = pl.apply_weights(p)
     p["key"] = [pt.name_key(a, b) for a, b in zip(p.firstName, p.lastName)]
     p = p.reset_index(drop=True)
-    return p.join(enrolled(con, p, current))
+    return p.join(enrolled(con, p, current, older))
 
 
 def _left(con: duckdb.DuckDBPyConnection, table: str, where: str = "") -> set[tuple[str, str]]:

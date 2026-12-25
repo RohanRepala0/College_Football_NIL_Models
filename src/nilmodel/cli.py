@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Optional
 
@@ -250,15 +251,29 @@ def portal_cmd(cycle: int = typer.Option(2027, help="The portal cycle: the seaso
 
 @app.command("retention")
 def retention_cmd(cycle: int = typer.Option(2027, help="The season players would come back for.")):
-    """What each A4 program's returning players would cost, and how many seasons its roster has left (after `nil ratings` and `nil portal`)."""
-    from . import ladder
+    """What each A4 program's returning players would cost, how many seasons its roster has left and how much could still leave (after `nil ratings` and `nil portal`)."""
+    from . import ladder, risk
     from . import retention as kp
     from .fetch import Fetcher
 
     con = _con()
     typer.echo(kp.pull(con, Fetcher(con, min_interval=0.5), cycle - 1))
-    for path in kp.export(con, cycle) + ladder.export(con, cycle - 1):
+    paths = kp.export(con, cycle) + ladder.export(con, cycle - 1)
+    if risk.ready(con, cycle - 1):
+        paths += risk.export(con, cycle - 1)
+    for path in paths:
         typer.echo(f"wrote {path} ({path.stat().st_size:,} bytes)")
+
+
+@app.command("risk-fit")
+def risk_fit_cmd(season: int = typer.Option(2026, help="The season just played.")):
+    """Fit the risk-of-leaving model on the last two portal cycles (once a year; `nil retention` then scores it)."""
+    from . import risk
+    from .fetch import Fetcher
+
+    con = _con()
+    typer.echo(risk.pull(con, Fetcher(con, min_interval=0.5), season))
+    typer.echo(json.dumps(risk.fit(con, season), indent=1))
 
 
 @app.command("player-values")

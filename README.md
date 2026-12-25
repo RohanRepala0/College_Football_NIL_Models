@@ -40,7 +40,7 @@ The two reports are never compared or combined.
 `dashboard/build_html.py` from `dashboard/*.html` and `data/dashboard/*.json` (`nil dashboard-data` rewrites the data).
 
 - [Football Roster Market](https://claude.ai/artifact/9v4QgdKc6xqCNpqV6FuWuB), for NIL analysts and roster managers: an
-  overview of the A4 football market, one program's season and how many seasons its roster has left (`nil retention`), the transfer portal (who has entered, what each produced,
+  overview of the A4 football market, one program's season, how many seasons its roster has left and how much of it could still leave (`nil retention`), the transfer portal (who has entered, what each produced,
   what the position pays, and how last cycle's moves turned out; `nil portal`; the public site shows it by position and
   program only, without the list of players), what each program would pay at market rates to keep the players who can come
   back (`nil retention`), an offer check, pay by position, each A4 roster's market value against its
@@ -91,7 +91,9 @@ nil players                      # CFBD rosters, recruiting, portal, production;
 nil portal --fresh               # transfer portal entries, production and last cycle's outcomes (needs CFBD_API_KEY);
                                  # named players go to data/private/, which git ignores
 nil retention                    # cost of keeping each A4 program's returning players, and each roster's value by seasons of
-                                 # eligibility left (after `nil ratings` and `nil portal`)
+                                 # eligibility left, and how much could still enter the portal (after `nil ratings` and `nil portal`)
+nil risk-fit                     # once a year: refit the risk-of-leaving model on the last two portal cycles (7 CFBD calls); add each
+                                 # winter's new head coaches to data/players/coach_changes.csv first
 nil player-values                # prototype: a revenue-share range per A4 player, tested on data/private/deals.csv
                                  # (after `nil retention`; writes only to data/private/; not ready to price a player)
 nil dashboard-data               # rewrite data/dashboard/*.json for the dashboard

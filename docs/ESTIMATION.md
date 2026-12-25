@@ -60,6 +60,7 @@ flowchart LR
 | `extend.py` | Rank-to-pay transport per cohort; anchoring claimed players; raking school effects to disclosed totals; rank-uncertainty intervals; optional pairwise ranking weights (RankNet) for claims that cover a whole cohort |
 | `simulate.py` | Synthetic A4 football markets and the comparison of methods |
 | `ladder.py` | Each A4 roster's market value by seasons of eligibility left, and how much of it is transfers |
+| `risk.py` | How much of each A4 roster's returning value could still enter the portal: a logistic model of the last two cycles, tested on each from the other, less the entries already in |
 
 ## Results on the 2026-10-30 release
 

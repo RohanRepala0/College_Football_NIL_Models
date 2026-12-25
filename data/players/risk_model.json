@@ -1,0 +1,43 @@
+{
+ "season": 2026,
+ "players": 12039,
+ "coef": {
+  "intercept": -1.0943,
+  "four_left": -0.7746,
+  "transfer": 0.2843,
+  "new_coach": 0.4724,
+  "record": -0.896,
+  "place": -0.0234,
+  "place_sq": -3.5574,
+  "rating": 0.3454,
+  "quarterback": 0.5706
+ },
+ "tests": [
+  {
+   "cycle": 2025,
+   "players": 6599,
+   "entered": 0.2056,
+   "auc": 0.661,
+   "corr": 0.611,
+   "miss": 0.0698,
+   "miss_flat": 0.072,
+   "corr_more": 0.438,
+   "corr_total": 0.728,
+   "miss_total": 0.067,
+   "in_range": 0.794
+  },
+  {
+   "cycle": 2026,
+   "players": 5440,
+   "entered": 0.2678,
+   "auc": 0.667,
+   "corr": 0.572,
+   "miss": 0.0858,
+   "miss_flat": 0.0969,
+   "corr_more": 0.406,
+   "corr_total": 0.798,
+   "miss_total": 0.0678,
+   "in_range": 0.824
+  }
+ ]
+}
