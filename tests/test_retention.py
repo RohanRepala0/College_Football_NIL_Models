@@ -5,6 +5,7 @@ import pandas as pd
 import pytest
 
 from nilmodel import config
+from nilmodel import ladder
 from nilmodel import players as pl
 from nilmodel import retention as kp
 
@@ -35,8 +36,9 @@ def season(con, monkeypatch):
     before += [("x1", "Gone", "Pro", "LSU", "WR", ["rx1"]), ("x2", "Old", "Timer", "LSU", "WR", ["rx2"])]
     pl._store(con, "cfbd_roster_2025", _roster(before))
     pl._store(con, "cfbd_recruits", pd.DataFrame({"id": [f"r{k}" for k in range(20) if k != 5] + ["rx1", "rx2"], "rating": 0.9,
-                                                  "year": [year[k] for k in range(20) if k != 5] + [2023, 2021]}))
-    pl._store(con, "cfbd_recruits_2020", pd.DataFrame({"id": ["old"], "rating": [0.8], "year": [2020]}))
+                                                  "year": [year[k] for k in range(20) if k != 5] + [2023, 2021],
+                                                  "committedTo": ["Ohio" if k == 8 else "LSU" if k < 13 else "Texas" for k in range(20) if k != 5] + ["LSU", None]}))
+    pl._store(con, "cfbd_recruits_2020", pd.DataFrame({"id": ["old"], "rating": [0.8], "year": [2020], "committedTo": ["LSU"]}))
     pl._store(con, "cfbd_first_seen", pd.DataFrame({"id": ["w5", "w0"], "season": [2022, 2024]}))
     pl._store(con, "cfbd_portal", pd.DataFrame([_entry(_name(10), "Receiver", "LSU", "Texas", 2026)]))
     for s in ("", "_2026"):
@@ -124,3 +126,52 @@ def test_published_files_never_price_one_or_two_players():
         if r["cost"] is None:
             hidden.setdefault(r["team"], []).append(r["players"])
     assert all(len(v) >= 2 and sum(v) >= pl.MIN_PLAYERS for v in hidden.values()) and len(programs) == 68
+
+
+# ---- seasons left (ladder)
+
+def _steps(t, team):
+    return {r["left"]: r for r in t["ladder_steps"] if r["team"] == team}
+
+
+def test_each_player_sits_on_one_step_and_the_steps_add_up(season):
+    t = ladder.tables(season)
+    lsu, texas = _steps(t, "LSU"), _steps(t, "Texas")
+    # 2021, 2022 and first seen in 2022: none left; 2023: one; 2024: two
+    assert [lsu[k]["players"] for k in range(4)] == [3, 3, 4, 0]
+    assert [lsu[k]["share"] for k in range(4)] == [0.3, 0.3, 0.4, 0.0] and lsu[1]["low"] <= lsu[1]["share"] <= lsu[1]["high"]
+    assert texas[2]["players"] == 10 and texas[2]["share"] == 1.0
+
+
+def test_a_transfer_is_known_from_the_portal_or_his_recruiting_record(season):
+    p = ladder.players(season).set_index("id")
+    assert p.loc["w10", "transfer"] and p.loc["w10", "by_portal"]
+    assert p.loc["w8", "transfer"] and not p.loc["w8", "by_portal"]           # signed with Ohio, before the portal cycles on file
+    assert not p.loc["w0", "transfer"] and not p.loc["w5", "transfer"]        # no record and no entry: not called a transfer
+    by = {r["team"]: r for r in ladder.tables(season)["ladder_programs"]}
+    assert by["Texas"]["transfers"] == 3 and by["Texas"]["transfer_share"] == pytest.approx(0.3)
+    assert by["LSU"]["transfers"] == 1 and by["LSU"]["transfer_share"] is None  # one player's share of a known total is his price
+
+
+def test_a_step_with_two_players_has_no_share_and_takes_another_with_it(season):
+    season.execute("UPDATE cfbd_recruits SET year = 2024 WHERE id = 'r3'")
+    lsu = _steps(ladder.tables(season), "LSU")
+    assert lsu[0]["players"] == 2 and lsu[0]["share"] is None and lsu[0]["high"] is None
+    assert lsu[1]["share"] is None and lsu[2]["share"] is not None            # or the rest would give the first away
+
+
+def test_published_steps_are_whole_rosters_without_names_or_small_shares():
+    root = config.DATA_DIR / "dashboard"
+    steps, programs = (json.loads((root / f"ladder_{n}.json").read_text()) for n in ("steps", "programs"))
+    by = {}
+    for r in steps:
+        assert set(r) == {"id", "team", "conference", "left", "step", "players", "transfers", "share", "low", "high"}
+        assert r["share"] is None or r["players"] == 0 or r["players"] >= pl.MIN_PLAYERS, r["id"]
+        by.setdefault(r["team"], []).append(r)
+    assert len(by) == len(programs) == 68
+    for p in programs:
+        rows = by[p["team"]]
+        hidden = [r["players"] for r in rows if r["share"] is None]
+        assert len(rows) == 4 and sum(r["players"] for r in rows) == p["players"] and sum(r["transfers"] for r in rows) == p["transfers"]
+        assert (len(hidden) >= 2 and sum(hidden) >= pl.MIN_PLAYERS) if hidden else sum(r["share"] for r in rows) == pytest.approx(1, abs=0.003)
+        assert p["transfer_share"] is None or min(p["transfers"], p["players"] - p["transfers"]) >= pl.MIN_PLAYERS

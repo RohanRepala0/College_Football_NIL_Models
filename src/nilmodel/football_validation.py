@@ -277,10 +277,10 @@ def _portal(con: duckdb.DuckDBPyConnection) -> dict:
 
 
 def _retention(con: duckdb.DuckDBPyConnection) -> dict:
-    """The retention view's rule for who can come back, run on last cycle's rosters."""
-    from . import retention
+    """The retention view's rule for who can come back, run on last cycle's rosters, and what the seasons-left steps rest on."""
+    from . import ladder, retention
 
-    return {"retention": retention.check(con)} if retention.ready(con) else {}
+    return {"retention": retention.check(con), "ladder": ladder.check(con)} if retention.ready(con) else {}
 
 
 def to_json(result: dict) -> dict:
@@ -422,6 +422,12 @@ def verdicts(result: dict) -> pd.DataFrame:
                          f"The rule for who can come back held last cycle: of players with years left who stayed out of the portal, "
                          f"{k['kept_value']:.0%} of market value was on the same roster the next fall. It can't see draft entries, and "
                          f"{k['portal_value']:.0%} of the value that could return left through the portal."))
+    if d := result.get("ladder"):
+        rows.insert(-1, ("Seasons left on a roster", "caution",
+                         f"Enrollment years come from recruiting records for {d['from_record']:.0%} of players; where a player has both, his "
+                         f"first roster gives the same year {d['year_agrees']:.1%} of the time. Portal entries and recruiting records agree on "
+                         f"who is a transfer for {d['transfer_agrees']:.0%}. A step's share of the value typically has a "
+                         f"{d['share_width'] * 100:.0f}-point range. It counts eligibility, not contracts, which aren't public."))
     return pd.DataFrame(rows, columns=["output", "status", "evidence"])
 
 

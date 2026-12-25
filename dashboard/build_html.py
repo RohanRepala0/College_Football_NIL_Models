@@ -23,7 +23,7 @@ PRIVATE_SETS = {"portal", "player_values", "player_deals", "player_check"}
 PRIVATE_MARKS = re.compile(r"[ \t]*<!-- private:(\w+) -->\n?(.*?)<!-- /private -->\n?", re.S)
 DATASETS = ["cohorts", "curves", "releases", "validation", "rosters", "roster_groups", "totals", "season_games", "nil_flow",
             "football_validation", "portal", "portal_groups", "portal_programs", "portal_carry",
-            "retention_programs", "retention_groups", "retention_summary",
+            "retention_programs", "retention_groups", "retention_summary", "ladder_steps", "ladder_programs", "ladder_summary",
             "player_values", "player_deals", "player_check"]
 DEFAULT_PARAMS = {"cohort": "A4", "cut": "A4", "gender": "men", "nil": 40000, "position": "Linebacker",
                   "report": "revenue_share", "rs": 150000, "sport": "Football"}
@@ -187,7 +187,7 @@ SEARCH = {
     "home.html": "Home page linking the college football pay and roster value pages."}
 # Data each page leaves out (the review page carries only what it shows).
 PORTAL = {"portal", "portal_groups", "portal_programs", "portal_carry", "retention_programs", "retention_groups", "retention_summary",
-          "player_values", "player_deals", "player_check"}
+          "ladder_steps", "ladder_programs", "ladder_summary", "player_values", "player_deals", "player_check"}
 PAGE_SKIP = {"index.html": {"season_games", "football_validation", "roster_groups"} | PORTAL,
              "football.html": {"football_validation", "nil_flow"},
              "football_review.html": {"cohorts", "curves", "releases", "validation", "rosters", "roster_groups", "season_games",

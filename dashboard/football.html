@@ -12,6 +12,8 @@
 .pb-select-row select:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 1px; }
 .pb-lede { margin: 0; max-width: 72ch; font-size: var(--cds-font-size-body); line-height: 1.55; color: var(--color-fg); }
 .pb-finds-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.ld-sw-range { border-radius: 0; width: 12px; height: 2px; background: var(--color-fg); }
+.ld-sw-mid { border-radius: 0; width: 2px; height: 12px; background: var(--color-fg-muted); }
 .pb-sw-ring { background: none; border: 1.5px solid var(--color-fg-muted); box-sizing: border-box; }
 .pt-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; color: var(--color-fg-muted); }
 .pt-level { white-space: nowrap; }
@@ -120,6 +122,33 @@
             <tbody data-draw="mv-team-rows"></tbody>
           </table>
         </div>
+      </article>
+    </div>
+    <div class="pb-grid">
+      <article class="pb-card">
+        <h2>Seasons left on this roster</h2>
+        <p>This year's market value, split by how many seasons of eligibility the players have left after <b data-draw="ld-season" data-source="ladder_summary" data-field="season">—</b>.</p>
+        <div class="pb-legend">
+          <span><i class="pb-sw" data-color="0"></i>This program</span>
+          <span><i class="pb-sw ld-sw-range"></i>Middle 80% of estimates</span>
+          <span><i class="pb-sw ld-sw-mid"></i>A4 median</span>
+        </div>
+        <div class="pb-chart" data-draw="ld-chart" data-source="ladder_steps"></div>
+        <p data-draw="ld-note" data-source="ladder_programs">—</p>
+      </article>
+      <article class="pb-card">
+        <h2>Who is on each step</h2>
+        <p>Everyone on the roster this season, including players now in the portal. A transfer arrived from another college program.</p>
+        <div class="pb-scroll">
+          <table class="pb-table pt-tight" data-source="ladder_steps" data-row-key="id">
+            <thead><tr>
+              <th data-field="step">Seasons left</th><th class="num" data-field="players">Players</th><th class="num" data-field="transfers">Transfers</th>
+              <th class="num" data-field="share">Market value</th><th class="num" data-field="share">Share</th><th class="num" data-field="share">A4 median</th>
+            </tr></thead>
+            <tbody data-draw="ld-rows"></tbody>
+          </table>
+        </div>
+        <p data-draw="ld-a4" data-source="ladder_summary">—</p>
       </article>
     </div>
     <article class="pb-card">
@@ -542,6 +571,7 @@
           <li><b>Surplus</b> is on-field value minus market value. It averages zero across the 68 programs by construction, so it ranks programs against each other.</li>
           <li><b>One program's position groups</b> (Program tab): a group's market value adds up its players' estimates, and its on-field value is its rating points at the same price, the median of the four ratings. Both are scaled by a few percent so the groups add up to the program's totals.</li>
           <li><b>Cost to keep</b> (Retention tab) prices players who can come back at the same A4 rates, but ranks them on this season's production. Someone can come back if they enrolled in the last four classes and haven't entered the portal. Run on last cycle's rosters, that rule held: <b data-draw="kp-kept" data-source="retention_summary" data-field="last_kept_value">—</b> of the value it said could stay, outside the portal, was on the same roster the next fall.</li>
+          <li><b>Seasons left</b> (Program tab) puts each player on a step by the eligibility he has after this season: five seasons from when he enrolled, with no redshirts. The steps add up to the program's market value. A transfer is a player the portal lists as moving to the school in the last three cycles, or whose recruiting record names another school. It counts eligibility, not contracts, whose lengths aren't public.</li>
           <li><b>Expected wins</b> add up each game's chance of winning: the normal probability of the pre-game projected margin, given how far projections have missed final margins this season (a standard deviation of <b data-draw="pg-sigma" data-source="program_records">—</b> points).</li>
         </ol>
       </article>
@@ -977,6 +1007,70 @@ dash.draw('pg-peers', (tb) => {
     tr.style.cursor = 'pointer';
     tb.append(tr);
   }
+});
+// seasons left: the roster's value by eligibility remaining
+const ldMedian = (left) => d3.median((rowsOf('ladder_steps') || []).filter((s) => s.left === left && s.share != null), (s) => s.share);
+const ldRows = () => {
+  const r = pgProgramOf();
+  return (rowsOf('ladder_steps') || []).filter((s) => s.team === teamOf()).sort((a, b) => a.left - b.left)
+    .map((s) => ({ ...s, mid: ldMedian(s.left), usd: r && s.share != null ? s.share * r.value : null }));
+};
+fill('ld-season', () => { const s = pick('ladder_summary'); return s && String(s.season); });
+dash.draw('ld-chart', (el) => {
+  el.replaceChildren();
+  const rows = ldRows();
+  if (!rows.length) return;
+  const W = Math.max(260, el.clientWidth), rowH = 40, mt = 4, mb = 26, H = mt + rows.length * rowH + mb;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', `${teamOf()}, share of roster value by seasons left: ` + rows.map((s) => `${s.step.toLowerCase()} ${ptPct(s.share)}, A4 median ${ptPct(s.mid)}`).join('; '));
+  const ml = measure(svg, rows.map((s) => s.step)) + 14, mr = 92;
+  const x = d3.scaleLinear([0, d3.max(rows, (s) => Math.max(s.high || 0, s.mid || 0)) * 1.04], [ml, W - mr]).nice(), xt = x.ticks(W < 420 ? 3 : 5);
+  svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'pb-gridline')
+    .attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', mt).attr('y2', H - mb);
+  svg.append('g').attr('class', 'pb-axis').selectAll('text').data(xt).join('text')
+    .attr('x', (v) => x(v)).attr('y', H - 8).attr('text-anchor', 'middle').text((v) => pct0(v));
+  const t = tip(el), c = dash.colors[0];
+  rows.forEach((s, i) => {
+    const cy = mt + i * rowH + rowH / 2;
+    svg.append('text').attr('class', 'pb-lab').attr('x', ml - 12).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(s.step);
+    if (s.share != null) {
+      svg.append('rect').attr('x', x(0)).attr('y', cy - 9).attr('width', Math.max(1, x(s.share) - x(0))).attr('height', 18).attr('rx', 3).attr('fill', c);
+      svg.append('line').attr('x1', x(s.low)).attr('x2', x(s.high)).attr('y1', cy).attr('y2', cy).attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.5);
+    }
+    svg.append('text').attr('class', 'pb-lab-strong').attr('x', W).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end')
+      .text(s.share == null ? 'not shown' : `${pct0(s.share)} · ${pgMoney(s.usd)}`);
+    if (s.mid != null) svg.append('line').attr('x1', x(s.mid)).attr('x2', x(s.mid)).attr('y1', cy - 14).attr('y2', cy + 14).attr('stroke', 'var(--color-fg-muted)').attr('stroke-width', 2);
+    svg.append('rect').attr('x', 0).attr('y', cy - rowH / 2).attr('width', W).attr('height', rowH).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        tipLines(t, `${teamOf()} · seasons left: ${s.step.toLowerCase()}`, [
+          [c, s.share == null ? 'Share not shown: too few players' : `${pct0(s.share)} of roster value (${pct0(s.low)} to ${pct0(s.high)})`],
+          [null, `${s.players} players, ${s.transfers} of them transfers`], [null, `A4 median: ${ptPct(s.mid)}`]]);
+        place(el, t, x(s.share ?? 0), d3.pointer(ev)[1]);
+      })
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+});
+dash.draw('ld-note', (el) => {
+  const all = rowsOf('ladder_programs'), r = all && all.find((x) => x.team === teamOf()), rows = ldRows();
+  if (!r || !rows.length) { el.textContent = '—'; return; }
+  const soon = (team) => { const s = (rowsOf('ladder_steps') || []).filter((x) => x.team === team && x.left <= 1); return s.some((x) => x.share == null) ? null : d3.sum(s, (x) => x.share); };
+  const mine = soon(r.team), parts = [];
+  if (r.transfer_share != null) {
+    const n = all.filter((x) => x.transfer_share > r.transfer_share).length + 1, tie = all.filter((x) => x.transfer_share === r.transfer_share).length > 1;
+    parts.push(`Transfers make up ${pct0(r.transfer_share)} of ${r.team}'s roster value, ${tie ? 'tied for ' : 'ranking '}${pgNth(n)} of ${all.length} A4 programs (median ${pct0(d3.median(all, (x) => x.transfer_share))}).`);
+  }
+  if (mine != null) parts.push(`${pct0(mine)} of the value has one season left at most (median ${pct0(d3.median(all.map((x) => soon(x.team)).filter((v) => v != null)))}).`);
+  el.textContent = parts.join(' ') || '—';
+});
+dash.draw('ld-rows', (tb) => {
+  tb.replaceChildren();
+  for (const s of ldRows()) ptCells(tb, s.id, [[s.step], [s.players, 'num'], [s.transfers, 'num'], [s.usd == null ? '—' : pgMoney(s.usd), 'num'], [ptPct(s.share), 'num'], [ptPct(s.mid), 'num']]);
+});
+dash.draw('ld-a4', (el) => {
+  const s = pick('ladder_summary'), k = pick('retention_summary');
+  if (!s) { el.textContent = '—'; return; }
+  el.textContent = `Across the A4, transfers have ${s.transfer_left.toFixed(1)} more seasons on average and players signed as recruits have ${s.signed_left.toFixed(1)}, weighted by value. Eligibility isn't a contract: contract lengths aren't public` +
+    (k ? `, and last cycle only ${pct0(k.last_stayed_value)} of the value that could return stayed.` : '.');
 });
 fill('mv-last-week', () => { const g = rowsOf('season_games'); return g && g.length ? String(d3.max(g, (r) => r.week)) : null; });
 

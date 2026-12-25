@@ -125,16 +125,16 @@ def check(con: duckdb.DuckDBPyConnection, cycle: int = 2027) -> dict:
             "first_seen_agrees": float((known["class"] == known.first_seen).mean())}
 
 
-def _protect(groups: list[dict]) -> None:
+def _protect(groups: list[dict], key: str = "cost", blank: dict = WITHHELD) -> None:
     """If a program's withheld positions cover too few players, withhold its next smallest position as well. The
     pooled specialists are the last choice: they are worth so little that the difference would still be the first."""
-    hidden = [g for g in groups if g["cost"] is None]
+    hidden = [g for g in groups if g[key] is None]
     while hidden and (len(hidden) < 2 or sum(g["players"] for g in hidden) < pl.MIN_PLAYERS):
-        rest = [g for g in groups if g["cost"]]
+        rest = [g for g in groups if g[key]]
         if not rest:
             return
-        g = min(rest, key=lambda r: (r["group"] == pl.OTHER, r["cost"]))
-        g.update(WITHHELD)
+        g = min(rest, key=lambda r: (r.get("group") == pl.OTHER, r[key]))
+        g.update(blank)
         hidden.append(g)
 
 
