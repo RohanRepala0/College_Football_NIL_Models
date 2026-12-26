@@ -1117,7 +1117,7 @@ dash.draw('rk-rows', (tb) => {
   for (const [k, a, b] of [['base', 'Average A4 program', pct0(s.base_share)], ['coach', r.new_coach ? 'New head coach' : 'No new head coach', rkPts(r.from_coach)],
     ['record', `Record (${r.wins}–${r.losses})`, rkPts(r.from_record)], ['roster', 'Its own players', rkPts(r.from_roster)], ['full', 'Starting estimate', pct0(r.full_share)]])
     addRow(tb, `${r.id}|${k}`, [[a], [b, 'num']]);
-  tb.lastElementChild.style.fontWeight = 600;
+  tb.lastElementChild.style.fontWeight = 500;
 });
 dash.draw('rk-test', (el) => {
   const s = pick('risk_summary');
