@@ -100,7 +100,10 @@ def test_every_page_draws_what_it_shows_and_nothing_else():
         if page != "index.html":
             assert own <= places[page], (page, own - places[page])
         ids = re.findall(r' id="([\w-]+)"', markup)
-        assert len(ids) == len(set(ids)) and set(re.findall(r'data-(?:tab|go|open)="([\w-]+)"', markup)) <= set(ids), page
+        opens = {f"view-{v}" for v in re.findall(r'data-(?:tab|go)="([\w-]+)"', markup)} | set(re.findall(r'data-open="([\w-]+)"', markup))
+        assert len(ids) == len(set(ids)) and opens <= set(ids), page
+        tabs = set(re.findall(r'data-tab="([\w-]+)"', markup))
+        assert not tabs & set(ids), f"{page}: a link to #{tabs & set(ids)} would scroll past the header"
         assert not re.search(r"<!-- (?:block|use):|<!-- /block", markup), page
     assert set(DRAWN.findall(pages["index.html"][2])) <= set().union(*places.values())
 

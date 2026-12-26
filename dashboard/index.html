@@ -215,7 +215,7 @@
     <button class="pb-tab" role="tab" data-tab="method" aria-selected="false">Method</button>
   </nav>
 
-  <section class="pb-page" id="findings">
+  <section class="pb-page" id="view-findings">
     <article class="pb-card">
       <h2>Revenue share, paid by schools</h2>
       <div class="pb-stats" data-draw="rs-facts" data-source="paid_share top_paid totals bb_top"></div>
@@ -250,7 +250,7 @@
     </article>
   </section>
 
-  <section class="pb-page" id="offer" hidden>
+  <section class="pb-page" id="view-offer" hidden>
     <div class="pb-filters">
       <label>Sport <select id="pb-sport" data-draw="sport-select" data-source="cohorts"></select></label>
       <label>Gender <select id="pb-gender" data-draw="gender-select" data-source="cohorts"></select></label>
@@ -301,7 +301,7 @@
     </details>
   </section>
 
-  <section class="pb-page" id="football" hidden>
+  <section class="pb-page" id="view-football" hidden>
     <!-- block:market -->
     <div class="pb-filters">
       <div class="pb-seg" role="group" aria-label="Group">
@@ -333,7 +333,7 @@
     <!-- /block -->
   </section>
 
-  <section class="pb-page" id="basketball" hidden>
+  <section class="pb-page" id="view-basketball" hidden>
     <div class="pb-filters">
       <div class="pb-seg" role="group" aria-label="Gender">
         <button data-set="bbg" data-value="men" aria-pressed="true">Men's</button>
@@ -357,7 +357,7 @@
     </article>
   </section>
 
-  <section class="pb-page" id="sports" hidden>
+  <section class="pb-page" id="view-sports" hidden>
     <div class="pb-filters">
       <label>Search <input id="pb-search" class="pb-search" data-param="q" type="search" placeholder="Sport, position or group" autocomplete="off"></label>
       <div class="pb-seg" role="group" aria-label="Report">
@@ -390,7 +390,7 @@
     </article>
   </section>
 
-  <section class="pb-page" id="method" hidden>
+  <section class="pb-page" id="view-method" hidden>
     <article class="pb-card pb-topics">
       <h2>How each number is made</h2>
       <details open><summary>The curve behind the offer check</summary>
@@ -1465,7 +1465,7 @@ document.querySelectorAll('.pb-more > summary').forEach((b) => b.parentElement.a
 // ---- tabs: the arrow keys, Home and End move between them, and Tab goes on to the view
 const tabs = [...document.querySelectorAll('.pb-tab')], tabNow = () => (tabs.find((b) => b.getAttribute('aria-selected') === 'true') || { dataset: {} }).dataset.tab;
 const showTab = (id, focus) => {
-  document.querySelectorAll('.pb-page').forEach((s) => { s.hidden = s.id !== id; });
+  document.querySelectorAll('.pb-page').forEach((s) => { s.hidden = s.id !== 'view-' + id; });
   tabs.forEach((b) => {
     const on = b.dataset.tab === id;
     b.setAttribute('aria-selected', String(on));
@@ -1474,9 +1474,9 @@ const showTab = (id, focus) => {
   });
 };
 tabs.forEach((b, i) => {
-  const panel = document.getElementById(b.dataset.tab);
+  const panel = document.getElementById('view-' + b.dataset.tab);          // not the address's own word, or the browser would scroll to it
   b.id = 'tab-' + b.dataset.tab;
-  b.setAttribute('aria-controls', b.dataset.tab);
+  b.setAttribute('aria-controls', panel.id);
   panel.setAttribute('role', 'tabpanel');
   panel.setAttribute('aria-labelledby', b.id);
   panel.tabIndex = 0;
