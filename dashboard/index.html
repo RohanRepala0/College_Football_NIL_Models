@@ -111,7 +111,7 @@
 
 /* explanations wait behind the i beside a heading */
 .pb-h { position: relative; display: flex; align-items: center; gap: 4px; }
-.pb-i { all: unset; position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; color: var(--color-fg-muted); cursor: pointer; }
+.pb-i { all: unset; position: relative; flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; color: var(--color-fg-muted); cursor: pointer; }
 .pb-i::before { content: ""; width: 15px; height: 15px; background: currentColor; -webkit-mask: var(--pb-icon-i) center / contain no-repeat; mask: var(--pb-icon-i) center / contain no-repeat; }
 .pb-i::after { content: ""; position: absolute; inset: -8px; }
 .pb-i:hover, .pb-i[aria-expanded="true"] { color: var(--color-fg); }
