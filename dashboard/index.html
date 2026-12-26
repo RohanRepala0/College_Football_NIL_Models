@@ -53,6 +53,11 @@
 .pb-tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 10px; font: inherit; line-height: 1.45; color: var(--color-fg); cursor: pointer; transition: color 150ms ease, border-color 200ms ease; }
 .pb-tab:hover { color: var(--pb-accent); }
 .pb-tab[aria-selected="true"] { color: var(--pb-accent); border-bottom-color: var(--pb-accent); }
+.pb-views { display: flex; flex-wrap: wrap; gap: 4px; margin-top: -12px; }
+.pb-views[hidden] { display: none; }
+.pb-views button { appearance: none; border: 0; background: none; padding: 6px 10px; border-radius: calc(var(--cds-radius) - 4px); font: inherit; line-height: 20px; color: var(--color-fg-muted); cursor: pointer; transition: color 150ms ease, background-color 200ms ease; }
+.pb-views button:hover { color: var(--color-fg); }
+.pb-views button[aria-selected="true"] { background: var(--color-panel); color: var(--color-fg); }
 .pb-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-md); }
 
 .pb-filters { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; }
@@ -180,6 +185,7 @@
 /* fingers need more room than a pointer, and iPhones zoom into a field set smaller than 16px */
 /* on a phone the all-sports table folds its naming columns and the count under the sport, so pay is on screen */
 @media (max-width: 600px) {
+  .pb-tabs { gap: 0; }
   .pb-table th, .pb-table td { padding-inline: 8px; }
   .pb-table .pb-wrap-1 { min-width: 7.5rem; }
   .pb-fold th:nth-child(n+2):nth-child(-n+6), .pb-fold td:nth-child(n+2):nth-child(-n+6) { display: none; }
@@ -188,6 +194,7 @@
 }
 @media (pointer: coarse) {
   .pb-tab { padding-block: 11px; }
+  .pb-views button { padding-block: 10px; }
   .pb-seg button { padding-block: 9px; }
   .pb-go { padding-block: 12px; }
   .pb-filters select, .pb-filters input { height: 44px; font-size: 16px; }
@@ -1463,38 +1470,48 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNotes
 document.querySelectorAll('.pb-more > summary').forEach((b) => b.parentElement.addEventListener('toggle', () => { b.textContent = b.textContent.replace(/^(Show|Hide)\b/, b.parentElement.open ? 'Hide' : 'Show'); }));
 
 // ---- tabs: the arrow keys, Home and End move between them, and Tab goes on to the view
-const tabs = [...document.querySelectorAll('.pb-tab')], tabNow = () => (tabs.find((b) => b.getAttribute('aria-selected') === 'true') || { dataset: {} }).dataset.tab;
+// A section with several views has a second row of tabs (.pb-views), and its own tab opens the first of them.
+const tabs = [...document.querySelectorAll('.pb-tab')], viewRows = [...document.querySelectorAll('.pb-views')];
+const viewsOf = (row) => [...row.querySelectorAll('[role="tab"]')], rowOf = (id) => viewRows.find((r) => viewsOf(r).some((b) => b.dataset.tab === id));
+const viewTabs = [...viewRows.flatMap(viewsOf), ...tabs.filter((b) => !rowOf(b.dataset.tab))];      // one for each view
+let tabNow = (tabs.find((b) => b.getAttribute('aria-selected') === 'true') || { dataset: {} }).dataset.tab;
 const showTab = (id, focus) => {
+  const row = rowOf(id);
+  tabNow = id;
   document.querySelectorAll('.pb-page').forEach((s) => { s.hidden = s.id !== 'view-' + id; });
-  tabs.forEach((b) => {
-    const on = b.dataset.tab === id;
+  viewRows.forEach((r) => { r.hidden = r !== row; });
+  [...tabs, ...viewTabs].forEach((b) => {
+    const on = b.dataset.tab === id || (tabs.includes(b) && Boolean(row) && rowOf(b.dataset.tab) === row);
     b.setAttribute('aria-selected', String(on));
+    b.setAttribute('aria-controls', 'view-' + (on ? id : b.dataset.tab));
     b.tabIndex = on ? 0 : -1;
-    if (on && focus) b.focus({ preventScroll: true });
   });
+  if (focus) document.getElementById('tab-' + id).focus({ preventScroll: true });
 };
-tabs.forEach((b, i) => {
+viewTabs.forEach((b) => {
   const panel = document.getElementById('view-' + b.dataset.tab);          // not the address's own word, or the browser would scroll to it
   b.id = 'tab-' + b.dataset.tab;
-  b.setAttribute('aria-controls', panel.id);
   panel.setAttribute('role', 'tabpanel');
   panel.setAttribute('aria-labelledby', b.id);
   panel.tabIndex = 0;
+});
+for (const list of [tabs, ...viewRows.map(viewsOf)]) list.forEach((b, i) => {
   b.addEventListener('click', () => { showTab(b.dataset.tab); reset(); });
   b.addEventListener('keydown', (e) => {
-    const to = { ArrowRight: i + 1, ArrowLeft: i - 1 + tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1 + list.length, Home: 0, End: list.length - 1 }[e.key];
     if (to === undefined) return;
     e.preventDefault();
-    showTab(tabs[to % tabs.length].dataset.tab, true);
+    showTab(list[to % list.length].dataset.tab);
+    list[to % list.length].focus({ preventScroll: true });
     reset();
   });
 });
 if (tabs.length) {
-  const start = tabNow();
+  const start = tabNow, known = (id) => viewTabs.some((b) => b.dataset.tab === id);
   let ready = false;
   const read = () => {
     const [tab, query] = location.hash.slice(1).split('?');
-    showTab(tabs.some((b) => b.dataset.tab === tab) ? tab : start);
+    showTab(known(tab) ? tab : start);
     const asked = Object.fromEntries([...new URLSearchParams(query)].filter(([k, v]) => {
       const buttons = [...document.querySelectorAll(`[data-set="${CSS.escape(k)}"]`)];
       return k in LINKED && (!buttons.length || buttons.some((b) => b.dataset.value === v));      // a choice the page offers
@@ -1502,14 +1519,14 @@ if (tabs.length) {
     dash.setParams({ ...LINKED, ...asked });
     ready = true;
   };
-  showTab([location.hash.slice(1).split('?')[0]].find((t) => tabs.some((b) => b.dataset.tab === t)) || start);
+  showTab([location.hash.slice(1).split('?')[0]].find(known) || start);
   document.addEventListener('DOMContentLoaded', read);          // once the page's own script has added its choices
   window.addEventListener('hashchange', read);
   dash.onData(() => {
     if (!ready) return;
     const p = dash.params();
     const q = new URLSearchParams(Object.entries(LINKED).filter(([k, usual]) => String(p[k] ?? '') !== usual).map(([k]) => [k, String(p[k] ?? '')])).toString();
-    const now = tabNow() + (q ? '?' + q : '');
+    const now = tabNow + (q ? '?' + q : '');
     if (location.hash ? location.hash.slice(1) !== now : now !== start) dash.setLink(now);
   });
 }

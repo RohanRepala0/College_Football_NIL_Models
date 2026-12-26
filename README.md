@@ -67,7 +67,7 @@ longer updated.
 **Switching it on.** Three settings only the repository's owner can change:
 
 1. Add the `CFBD_API_KEY` secret (Settings, Secrets and variables, Actions). The weekly job stops at its first step without it.
-2. Optional: add a `RATINGS_REPO_TOKEN` secret that can read CollegeFootballRatings2026, for the Expectations tab. Without it
+2. Optional: add a `RATINGS_REPO_TOKEN` secret that can read CollegeFootballRatings2026, for the Expectations view. Without it
    the job keeps last week's projections.
 3. Turn on GitHub Pages: Settings, Pages, Build and deployment, Source: GitHub Actions. The site is public, like the repository.
 
@@ -75,7 +75,8 @@ GitHub emails the owner when a gate or a capture fails.
 
 **How the pages share parts.** `dashboard/index.html` holds the styles, helpers and drawings every page uses. Markup two pages
 share sits there between `<!-- block:NAME -->` and `<!-- /block -->`, and the other page names it with `<!-- use:NAME -->`. A button
-with `data-set` and `data-value` makes a choice, a field with `data-param` holds one, and every choice is kept in the address.
+with `data-set` and `data-value` makes a choice, a field with `data-param` holds one, and every choice is kept in the address. A
+page's tabs are its sections, and a section with several views lists them in a second row, `.pb-views`.
 
 **Project map:** [NIL Project Map](https://claude.ai/artifact/5YqTJbgYPaGe4WZ8NvwBcm) walks through every step
 of the project, with its results and the decisions behind them.

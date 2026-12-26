@@ -33,19 +33,28 @@
     </p>
   </header>
 
-  <nav class="pb-tabs" role="tablist" aria-label="Views">
+  <nav class="pb-tabs" role="tablist" aria-label="Sections">
     <button class="pb-tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
     <button class="pb-tab" role="tab" data-tab="program" aria-selected="false">Program</button>
-    <button class="pb-tab" role="tab" data-tab="portal" aria-selected="false">Portal</button>
-    <button class="pb-tab" role="tab" data-tab="retention" aria-selected="false">Retention</button>
-    <!-- private:player_values -->
-    <button class="pb-tab" role="tab" data-tab="players" aria-selected="false">Player values</button>
-    <!-- /private -->
-    <button class="pb-tab" role="tab" data-tab="offer" aria-selected="false">Offer check</button>
-    <button class="pb-tab" role="tab" data-tab="market" aria-selected="false">Position market</button>
-    <button class="pb-tab" role="tab" data-tab="rosters" aria-selected="false">Rosters</button>
-    <button class="pb-tab" role="tab" data-tab="expectations" aria-selected="false">Expectations</button>
+    <button class="pb-tab" role="tab" data-tab="offer" aria-selected="false">Pay</button>
+    <button class="pb-tab" role="tab" data-tab="rosters" aria-selected="false">League</button>
     <button class="pb-tab" role="tab" data-tab="method" aria-selected="false">Method</button>
+  </nav>
+  <nav class="pb-views" role="tablist" aria-label="Program views" hidden>
+    <button role="tab" data-tab="program" aria-selected="false">Value and results</button>
+    <button role="tab" data-tab="retention" aria-selected="false">Cost to keep</button>
+    <!-- private:player_values -->
+    <button role="tab" data-tab="players" aria-selected="false">Player values</button>
+    <!-- /private -->
+  </nav>
+  <nav class="pb-views" role="tablist" aria-label="Pay views" hidden>
+    <button role="tab" data-tab="offer" aria-selected="false">Offer check</button>
+    <button role="tab" data-tab="market" aria-selected="false">By position</button>
+  </nav>
+  <nav class="pb-views" role="tablist" aria-label="League views" hidden>
+    <button role="tab" data-tab="rosters" aria-selected="false">Rosters</button>
+    <button role="tab" data-tab="portal" aria-selected="false">Portal</button>
+    <button role="tab" data-tab="expectations" aria-selected="false">Expectations</button>
   </nav>
 
   <section class="pb-page" id="view-overview">
@@ -360,7 +369,7 @@
       <button class="pb-go" data-all="retention">Show all</button>
     </article>
     <details class="pb-more pb-about"><summary>About these estimates and the retention allowance</summary>
-      <p>They cover revenue share only, at calendar-2026 rates, and don't match the Rosters tab, which ranks players on last season's production. Players who will declare for the draft or stop playing are still counted until they leave the roster. Portal counts are players matched to a roster.</p>
+      <p>They cover revenue share only, at calendar-2026 rates, and don't match the Rosters view, which ranks players on last season's production. Players who will declare for the draft or stop playing are still counted until they leave the roster. Portal counts are players matched to a roster.</p>
       <p>Enrollment year comes from recruiting records for <span data-draw="kp-record" data-source="retention_summary" data-field="from_record">—</span> of players and from the first season on a roster for the rest, so a few junior college transfers may be counted as having a season they don't.</p>
       <p>The retention allowance is in the Protect College Sports Act, which Congress passed on December 20, 2026 and which was not yet signed as of December 22: up to $22.5 million a year above the revenue-share cap, across all sports, for athletes who have spent at least one full season at the school.</p>
     </details>

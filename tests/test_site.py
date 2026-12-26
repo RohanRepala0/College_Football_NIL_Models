@@ -140,3 +140,14 @@ def test_the_other_pages_keep_their_caveats():
     for words in ("Compare programs, not players", "Quote a range above the 90th", "once the weekly refresh is switched on", "ruled out"):
         assert words in b.source("football_review.html")[2] + review, words
     assert "estimates at published market rates, not what any school pays" in home
+
+
+def test_every_football_view_sits_in_one_section():
+    """Each view opens from one place: its section's own tab, or one tab in that section's second row."""
+    markup = _builder().source("football.html")[1]
+    views = re.findall(r'<section class="pb-page" id="view-(\w+)"', markup)
+    sections = re.findall(r'class="pb-tab" role="tab" data-tab="(\w+)"', markup)
+    rows = [re.findall(r'data-tab="(\w+)"', row) for row in re.findall(r'<nav class="pb-views".*?</nav>', markup, flags=re.S)]
+    grouped = [v for row in rows for v in row]
+    assert sorted(grouped + [s for s in sections if s not in grouped]) == sorted(views)
+    assert all(row[0] in sections and not set(row[1:]) & set(sections) for row in rows)
