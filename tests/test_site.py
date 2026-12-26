@@ -82,22 +82,58 @@ def test_the_player_list_is_not_in_the_repository():
                 or f.rsplit("/", 1)[-1] in {"portal.json", "player_values.json", "player_deals.json", "player_check.json", "deals.csv"}]
 
 
-def test_the_football_page_draws_what_it_shows_and_nothing_else():
-    """Every place the page fills has a drawing for it, and every drawing in its own script has a place."""
-    page, shared = ((ROOT / "dashboard" / f).read_text() for f in ("football.html", "index.html"))
-    drawn = lambda s: set(re.findall(r"(?:dash\.draw|fill|ptSelect|pvSelect)\('([\w-]+)'", s.split("<script>")[1]))      # noqa: E731
-    places = set(re.findall(r'data-draw="([\w-]+)"', page))
-    offer = {f"{k}-{part}" for k in ("rs", "nil") for part in ("window", "state", "result", "chart")} | {"position-select", "cohort-select"}   # names made in a loop
-    assert places <= drawn(page) | drawn(shared) | offer and drawn(page) <= places
-    ids = set(re.findall(r' id="([\w-]+)"', page))
-    assert set(re.findall(r'data-(?:go|open)="([\w-]+)"', page)) <= ids
+DRAWN = re.compile(r"(?:dash\.draw|fill|pickFrom)\('([\w-]+)'")
+IN_LOOPS = ({f"{k}-{part}" for k in ("rs", "nil") for part in ("window", "state", "result", "chart")}          # drawings named in a loop
+            | {f"{k}-select" for k in ("sport", "gender", "position", "cohort")} | {f"{k}-{part}" for k in ("pt", "pv") for part in ("count", "more")}
+            | {"fv-tail-rs", "fv-tail-nil"})
+
+
+def test_every_page_draws_what_it_shows_and_nothing_else():
+    """Every place a page fills has a drawing for it, and every drawing has a place on some page."""
+    b = _builder()
+    pages = {p: b.source(p) for p in b.PAGES}
+    shared = set(DRAWN.findall(pages["index.html"][2])) | IN_LOOPS
+    places = {p: set(re.findall(r'data-draw="([\w-]+)"', m)) for p, (_, m, _) in pages.items()}
+    for page, (_, markup, script) in pages.items():
+        own = set(DRAWN.findall(script))
+        assert places[page] <= own | shared, (page, places[page] - own - shared)
+        if page != "index.html":
+            assert own <= places[page], (page, own - places[page])
+        ids = re.findall(r' id="([\w-]+)"', markup)
+        assert len(ids) == len(set(ids)) and set(re.findall(r'data-(?:tab|go|open)="([\w-]+)"', markup)) <= set(ids), page
+        assert not re.search(r"<!-- (?:block|use):|<!-- /block", markup), page
+    assert set(DRAWN.findall(pages["index.html"][2])) <= set().union(*places.values())
+
+
+def test_a_page_whose_chart_library_fails_says_so(tmp_path):
+    b = _builder()
+    b.build_site(tmp_path)
+    for page, name in b.SITE.items():
+        html = (tmp_path / name).read_text()
+        assert ("d3.min.js" in html) == ("couldn't load" in html) == (page != "home.html"), name
+
+
+def test_the_two_reports_never_share_a_money_table_on_the_review_page():
+    markup = _builder().source("football_review.html")[1]
+    for table in re.findall(r"<article.*?</article>", markup, flags=re.S):
+        assert not ("fv-tail-rs" in table and "fv-tail-nil" in table)
 
 
 def test_the_football_page_keeps_its_caveats():
-    page = re.sub(r"<script>.*", "", (ROOT / "dashboard" / "football.html").read_text(), flags=re.S)
+    page = _builder().source("football.html")[1]
     shown = re.sub(r"<details.*?</details>|<div class=\"pb-note\">.*?</div>", "", page, flags=re.S)        # what shows without a click
     for words in ("Estimates, not what schools pay", "Market estimates, not what schools actually pay", "not contracts", "Could still enter (estimate)",
                   "Likely range (80%)", "only program totals are shown"):
         assert words in shown, words
     for words in ("can't say which player will leave", "not yet signed as of December 22", "never combined", "model isn't tested for single players"):
         assert words in page, words
+
+
+def test_the_other_pages_keep_their_caveats():
+    b = _builder()
+    sports, review, home = (b.source(p)[1] for p in ("index.html", "football_review.html", "home.html"))
+    for words in ("never combined", "the curve is an estimate", "Associated column", "full contract value", "too few athletes"):
+        assert words in sports, words
+    for words in ("Compare programs, not players", "Quote a range above the 90th", "once the weekly refresh is switched on", "ruled out"):
+        assert words in b.source("football_review.html")[2] + review, words
+    assert "estimates at published market rates, not what any school pays" in home

@@ -20,6 +20,9 @@ DATA = HERE.parent / "data" / "dashboard"
 # private to its owner, may carry them. The site never does, and markup marked private for a set is dropped with it.
 PRIVATE_DATA = HERE.parent / "data" / "private"
 PRIVATE_SETS = {"portal", "player_values", "player_deals", "player_check"}
+# Markup two pages share is written once, in index.html, between block marks; the other page names it with a use mark.
+BLOCKS = re.compile(r"[ \t]*<!-- block:([\w-]+) -->\n(.*?)[ \t]*<!-- /block -->\n", re.S)
+USES = re.compile(r"[ \t]*<!-- use:([\w-]+) -->\n")
 PRIVATE_MARKS = re.compile(r"[ \t]*<!-- private:(\w+) -->\n?(.*?)<!-- /private -->\n?", re.S)
 DATASETS = ["cohorts", "curves", "releases", "validation", "rosters", "roster_groups", "totals", "season_games", "nil_flow",
             "football_validation", "portal", "portal_groups", "portal_programs", "portal_carry",
@@ -33,7 +36,7 @@ HEAD = """<title>{title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" onerror="document.documentElement.classList.add('pb-offline')"></script>
 <style>
 /* Board UI: white ground, #f7f7f7 flat cards with white inner panels, neutral text, blue accent,
    its chart palette, Inter. Dark: #121212 ground, near-black cards, lighter series. */
@@ -41,7 +44,7 @@ HEAD = """<title>{title}</title>
   --color-bg: #ffffff; --color-fg: #0a0a0a; --color-fg-muted: #6b6b6b; --cds-text-secondary: #6b6b6b;
   --color-panel: #f7f7f7; --pb-inner: #ffffff; --color-border-line: #ebebeb;
   --cds-surface-popover: #ffffff; --cds-border: #ebebeb;
-  --cds-chart-grid: #ebebeb; --cds-chart-axis: #d4d4d4; --cds-chart-reference: #a1a1a1; --cds-chart-muted: #d4d4d4;
+  --cds-chart-grid: #ebebeb; --cds-chart-axis: #d4d4d4; --cds-chart-reference: #a1a1a1; --cds-chart-muted: #8a8a8a;
   --cds-chart-categorical-1: #155dfc; --cds-chart-categorical-2: #f6339a; --cds-chart-categorical-3: #00bba7; --cds-chart-categorical-4: #ad46ff;
   --cds-chart-categorical-5: #f0b100; --cds-chart-categorical-6: #00a6f4; --cds-chart-categorical-7: #7ccf00; --cds-chart-categorical-8: #615fff;
   --pb-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
@@ -56,7 +59,7 @@ HEAD = """<title>{title}</title>
     --color-bg: #121212; --color-fg: #fafafa; --color-fg-muted: #a1a1a1; --cds-text-secondary: #a1a1a1;
     --color-panel: #1a1a1a; --pb-inner: #242424; --color-border-line: #2e2e2e;
     --cds-surface-popover: #262626; --cds-border: #404040;
-    --cds-chart-grid: #2a2a2a; --cds-chart-axis: #404040; --cds-chart-reference: #737373; --cds-chart-muted: #404040;
+    --cds-chart-grid: #2a2a2a; --cds-chart-axis: #404040; --cds-chart-reference: #737373; --cds-chart-muted: #7a7a7a;
     --cds-chart-categorical-1: #3392ff; --cds-chart-categorical-2: #fb64b6; --cds-chart-categorical-3: #00d5be; --cds-chart-categorical-4: #c27aff;
     --cds-chart-categorical-5: #fdc700; --cds-chart-categorical-6: #00bcff; --cds-chart-categorical-7: #9ae600; --cds-chart-categorical-8: #7c86ff;
     --pb-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3); --cds-shadow-popover: 0 4px 16px 0 rgb(0 0 0 / 0.5);
@@ -67,7 +70,7 @@ HEAD = """<title>{title}</title>
   --color-bg: #121212; --color-fg: #fafafa; --color-fg-muted: #a1a1a1; --cds-text-secondary: #a1a1a1;
   --color-panel: #1a1a1a; --pb-inner: #242424; --color-border-line: #2e2e2e;
   --cds-surface-popover: #262626; --cds-border: #404040;
-  --cds-chart-grid: #2a2a2a; --cds-chart-axis: #404040; --cds-chart-reference: #737373; --cds-chart-muted: #404040;
+  --cds-chart-grid: #2a2a2a; --cds-chart-axis: #404040; --cds-chart-reference: #737373; --cds-chart-muted: #7a7a7a;
   --cds-chart-categorical-1: #3392ff; --cds-chart-categorical-2: #fb64b6; --cds-chart-categorical-3: #00d5be; --cds-chart-categorical-4: #c27aff;
   --cds-chart-categorical-5: #fdc700; --cds-chart-categorical-6: #00bcff; --cds-chart-categorical-7: #9ae600; --cds-chart-categorical-8: #7c86ff;
   --pb-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3); --cds-shadow-popover: 0 4px 16px 0 rgb(0 0 0 / 0.5);
@@ -81,10 +84,12 @@ body {
 .pb-wrap { max-width: 1200px; margin-inline: auto; }
 .pb {
   --pb-accent: var(--cds-chart-categorical-1);
-  --pb-hover: color-mix(in srgb, var(--color-fg) 4%, transparent);
+  --pb-row-on: color-mix(in srgb, var(--color-fg) 3%, var(--pb-inner));
   --pb-line-hover: color-mix(in srgb, var(--color-fg) 22%, var(--pb-inner));
   display: grid; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); color: var(--color-fg);
 }
+.pb-fail { display: none; }
+.pb-offline .pb-fail { display: block; margin: 0 0 24px; padding: 12px 16px; border-radius: 12px; background: var(--color-panel); }
 .pb-source { overflow-wrap: anywhere; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); border-top: 1px solid var(--color-border-line); padding-top: 12px; }
 """
 
@@ -135,6 +140,7 @@ SHIM = """
     calc: (id, spec) => { calcs.push({ id, inputs: spec.inputs, fn: spec.fn }); runCalcs(); schedule(); },
     loader: () => {},
     params: () => ({ ...params }),
+    param: (k) => params[k],
     setParams: (p) => { for (const [k, v] of Object.entries(p || {})) { if (v === null || v === undefined) delete params[k]; else params[k] = v; } schedule(); },
     resetParams: () => { params = { ...DEFAULTS }; schedule(); },
     colors: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => 'var(--cds-chart-categorical-' + i + ')'),
@@ -203,17 +209,25 @@ def _parts(page: str) -> tuple[str, str, str]:
     return css, markup, script
 
 
+def source(page: str) -> tuple[str, str, str]:
+    """(css, markup, script) of a page, with the shared markup it names put in place."""
+    css, markup, script = _parts((HERE / page).read_text())
+    blocks = {k: v for k, v in BLOCKS.findall((HERE / "index.html").read_text())}
+    markup = BLOCKS.sub(lambda m: m[2], USES.sub(lambda m: blocks[m[1]], markup))
+    return css, markup, script
+
+
 def build(out: Path, page: str = "index.html", site: bool = False) -> None:
     """index.html is the all-sports page. Any other page uses index.html's styles and script (its shared
     helpers and drawings) and adds its own. `site` writes a full HTML document for GitHub Pages, with the links
     between pages made relative; otherwise the page is a full document for a claude.ai artifact, linking to the others there."""
-    base_css, base_markup, base_script = _parts((HERE / "index.html").read_text())
+    base_css, base_markup, base_script = source("index.html")
     base_css = base_css[base_css.index(".pb-head {"):]       # component rules; tokens come from HEAD
     if page == "index.html":
-        css, markup, scripts = base_css, base_markup, [base_script]
+        css, markup, scripts = base_css, base_markup, [SHIM, base_script]
     else:
-        own_css, markup, own_script = _parts((HERE / page).read_text())
-        css, scripts = base_css + own_css, [base_script, own_script]
+        own_css, markup, own_script = source(page)
+        css, scripts = base_css + own_css, [SHIM, base_script, own_script] if own_script.strip() else []      # the home page draws nothing
     skip = set(DATASETS) if page == "home.html" else PAGE_SKIP.get(page, set())
     if site:
         skip = skip | PRIVATE_SETS
@@ -224,20 +238,22 @@ def build(out: Path, page: str = "index.html", site: bool = False) -> None:
     as_json = lambda o: json.dumps(o, separators=(",", ":")).replace("</", "<\\/")
     foot = ('<p class="pb-source">Data: College Sports Commission, NIL Go Transparency Report and School Revenue-Share '
             'Compensation Report; CollegeFootballData.com for rosters, production, scores, SP+, ESPN FPI, SRS and Elo. '
-            'Source: github.com/RohanRepala0/College_Football_NIL_Models.</p>')
+            'Code and files: <a class="pb-link" href="https://github.com/RohanRepala0/College_Football_NIL_Models">github.com/RohanRepala0/College_Football_NIL_Models</a>.</p>')
     markup = markup[:markup.rindex("</div>")] + foot + "\n</div>"
     if site:
         for url, name in ARTIFACT_LINKS.items():
             markup = markup.replace(f'href="{url}" target="_blank" rel="noopener"', f'href="{name}"').replace(url, name)
         markup = markup.replace("</header>", '<p class="pb-site-nav"><a class="pb-link" href="index.html">All pages</a></p>\n  </header>', 1) \
             if page != "home.html" else markup
-        css += "\n.pb-site-nav { margin: 0; font-size: var(--cds-font-size-caption); }\n"
     css += "\nbody { margin: 0; }\n[hidden] { display: none !important; }\n"
-    body = ("<div class=\"pb-wrap\">\n" + markup + "\n</div>\n"
+    offline = "" if not scripts else '<p class="pb-fail" role="alert">The numbers couldn\'t load. Check your connection, then refresh the page.</p>\n'
+    body = ("<main class=\"pb-wrap\">\n" + offline + markup + "\n</main>\n"
             f'<script type="application/json" id="pb-data">{as_json(data)}</script>\n'
             f'<script type="application/json" id="pb-params">{as_json(DEFAULT_PARAMS)}</script>\n'
-            f"<script>{SHIM}</script>\n" + "".join(f"<script>{s}</script>\n" for s in scripts))
+            + "".join(f"<script>{s}</script>\n" for s in scripts))
     head = HEAD.replace("{title}", PAGES[page]) + css + "</style>\n"
+    if not scripts:
+        head = re.sub(r"<script src=.*?</script>\n", "", head)
     if not site:
         head = head.replace("</title>", f'</title>\n<meta name="claude:search" content="{SEARCH[page]}">', 1)
     html = (SITE_HEAD if site else ARTIFACT_HEAD) + head + "</head>\n<body>\n" + body + "</body>\n</html>\n"

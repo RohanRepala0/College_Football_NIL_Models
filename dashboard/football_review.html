@@ -3,91 +3,85 @@
 :root { --fv-ok: #0f7a4f; --fv-ok-bg: #e3f4ec; --fv-warn: #9a5b00; --fv-warn-bg: #fdf1dc; --fv-bad: #b4232c; --fv-bad-bg: #fbe5e6; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fv-ok: #5fd3a0; --fv-ok-bg: #12301f; --fv-warn: #f2b45a; --fv-warn-bg: #33250b; --fv-bad: #ff8a8f; --fv-bad-bg: #3a1517; } }
 :root[data-theme="dark"] { --fv-ok: #5fd3a0; --fv-ok-bg: #12301f; --fv-warn: #f2b45a; --fv-warn-bg: #33250b; --fv-bad: #ff8a8f; --fv-bad-bg: #3a1517; }
-.fv-chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; padding: 2px 8px; font-size: var(--cds-font-size-caption); font-weight: 500; white-space: nowrap; }
-.fv-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+/* a status, once per group of numbers or on a check that failed */
+.fv-chip { justify-self: start; border-radius: 6px; padding: 2px 8px; font-size: var(--cds-font-size-caption); font-weight: 500; line-height: 1.5; white-space: nowrap; }
 .fv-ready { color: var(--fv-ok); background: var(--fv-ok-bg); }
 .fv-caution { color: var(--fv-warn); background: var(--fv-warn-bg); }
 .fv-not { color: var(--fv-bad); background: var(--fv-bad-bg); }
-.fv-counts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
-.fv-verdicts { display: grid; gap: 0; background: var(--pb-inner); border-radius: calc(var(--cds-radius) - 2px); box-shadow: 0 0 0 1px var(--color-border-line), var(--pb-shadow-xs); }
-.fv-verdict { display: grid; grid-template-columns: minmax(0, 15rem) auto minmax(0, 1fr); gap: 6px 16px; align-items: start; padding: 12px 14px; }
-.fv-verdict + .fv-verdict { border-top: 1px solid var(--color-border-line); }
-.fv-verdict b { font-weight: 500; }
-.fv-verdict span:last-child { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); line-height: 1.5; }
-@media (max-width: 720px) { .fv-verdict { grid-template-columns: minmax(0, 1fr) auto; } .fv-verdict span:last-child { grid-column: 1 / -1; } }
-.fv-list { overflow-wrap: anywhere; grid-template-columns: minmax(0, 1fr); margin: 0; padding-left: 1.25rem; display: grid; gap: 8px; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); line-height: 1.5; max-width: 80ch; }
-.pb .fv-list b { color: var(--color-fg); font-weight: 500; }
-.fv-flow { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); counter-reset: step; }
-.fv-step { background: var(--pb-inner); border-radius: calc(var(--cds-radius) - 2px); box-shadow: 0 0 0 1px var(--color-border-line), var(--pb-shadow-xs); padding: 12px; display: grid; gap: 4px; align-content: start; }
-.fv-step b { font-weight: 500; }
-.fv-step b::before { counter-increment: step; content: counter(step) ". "; color: var(--pb-accent); }
-.fv-step span { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; }
-.fv-step code, .fv-list code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
-.pb .fv-wrap td:first-child, .pb .fv-wrap th:first-child { white-space: normal; min-width: 12rem; }
-.pb-h2 { margin: 8px 0 0; font-size: var(--cds-font-size-heading); font-weight: 500; }
+.fv-side { display: grid; gap: var(--cds-gap-md); align-content: start; }
+.fv-verdicts { display: grid; margin-top: 12px; }
+.fv-verdicts h3 { display: grid; margin: 0; }
+.fv-verdicts h3 + details { border-top: 0; }
+.fv-verdicts details + h3 { margin-top: 16px; }
 </style>
 
 <div class="pb">
   <header class="pb-head">
     <h1 class="pb-title">Football model review</h1>
-    <p class="pb-take">Which football outputs are solid enough to draw insights from, how each was stress-tested, and how the weekly refresh runs in production, for the <a class="pb-link" href="https://claude.ai/artifact/9v4QgdKc6xqCNpqV6FuWuB" target="_blank" rel="noopener">football roster market</a> page. Tests ran <b data-draw="fv-run-on" data-source="football_validation">—</b> on games through week <b data-draw="fv-week" data-source="totals" data-field="through_week" data-row="0">—</b>.</p>
+    <p class="pb-take">Which football numbers are ready to use, and the tests behind them.</p>
+    <p class="pb-meta">
+      <span>Tested <span data-draw="fv-run-on" data-source="football_validation">—</span></span>
+      <span>Games through week <span data-draw="fv-week" data-source="totals" data-field="through_week" data-row="0">—</span></span>
+      <a class="pb-link" href="https://claude.ai/artifact/9v4QgdKc6xqCNpqV6FuWuB" target="_blank" rel="noopener">Football roster market</a>
+    </p>
   </header>
 
   <nav class="pb-tabs" role="tablist" aria-label="Views">
     <button class="pb-tab" role="tab" data-tab="readiness" aria-selected="true">Readiness</button>
     <button class="pb-tab" role="tab" data-tab="tests" aria-selected="false">Tests</button>
-    <button class="pb-tab" role="tab" data-tab="production" aria-selected="false">Production</button>
+    <button class="pb-tab" role="tab" data-tab="production" aria-selected="false">Updates</button>
   </nav>
 
   <section class="pb-page" id="readiness">
-    <article class="pb-card">
-      <h2>What you can lean on</h2>
-      <div class="fv-counts" data-draw="fv-counts" data-source="football_validation"></div>
-      <div class="fv-verdicts" data-draw="fv-verdicts" data-source="football_validation"></div>
-    </article>
     <div class="pb-grid">
-      <article class="pb-card">
-        <h2>Before you draw insights</h2>
-        <ol class="fv-list">
-          <li><b>Compare programs, not players.</b> Program totals are tested; individual values have nothing to test against and aren't shown.</li>
-          <li><b>Call a program's surplus only when it holds.</b> Use the ones in surplus or deficit under all four ratings and stable under resampling; treat the rest as even.</li>
-          <li><b>Quote ranges past the 90th percentile.</b> The top of the market depends on how much of the cap football takes.</li>
-          <li><b>Read NIL Go percentiles as roughly ±10 points.</b> Revenue-share percentiles are good to about 1 to 2 points.</li>
-          <li><b>Value positions only where they're stable:</b> quarterback, offensive line, linebacker and running back. Defensive backs and wide receivers can't be valued from public data.</li>
-          <li><b>Rank across FBS before ranking within a conference.</b> Within-conference rankings are weaker, the Big 12's most of all.</li>
-          <li><b>Read the player-score weights as production first.</b> They are one set fit on two seasons; nearby sets fit almost as well, so the exact shares carry little meaning.</li>
-          <li><b>Check that this week's gates passed</b> before using a new week's numbers.</li>
-        </ol>
+      <article class="pb-card pb-topics">
+        <h2>What's ready</h2>
+        <div class="fv-verdicts" data-draw="fv-verdicts" data-source="football_validation"></div>
       </article>
-      <article class="pb-card">
-        <h2>This week's quality gates</h2>
-        <p>The weekly refresh stops before committing when any of these fails, so the site keeps last week's numbers.</p>
-        <div class="pb-scroll">
-          <table class="pb-table fv-wrap">
-            <thead><tr><th>Check</th><th class="num">Value</th><th class="num">Needs</th><th>Result</th></tr></thead>
-            <tbody data-draw="fv-gates" data-source="football_validation"></tbody>
-          </table>
-        </div>
-      </article>
+      <div class="fv-side">
+        <article class="pb-card">
+          <h2>How to use these numbers</h2>
+          <ol class="pb-list">
+            <li><b>Compare programs, not players.</b></li>
+            <li><b>Call a surplus or a deficit only when all four ratings agree.</b> Treat the rest as even.</li>
+            <li><b>Quote a range above the 90th percentile.</b> The top depends on how much of the cap football takes.</li>
+            <li><b>Read NIL Go percentiles loosely.</b> Revenue-share percentiles are much tighter.</li>
+            <li><b>Value only the positions that hold steady:</b> quarterback, offensive line, linebacker and running back.</li>
+            <li><b>Rank across FBS before ranking within a conference.</b></li>
+          </ol>
+        </article>
+        <article class="pb-card">
+          <h2>This week's checks</h2>
+          <p><span data-draw="fv-gate-note" data-source="football_validation">—</span> When one fails, the site keeps the last numbers that passed.</p>
+          <details class="pb-more" id="fv-gate-table"><summary>Show table</summary>
+            <div class="pb-scroll">
+              <table class="pb-table">
+                <thead><tr><th>Check</th><th class="num">Value</th><th class="num">Needs</th><th>Result</th></tr></thead>
+                <tbody data-draw="fv-gates" data-source="football_validation"></tbody>
+              </table>
+            </div>
+          </details>
+        </article>
+      </div>
     </div>
   </section>
 
   <section class="pb-page" id="tests" hidden>
     <div class="pb-grid">
       <article class="pb-card">
-        <h2>Placebo: shuffled rosters</h2>
-        <p>Out-of-sample R² of the on-field model against each published rating, and the same with players dealt to random teams within their position. A real relationship collapses when rosters are shuffled.</p>
+        <h2>Real rosters against shuffled ones</h2>
+        <p>How much of each team rating the model explains (R², 1 is all of it), with real rosters and with players shuffled between teams. A real link disappears when rosters are shuffled.</p>
         <div class="pb-legend">
           <span><i class="pb-sw" data-color="0"></i>Real rosters</span>
-          <span><i class="pb-sw"></i>Shuffled (best of the runs)</span>
+          <span><i class="pb-sw"></i>Shuffled, best run</span>
         </div>
         <div class="pb-chart" data-draw="fv-placebo" data-source="football_validation"></div>
       </article>
       <article class="pb-card">
-        <h2>Out of season</h2>
-        <p>The on-field model fit on 2025 (that season's rosters, production and final SP+), then asked to predict this season's team ratings from this season's rosters and production.</p>
+        <h2>Last season predicting this one</h2>
+        <p>The model built on 2025 alone, then given this season's rosters and production.</p>
         <div class="pb-scroll">
-          <table class="pb-table fv-wrap">
+          <table class="pb-table">
             <thead><tr><th>Predicting</th><th class="num">Teams</th><th class="num">R²</th><th class="num">Correlation</th></tr></thead>
             <tbody data-draw="fv-season-rows" data-source="football_validation"></tbody>
           </table>
@@ -95,61 +89,71 @@
         <p data-draw="fv-season-note" data-source="football_validation">—</p>
       </article>
     </div>
+    <article class="pb-card">
+      <div class="pb-h"><h2>Each program's surplus, rerun 200 times</h2><button class="pb-i" aria-label="About the reruns" aria-expanded="false"></button><div class="pb-note">
+        <p>Each rerun draws the 138 FBS teams again at random and refits the model. A program holds when it stays in surplus, or in deficit, in at least nine reruns of ten.</p></div></div>
+      <p>Dot: median. Bar: 10th to 90th percentile of the reruns.</p>
+      <div class="pb-legend">
+        <span><i class="pb-sw" data-color="0"></i>Surplus holds</span>
+        <span><i class="pb-sw" data-color="1"></i>Deficit holds</span>
+        <span><i class="pb-sw"></i>Doesn't hold</span>
+      </div>
+      <div class="pb-chart" data-draw="fv-programs" data-source="football_validation"></div>
+      <button class="pb-go" data-all="reruns">Show all</button>
+    </article>
     <div class="pb-grid">
       <article class="pb-card">
-        <h2>Position values under resampling</h2>
-        <p>Rating points the average team gets from each position group's starters, over 200 resamples of the 138 FBS teams and all four ratings: the dot is the median, the bar the 10th to 90th percentile, and the share is how often the group gets zero.</p>
+        <h2>What each position is worth</h2>
+        <p>Rating points from an average team's starters, over the same reruns. Dot: median. Bar: 10th to 90th percentile. Grey positions often come out at zero, and the figure on the right says how often.</p>
         <div class="pb-chart" data-draw="fv-positions" data-source="football_validation"></div>
       </article>
       <article class="pb-card">
-        <h2>Each conference, held out</h2>
-        <p>Correlation between predicted and actual ratings for a conference's teams, with the model fit on every other FBS team.</p>
+        <h2>Predicting a conference the model hasn't seen</h2>
+        <p>Correlation between predicted and actual ratings, built on every other FBS team.</p>
         <div class="pb-scroll">
           <table class="pb-table">
-            <thead><tr><th>Held out</th><th class="num">Teams</th><th class="num">SP+</th><th class="num">ESPN FPI</th><th class="num">SRS</th><th class="num">Elo</th></tr></thead>
+            <thead><tr><th>Left out</th><th class="num">Teams</th><th class="num">SP+</th><th class="num">ESPN FPI</th><th class="num">SRS</th><th class="num">Elo</th></tr></thead>
             <tbody data-draw="fv-loco-rows" data-source="football_validation"></tbody>
           </table>
         </div>
       </article>
     </div>
     <article class="pb-card">
-      <h2>Program surplus under resampling</h2>
-      <p>Each A4 program's surplus, median across the four ratings, over the resamples: the dot is the median and the bar the 10th to 90th percentile. Grey programs change sign in more than one resample in ten.</p>
-      <div class="pb-legend">
-        <span><i class="pb-sw" data-color="0"></i>Surplus, stable</span>
-        <span><i class="pb-sw" data-color="1"></i>Deficit, stable</span>
-        <span><i class="pb-sw"></i>Not stable</span>
-      </div>
-      <div class="pb-chart" data-draw="fv-programs" data-source="football_validation"></div>
-    </article>
-    <div class="pb-grid">
-      <article class="pb-card">
-        <h2>Roster market value under other assumptions</h2>
-        <p>Program market values recomputed under each change, against the values the roster page shows.</p>
-        <div class="pb-scroll">
-          <table class="pb-table fv-wrap">
-            <thead><tr><th>Change</th><th class="num">Rank correlation</th><th class="num">Median change</th><th class="num">Largest change</th></tr></thead>
-            <tbody data-draw="fv-market-rows" data-source="football_validation"></tbody>
-          </table>
-        </div>
-      </article>
-      <article class="pb-card">
-        <h2>The top of the A4 quarterback market</h2>
-        <p>Past the published 90th percentile, under the fitted tail and each case the outside totals allow. The low case is ruled out: even a flat tail would overshoot.</p>
-        <div class="pb-scroll">
-          <table class="pb-table">
-            <thead><tr><th>Report</th><th>Case</th><th class="num">Football's share</th><th class="num">95th</th><th class="num">99th</th></tr></thead>
-            <tbody data-draw="fv-tail-rows" data-source="football_validation"></tbody>
-          </table>
-        </div>
-      </article>
-    </div>
-    <article class="pb-card">
-      <h2>Offer check on football</h2>
-      <p>Each published football percentile held out and placed with a curve fit to the rest: average, median and 90th-percentile miss in percentile points (the method the pages use).</p>
+      <h2>Roster market value under other assumptions</h2>
+      <p>Every program's value worked out again under each change, against the one shown on the roster page.</p>
       <div class="pb-scroll">
         <table class="pb-table">
-          <thead><tr><th>Report</th><th>Test</th><th class="num">Points</th><th class="num">Mean miss</th><th class="num">Median</th><th class="num">90th</th></tr></thead>
+          <thead><tr><th>Change</th><th class="num">Order kept (1 is all of it)</th><th class="num">Typical change</th><th class="num">Largest change</th></tr></thead>
+          <tbody data-draw="fv-market-rows" data-source="football_validation"></tbody>
+        </table>
+      </div>
+    </article>
+    <article class="pb-card">
+      <h2>Top A4 quarterback revenue share</h2>
+      <p>Estimates past the published 90th percentile, under each case the outside totals allow.</p>
+      <div class="pb-scroll">
+        <table class="pb-table">
+          <thead><tr><th>Case</th><th class="num">Football's share of the cap</th><th class="num">95th percentile</th><th class="num">99th percentile</th></tr></thead>
+          <tbody data-draw="fv-tail-rs" data-source="football_validation"></tbody>
+        </table>
+      </div>
+    </article>
+    <article class="pb-card">
+      <h2>Top A4 quarterback NIL Go deals</h2>
+      <p>The same cases, held to NIL Go's own totals.</p>
+      <div class="pb-scroll">
+        <table class="pb-table">
+          <thead><tr><th>Case</th><th class="num">Football's share of cleared value</th><th class="num">95th percentile</th><th class="num">99th percentile</th></tr></thead>
+          <tbody data-draw="fv-tail-nil" data-source="football_validation"></tbody>
+        </table>
+      </div>
+    </article>
+    <article class="pb-card">
+      <h2>Offer check on football</h2>
+      <p>Each published value left out in turn and placed with a curve fit to the rest. Misses are in percentile points.</p>
+      <div class="pb-scroll">
+        <table class="pb-table">
+          <thead><tr><th>Values left out</th><th>Report</th><th class="num">Values</th><th class="num">Average miss</th><th class="num">Median</th><th class="num">90th</th></tr></thead>
           <tbody data-draw="fv-bench-rows" data-source="football_validation"></tbody>
         </table>
       </div>
@@ -157,100 +161,66 @@
   </section>
 
   <section class="pb-page" id="production" hidden>
-    <article class="pb-card">
-      <h2>How it runs</h2>
-      <p>Two scheduled jobs in the GitHub repository commit their results, and a third publishes the site to GitHub Pages after each of them. Nothing is published unless the checks pass.</p>
-      <h3>Daily: College Sports Commission capture (running since October 30)</h3>
-      <div class="fv-flow">
-        <div class="fv-step"><b>Fetch</b><span>The NIL Go and revenue-share pages, and every NIL Data Report.</span></div>
-        <div class="fv-step"><b>Version</b><span>Each payload hashed and archived; only something new is committed. A changed page layout fails the run.</span></div>
-        <div class="fv-step"><b>Calibrate</b><span>Benchmark curves and tails refit to the newest release and NIL Go totals.</span></div>
-      </div>
-      <h3>Weekly, Mondays, and daily January 1 to 20: football refresh (ready, needs one secret)</h3>
-      <div class="fv-flow">
-        <div class="fv-step"><b>Pull</b><span>Rosters, recruiting, portal and production, this season's games, SP+, ESPN FPI, SRS and Elo: about 30 CollegeFootballData calls.</span></div>
-        <div class="fv-step"><b>Model</b><span>Roster market value, on-field value under each rating, surplus with ranges.</span></div>
-        <div class="fv-step"><b>Test</b><span><code>nil validate-football --gate</code>: the stress tests on this page and the quality gates.</span></div>
-        <div class="fv-step"><b>Snapshot</b><span>The week's outputs saved under <code>data/players/history/&lt;date&gt;</code> for week-over-week checks and audit.</span></div>
-        <div class="fv-step"><b>Publish</b><span>The week's data committed; the Pages workflow rebuilds the site and deploys it to GitHub Pages.</span></div>
-      </div>
-    </article>
     <div class="pb-grid">
       <article class="pb-card">
-        <h2>In place</h2>
-        <ol class="fv-list">
-          <li><b>Daily capture</b> of the CSC pages and NIL Data Reports, versioned in the repository.</li>
-          <li><b>Weekly workflow</b> (<code>.github/workflows/football-weekly.yml</code>) with the gates as a hard stop.</li>
-          <li><b>Stress tests</b> as a command, <code>nil validate-football</code>, and a report in <code>reports/football_validation.md</code>.</li>
-          <li><b>A GitHub Pages workflow</b> (<code>.github/workflows/pages.yml</code>) that rebuilds and deploys the site after every capture and refresh.</li>
-          <li><b>Week-by-week snapshots</b>, starting <b data-draw="fv-run-on-2" data-source="football_validation">—</b>.</li>
-          <li><b>Automated tests</b> for every module, run before each job.</li>
-        </ol>
+        <h2>When the numbers update</h2>
+        <ul class="pb-list">
+          <li><b>Pay data, every day.</b> Any new or changed College Sports Commission report is saved, and the pay curves are fit again.</li>
+          <li><b>Football, every Monday, and daily January 1 to 20,</b> once the weekly refresh is switched on. It pulls rosters, production, the portal, games and the four ratings, works out every value again and reruns the tests on this page.</li>
+          <li><b>History, every week.</b> Each refresh is saved, so later weeks can be checked against it.</li>
+        </ul>
       </article>
       <article class="pb-card">
-        <h2>Needed to switch it on</h2>
-        <ol class="fv-list">
-          <li><b>Add the <code>CFBD_API_KEY</code> secret</b> to the repository (Settings, Secrets and variables, Actions). The weekly job stops at its first step without it.</li>
-          <li><b>Optional: a <code>RATINGS_REPO_TOKEN</code> secret</b> that can read CollegeFootballRatings2026, for the Expectations tab. Without it the job keeps last week's projections.</li>
-          <li><b>Turn on GitHub Pages</b>: Settings, Pages, Build and deployment, Source: GitHub Actions. The site is public, like the repository, at rohanrepala0.github.io/College_Football_NIL_Models.</li>
-          <li><b>Name who gets failure emails.</b> GitHub emails the repository owner when a gate or a capture fails.</li>
-        </ol>
+        <h2>What would make the model better</h2>
+        <ul class="pb-list">
+          <li><b>More seasons.</b> Player weights and position values rest on 2025 and 2026.</li>
+          <li><b>Coverage data for defense.</b> Public box scores can't tell defensive backs apart.</li>
+          <li><b>A season of weekly history,</b> to show how surplus moves and whether preseason value predicts the final ratings.</li>
+          <li><b>More reported deals,</b> as an outside check on program values.</li>
+        </ul>
       </article>
     </div>
-    <article class="pb-card">
-      <h2>Model work before wider use</h2>
-      <ol class="fv-list">
-        <li><b>Add seasons as they come.</b> The weights and position values are pooled over 2025 and 2026; each new season adds a block of team-seasons.</li>
-        <li><b>Better defensive inputs.</b> Public box-score stats can't tell defensive backs apart; coverage data would be needed to value them.</li>
-        <li><b>A season of history.</b> Weekly snapshots will show how surplus moves as games are played, and whether pre-season market value predicts the final ratings.</li>
-        <li><b>Reported deals as a check.</b> A ledger of reported contracts, run through the credibility tests, would be the first outside check on program market values.</li>
-      </ol>
-    </article>
   </section>
 </div>
 
 <script>
 // ---- football model review: the shared page script runs first and provides the helpers used here.
 const fvData = () => { const d = dash.data('football_validation'); return d.status === 'ok' ? d.data : null; };
-const STATUS = { ready: ['Ready', 'fv-ready'], caution: ['Use with caution', 'fv-caution'], 'not ready': ['Not ready', 'fv-not'] };
-const chip = (status) => { const [t, c] = STATUS[status] || [status, 'fv-caution']; const s = document.createElement('span'); s.className = 'fv-chip ' + c; s.textContent = t; return s; };
-const cell = (tr, text, num) => { const td = document.createElement('td'); if (num) td.className = 'num'; if (text instanceof Node) td.append(text); else td.textContent = text; tr.append(td); };
-const LABEL = { sp: 'SP+', fpi: 'ESPN FPI', srs: 'SRS', elo: 'Elo' };
+const STATUS = { ready: ['Ready to use', 'fv-ready'], caution: ['Use with caution', 'fv-caution'], 'not ready': ['Not ready', 'fv-not'] };
+const chip = (text, cls) => { const s = document.createElement('span'); s.className = 'fv-chip ' + cls; s.textContent = text; return s; };
+const failed = (d) => d.gates.filter((g) => !g.passed);
 
 dash.draw('fv-run-on', (el) => { const d = fvData(); el.textContent = d ? d3.utcFormat('%B %-d, %Y')(new Date(d.run_on + 'T00:00:00Z')) : '—'; });
-dash.draw('fv-run-on-2', (el) => { const d = fvData(); el.textContent = d ? d3.utcFormat('%B %-d')(new Date(d.run_on + 'T00:00:00Z')) : '—'; });
 fill('fv-week', () => { const r = pick('totals'); return r && r.through_week != null ? String(r.through_week) : null; });
 
-dash.draw('fv-counts', (el) => {
-  el.replaceChildren();
-  const d = fvData(); if (!d) return;
-  for (const s of ['ready', 'caution', 'not ready']) {
-    const n = d.verdicts.filter((v) => v.status === s).length;
-    const c = chip(s); c.textContent = `${STATUS[s][0]}: ${n}`; el.append(c);
+dash.draw('fv-verdicts', (el) => {
+  const d = fvData();
+  if (!d || el.children.length) return;                     // drawn once, so an open row stays open
+  for (const [status, [title, cls]] of Object.entries(STATUS)) {
+    const rows = d.verdicts.filter((v) => v.status === status), h = document.createElement('h3');
+    if (!rows.length) continue;
+    h.append(chip(`${title}: ${rows.length}`, cls));
+    el.append(h, ...rows.map((v) => {
+      const row = document.createElement('details'), name = document.createElement('summary'), found = document.createElement('p');
+      name.textContent = v.output; found.textContent = v.evidence;
+      row.append(name, found);
+      return row;
+    }));
   }
 });
-dash.draw('fv-verdicts', (el) => {
-  el.replaceChildren();
-  const d = fvData(); if (!d) return;
-  for (const v of d.verdicts) {
-    const row = document.createElement('div'); row.className = 'fv-verdict';
-    const b = document.createElement('b'); b.textContent = v.output;
-    const ev = document.createElement('span'); ev.textContent = v.evidence;
-    row.append(b, chip(v.status), ev); el.append(row);
-  }
+dash.draw('fv-gate-note', (el) => {
+  const d = fvData(), n = d ? failed(d).length : 0;
+  if (!d) { el.textContent = '—'; return; }
+  el.replaceChildren(n ? chip(`${n} of ${d.gates.length} failed`, 'fv-not') : `All ${d.gates.length} passed.`);
+  if (n) document.getElementById('fv-gate-table').open = true;
 });
 dash.draw('fv-gates', (tb) => {
   tb.replaceChildren();
   const d = fvData(); if (!d) return;
   for (const g of d.gates) {
-    const tr = document.createElement('tr');
-    const pct = ['roster_vs_csc', 'rating_coverage', 'agreement'].includes(g.gate);
-    const fmt = (x) => (x == null ? '' : pct ? d3.format('.0%')(x) : x.toFixed(2));
-    const need = { roster_vs_csc: '≤ ', placebo: '≤ ' }[g.gate] || '≥ ';
-    cell(tr, g.check); cell(tr, g.value == null ? 'first week' : fmt(g.value), true); cell(tr, need + fmt(g.threshold), true);
-    cell(tr, chip(g.passed ? 'ready' : 'not ready'));
-    tr.lastChild.firstChild.textContent = g.passed ? 'Pass' : 'Fail';
-    tb.append(tr);
+    const share = ['roster_vs_csc', 'rating_coverage', 'agreement'].includes(g.gate), fmt = (x) => (share ? d3.format('.0%')(x) : x.toFixed(2).replace('-', '−'));
+    const need = ['roster_vs_csc', 'placebo'].includes(g.gate) ? 'at most ' : 'at least ';
+    addRow(tb, g.gate, [[g.check, 'pb-wrap-1'], [g.value == null ? 'first week' : fmt(g.value), 'num'], [need + fmt(g.threshold), 'num'], g.passed ? 'Passed' : chip('Failed', 'fv-not')]);
   }
 });
 
@@ -260,12 +230,12 @@ dash.draw('fv-placebo', (el) => {
   const rows = d.surplus.placebo;
   const W = Math.max(260, el.clientWidth), rowH = 40, mt = 4, mb = 26, H = mt + rows.length * rowH + mb;
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
-    .attr('aria-label', 'Out-of-sample R² with real and shuffled rosters, by rating');
+    .attr('aria-label', 'Share of each team rating explained, with real and shuffled rosters');
   const ml = measure(svg, rows.map((r) => r.label)) + 12, mr = measure(svg, ['0.72']) + 12;
   const x = d3.scaleLinear([-0.2, 1], [ml, W - mr]);
   const xt = [-0.2, 0, 0.2, 0.4, 0.6, 0.8, 1];
   svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'pb-gridline').attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', mt).attr('y2', H - mb);
-  svg.append('g').attr('class', 'pb-axis').selectAll('text').data(xt).join('text').attr('x', (v) => x(v)).attr('y', H - 8).attr('text-anchor', 'middle').text((v) => v.toFixed(1));
+  svg.append('g').attr('class', 'pb-axis').selectAll('text').data(xt).join('text').attr('x', (v) => x(v)).attr('y', H - 8).attr('text-anchor', 'middle').text((v) => v.toFixed(1).replace('-', '−'));
   svg.append('line').attr('class', 'pb-axisline').attr('x1', x(0)).attr('x2', x(0)).attr('y1', mt).attr('y2', H - mb);
   rows.forEach((r, i) => {
     const y0 = mt + i * rowH + 6;
@@ -274,23 +244,20 @@ dash.draw('fv-placebo', (el) => {
     svg.append('text').attr('class', 'pb-lab-strong').attr('x', x(r.cv_r2) + 6).attr('y', y0 + 5.5).attr('dy', '0.32em').text(r.cv_r2.toFixed(2));
     const p = r.placebo_max, px = Math.min(x(0), x(p)), pw = Math.max(1, Math.abs(x(p) - x(0)));
     svg.append('rect').attr('x', px).attr('y', y0 + 14).attr('width', pw).attr('height', 11).attr('rx', 3).attr('fill', 'var(--cds-chart-muted)');
-    svg.append('text').attr('class', 'pb-lab').attr('x', Math.max(x(0), x(p)) + 6).attr('y', y0 + 19.5).attr('dy', '0.32em').text(p.toFixed(2));
+    svg.append('text').attr('class', 'pb-lab').attr('x', Math.max(x(0), x(p)) + 6).attr('y', y0 + 19.5).attr('dy', '0.32em').text(p.toFixed(2).replace('-', '−'));
   });
 });
 
 dash.draw('fv-season-rows', (tb) => {
   tb.replaceChildren();
   const d = fvData(); if (!d) return;
-  for (const r of d.season.results) {
-    const tr = document.createElement('tr');
-    cell(tr, r.target); cell(tr, String(r.teams), true); cell(tr, r.r2.toFixed(2), true); cell(tr, r.corr.toFixed(2), true);
-    tb.append(tr);
-  }
+  for (const r of d.season.results) addRow(tb, r.target, [[r.target[0].toUpperCase() + r.target.slice(1), 'pb-wrap-1'], [r.teams, 'num'], [r.r2.toFixed(2), 'num'], [r.corr.toFixed(2), 'num']]);
 });
 dash.draw('fv-season-note', (el) => {
   const d = fvData(); if (!d) { el.textContent = '—'; return; }
-  const w = d.season.weights, sp = d.surplus.weights.find((x) => x.source === 'sp');
-  el.textContent = `Fit on ${d.season.teams_2025} teams in 2025 alone (cross-validated R² ${d.season.cv_r2_2025.toFixed(2)}, weights production ${w.production.toFixed(1)}, rating ${w.rating.toFixed(1)}, class year ${w.experience.toFixed(1)}), so nothing from this season informs it. The pages use one set of weights fit on both seasons: production ${sp.production.toFixed(1)}, rating ${sp.rating.toFixed(1)}, class year ${sp.experience.toFixed(1)}.`;
+  const parts = (w) => `production ${w.production.toFixed(1)}, recruiting or portal rating ${w.rating.toFixed(1)}, class year ${w.experience.toFixed(1)}`;
+  const own = parts(d.season.weights), used = parts(d.surplus.weights.find((x) => x.source === 'sp'));
+  el.textContent = `2025 alone (${d.season.teams_2025} teams, R² ${d.season.cv_r2_2025.toFixed(2)} on teams left out) weighs players as ${own}. ${own === used ? 'The site uses the same weights for both seasons.' : `The site uses one set for both seasons: ${used}.`}`;
 });
 
 dash.draw('fv-positions', (el) => {
@@ -299,10 +266,10 @@ dash.draw('fv-positions', (el) => {
   const rows = d.surplus.positions;
   const W = Math.max(260, el.clientWidth), rowH = 26, mt = 4, mb = 26, H = mt + rows.length * rowH + mb;
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
-    .attr('aria-label', 'Rating points per team by position group, median and range under resampling');
+    .attr('aria-label', 'Rating points per team by position group, median and range over 200 reruns');
   const ml = measure(svg, rows.map((r) => r.group)) + 12, mr = measure(svg, ['zero 74%']) + 14;
   const x = d3.scaleLinear([0, d3.max(rows, (r) => r.high) * 1.08], [ml, W - mr]);
-  const xt = x.ticks(W < 420 ? 3 : 5);
+  const xt = x.ticks(W < 420 ? 2 : 5);
   svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'pb-gridline').attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', mt).attr('y2', H - mb);
   svg.append('g').attr('class', 'pb-axis').selectAll('text').data(xt).join('text').attr('x', (v) => x(v)).attr('y', H - 8).attr('text-anchor', 'middle').text((v) => v + ' pts');
   rows.forEach((r, i) => {
@@ -318,23 +285,19 @@ dash.draw('fv-positions', (el) => {
 dash.draw('fv-loco-rows', (tb) => {
   tb.replaceChildren();
   const d = fvData(); if (!d) return;
-  const held = [...new Set(d.surplus.loco.map((r) => r.held_out))];
-  for (const h of held) {
+  for (const h of [...new Set(d.surplus.loco.map((r) => r.held_out))]) {
     const rs = d.surplus.loco.filter((r) => r.held_out === h);
-    const tr = document.createElement('tr');
-    cell(tr, h === 'Non-A4' ? 'All non-A4 teams' : h); cell(tr, String(rs[0].teams), true);
-    for (const s of ['sp', 'fpi', 'srs', 'elo']) { const r = rs.find((x) => x.source === s); cell(tr, r ? r.corr.toFixed(2) : '', true); }
-    tb.append(tr);
+    addRow(tb, h, [h === 'Non-A4' ? 'All non-A4 teams' : h, [rs[0].teams, 'num'], ...['sp', 'fpi', 'srs', 'elo'].map((s) => { const r = rs.find((x) => x.source === s); return [r ? r.corr.toFixed(2) : '', 'num']; })]);
   }
 });
 
 dash.draw('fv-programs', (el) => {
   el.replaceChildren();
   const d = fvData(); if (!d) return;
-  const rows = d.surplus.programs;
-  const W = Math.max(260, el.clientWidth), rowH = 18, mt = 6, mb = 26, H = mt + rows.length * rowH + mb;
+  const rows = d.surplus.programs, shown = listOpen('reruns', rows.length, 20) ? rows : [...rows.slice(0, 10), null, ...rows.slice(-10)];
+  const W = Math.max(260, el.clientWidth), rowH = 18, mt = 6, mb = 26, H = mt + shown.length * rowH + mb;
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
-    .attr('aria-label', 'Program surplus under resampling, median and range');
+    .attr('aria-label', 'Program surplus over 200 reruns, median and range');
   const ml = measure(svg, rows.map((r) => r.team)) + 12, mr = measure(svg, rows.map((r) => fmtSigned(r.surplus_median))) + 14;
   const ext = d3.max(rows, (r) => Math.max(Math.abs(r.surplus_low), Math.abs(r.surplus_high))) * 1.05;
   const x = d3.scaleLinear([-ext, ext], [ml, W - mr]);
@@ -343,8 +306,9 @@ dash.draw('fv-programs', (el) => {
   svg.append('g').attr('class', 'pb-axis').selectAll('text').data(xt).join('text').attr('x', (v) => x(v)).attr('y', H - 8).attr('text-anchor', 'middle').text((v) => (v === 0 ? '$0' : fmtSigned(v)));
   svg.append('line').attr('class', 'pb-axisline').attr('x1', x(0)).attr('x2', x(0)).attr('y1', mt).attr('y2', H - mb);
   const t = tip(el);
-  rows.forEach((r, i) => {
+  shown.forEach((r, i) => {
     const cy = mt + i * rowH + rowH / 2;
+    if (!r) { svg.append('text').attr('class', 'pb-lab').attr('x', ml - 12).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(`${rows.length - 20} between`); return; }
     const c = !r.sign_stable ? 'var(--cds-chart-muted)' : r.surplus_median >= 0 ? dash.colors[0] : dash.colors[1];
     svg.append('text').attr('class', 'pb-lab').attr('x', ml - 12).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(r.team);
     svg.append('line').attr('x1', x(r.surplus_low)).attr('x2', x(r.surplus_high)).attr('y1', cy).attr('y2', cy).attr('stroke', c).attr('stroke-width', 3).attr('stroke-linecap', 'round').attr('opacity', 0.5);
@@ -354,7 +318,7 @@ dash.draw('fv-programs', (el) => {
       .on('pointermove', (ev) => {
         tipLines(t, r.team, [[c, `Surplus ${fmtSigned(r.surplus_median)} (${fmtSigned(r.surplus_low)} to ${fmtSigned(r.surplus_high)})`],
           [null, `Rank ${Math.round(r.rank_median)} (${Math.round(r.rank_low)} to ${Math.round(r.rank_high)}) of ${rows.length}`],
-          [null, r.sign_stable ? 'Sign holds in 9 resamples of 10' : 'Sign changes in more than 1 resample of 10']]);
+          [null, r.sign_stable ? 'Holds in at least 9 reruns of 10' : 'Changes sides in more than 1 rerun of 10']]);
         place(el, t, x(r.surplus_median), d3.pointer(ev)[1]);
       })
       .on('pointerleave', () => { t.hidden = true; });
@@ -364,34 +328,24 @@ dash.draw('fv-programs', (el) => {
 dash.draw('fv-market-rows', (tb) => {
   tb.replaceChildren();
   const d = fvData(); if (!d) return;
-  for (const r of d.market.variants) {
-    const tr = document.createElement('tr');
-    cell(tr, r.variant[0].toUpperCase() + r.variant.slice(1)); cell(tr, r.rank_corr_with_shown.toFixed(3), true);
-    cell(tr, d3.format('.1%')(r.median_abs_change), true); cell(tr, d3.format('.1%')(r.max_abs_change), true);
-    tb.append(tr);
-  }
+  for (const r of d.market.variants) addRow(tb, r.variant, [[r.variant, 'pb-wrap-1'], [r.rank_corr_with_shown.toFixed(3), 'num'], [d3.format('.1%')(r.median_abs_change), 'num'], [d3.format('.1%')(r.max_abs_change), 'num']]);
 });
-dash.draw('fv-tail-rows', (tb) => {
+// the two reports stay in tables of their own
+for (const [name, report] of [['fv-tail-rs', 'revenue_share'], ['fv-tail-nil', 'nil_go']]) dash.draw(name, (tb) => {
   tb.replaceChildren();
   const d = fvData(); if (!d) return;
-  const CASE = { fitted: 'Fitted tail, no constraint', central: 'Central', high: 'Most generous allowed', low: 'Strictest' };
-  for (const r of d.tails) {
-    const tr = document.createElement('tr');
-    cell(tr, r.report === 'nil_go' ? 'NIL Go' : 'Revenue share'); cell(tr, CASE[r.case] || r.case);
-    cell(tr, r.assumed_share == null ? '' : d3.format('.0%')(r.assumed_share), true);
-    cell(tr, r.qb_p95 == null ? 'ruled out' : fmtM(r.qb_p95), true); cell(tr, r.qb_p99 == null ? 'ruled out' : fmtM(r.qb_p99), true);
-    tb.append(tr);
+  const CASE = { central: 'Best estimate, shown on the site', high: 'The most the totals allow', low: 'The least', fitted: 'No limit from outside totals' };
+  const money = (v) => [v == null ? 'ruled out' : fmtM(v), 'num'];
+  for (const k of Object.keys(CASE)) {
+    const r = d.tails.find((x) => x.report === report && x.case === k);
+    if (r) addRow(tb, k, [CASE[k], [r.assumed_share == null ? '' : d3.format('.0%')(r.assumed_share), 'num'], money(r.qb_p95), money(r.qb_p99)]);
   }
 });
 dash.draw('fv-bench-rows', (tb) => {
   tb.replaceChildren();
   const d = fvData(); if (!d) return;
-  const TEST = { loo_interior: 'Inside the published range', loo_tail: 'At the published ends', cross: 'With $0 from the paid curve' };
   for (const r of d.benchmark.filter((x) => x.method === 'linear')) {
-    const tr = document.createElement('tr');
-    cell(tr, r.report === 'nil_go' ? 'NIL Go' : 'Revenue share'); cell(tr, TEST[r.test] || r.test); cell(tr, String(r.points), true);
-    cell(tr, r.mean.toFixed(1), true); cell(tr, r.median.toFixed(1), true); cell(tr, r.p90.toFixed(1), true);
-    tb.append(tr);
+    addRow(tb, `${r.report}|${r.test}`, [LEFT_OUT[r.test] || r.test, r.report === 'nil_go' ? 'NIL Go' : 'Revenue share', [r.points, 'num'], [r.mean.toFixed(1), 'num'], [r.median.toFixed(1), 'num'], [r.p90.toFixed(1), 'num']]);
   }
 });
 </script>

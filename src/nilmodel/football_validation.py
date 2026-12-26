@@ -75,9 +75,9 @@ def market_sensitivity(con: duckdb.DuckDBPyConnection, df: pd.DataFrame) -> dict
     base, _ = pl.roster_values(base_players, transports, rho=0.5)
     base = base.set_index("team")
     rows = []
-    variants = [(f"rank correlation {r}", base_players, r) for r in RHOS if r != 0.5]
+    variants = [(f"Public data ranks players {'less' if r < 0.5 else 'more'} accurately ({r} instead of 0.5)", base_players, r) for r in RHOS if r != 0.5]
     learned = frame.assign(score=pl.apply_weights(frame, *su._weights(0.4, 0.1, 0.5)))
-    variants.append(("weights learned from team results (0.4 / 0.1 / 0.5)", learned, 0.5))
+    variants.append(("Player scores weighted to fit team results", learned, 0.5))
     for name, players, rho in variants:
         v, _ = pl.roster_values(players, transports, rho=rho)
         v = v.set_index("team").reindex(base.index)
@@ -304,13 +304,13 @@ def to_json(result: dict) -> dict:
 
 HISTORY_DIR = config.DATA_DIR / "players" / "history"
 GATES = {
-    "roster_vs_csc": ("A4 rosters within 5% of the CSC's rostered count", 0.05),
-    "rating_coverage": ("At least 60% of A4 players have a recruiting or portal rating", 0.60),
-    "fit_r2": ("Every published rating explained out of sample (R² at least 0.45)", 0.45),
-    "placebo": ("Shuffled rosters explain nothing (placebo R² at most 0.15)", 0.15),
-    "out_of_season": ("Last season's model predicts this season (R² at least 0.40)", 0.40),
-    "agreement": ("At least 75% of programs keep one surplus sign under all four ratings", 0.75),
-    "week_over_week": ("Program surplus ranks hold from the last snapshot (rank correlation at least 0.80)", 0.80),
+    "roster_vs_csc": ("A4 rosters match the CSC's rostered count within 5%", 0.05),
+    "rating_coverage": ("A4 players with a recruiting or portal rating", 0.60),
+    "fit_r2": ("The model explains every team rating (R²)", 0.45),
+    "placebo": ("Shuffled rosters explain nothing (R²)", 0.15),
+    "out_of_season": ("Last season's model predicts this season (R²)", 0.40),
+    "agreement": ("Programs in surplus, or in deficit, under all four ratings", 0.75),
+    "week_over_week": ("Surplus order holds from the last saved week (rank correlation)", 0.80),
 }
 
 
@@ -383,59 +383,59 @@ def verdicts(result: dict) -> pd.DataFrame:
     w25 = o["weights"]
     rows = [
         ("Offer check: revenue share, inside the published range", "ready",
-         f"Held-out published values are placed within {rs_in:.1f} percentile points on average."),
+         f"Published values left out of the curve land within {rs_in:.1f} percentile points on average."),
         ("Offer check: NIL Go", "caution",
-         f"Held-out values miss by {nil_in:.0f} percentile points: flat payment tiers and wide gaps make NIL percentiles coarse."),
-        ("Anything past the published 90th", "caution",
-         f"The A4 quarterback revenue-share 99th is {_m(t.loc[('revenue_share', 'central'), 'qb_p99'])} in the central "
-         f"case, the lowest that fits press reports of revenue-share deals, and up to {_m(t.loc[('revenue_share', 'high'), 'qb_p99'])} under the most generous total; NIL "
-         f"{_m(t.loc[('nil_go', 'central'), 'qb_p99'])} to {_m(t.loc[('nil_go', 'high'), 'qb_p99'])}. Quote ranges."),
-        ("Floor on A4 program spending", "ready", "Needs no model: it follows from the published percentiles."),
-        ("Roster market value, program level", "ready",
-         f"Program rankings hold at a rank correlation of {m['variants'].rank_corr_with_shown.min():.2f} or better under "
-         f"other assumptions (median change {m['variants'].median_abs_change.max():.0%}); each value carries a "
-         f"{m['range_width_median']:.0%}-wide range."),
-        ("Roster surplus, program level", "ready" if stable / len(prog) >= 0.8 else "caution",
-         f"{stable} of {len(prog)} programs keep their sign in 90% of bootstrap resamples; shuffled rosters explain "
-         f"nothing (placebo R² {s['placebo'].placebo_mean.mean():.2f} against {s['placebo'].cv_r2.mean():.2f})."),
+         f"Published values left out of the curve miss by {nil_in:.0f} percentile points on average, because NIL pay comes in flat amounts with wide gaps."),
+        ("Pay above the published 90th percentile", "caution",
+         f"Quote a range. In revenue share the A4 quarterback 99th percentile is {_m(t.loc[('revenue_share', 'central'), 'qb_p99'])}, the lowest "
+         f"that fits press reports of deals, and could be as high as {_m(t.loc[('revenue_share', 'high'), 'qb_p99'])}. In NIL Go's own tables it is "
+         f"{_m(t.loc[('nil_go', 'central'), 'qb_p99'])} to {_m(t.loc[('nil_go', 'high'), 'qb_p99'])}."),
+        ("Least an average A4 program pays", "ready", "Needs no model: it follows from the published percentiles."),
+        ("Roster market value", "ready",
+         f"Programs keep nearly the same order when the assumptions change (rank correlation {m['variants'].rank_corr_with_shown.min():.2f} or "
+         f"better), and a typical value moves {m['variants'].median_abs_change.max():.0%}. Each value carries a range about "
+         f"{m['range_width_median']:.0%} wide."),
+        ("Roster surplus", "ready" if stable / len(prog) >= 0.8 else "caution",
+         f"{stable} of {len(prog)} programs stay in surplus, or in deficit, in at least nine of ten reruns. With players shuffled between teams the "
+         f"model explains nothing (R² {s['placebo'].placebo_mean.mean():.2f}, against {s['placebo'].cv_r2.mean():.2f} with real rosters)."),
         ("On-field value across seasons", "ready",
-         f"Fit on 2025, the model predicts 2026 team ratings at R² {o['results'].r2.min():.2f} to {o['results'].r2.max():.2f} "
-         f"(correlation {o['results']['corr'].max():.2f}), as well as fitting 2026 itself."),
+         f"Built on 2025 alone, the model predicts 2026 team ratings as well as one built on 2026 (R² {o['results'].r2.min():.2f} to "
+         f"{o['results'].r2.max():.2f}, correlation up to {o['results']['corr'].max():.2f})."),
         ("Position values", "caution",
-         f"Quarterback ({pos.loc['Quarterback', 'low']:.1f} to {pos.loc['Quarterback', 'high']:.1f} points), offensive line, "
-         f"linebacker and running back are stable; defensive backs get zero in {pos.loc['Defensive Back', 'zero_share']:.0%} "
-         f"of resamples and wide receivers in {pos.loc['Wide Receiver', 'zero_share']:.0%}, so those two can't be valued."),
+         f"Quarterback ({pos.loc['Quarterback', 'low']:.1f} to {pos.loc['Quarterback', 'high']:.1f} rating points), offensive line, linebacker and "
+         f"running back hold steady. Defensive backs come out at zero in {pos.loc['Defensive Back', 'zero_share']:.0%} of reruns and wide "
+         f"receivers in {pos.loc['Wide Receiver', 'zero_share']:.0%}, so those two can't be valued."),
         ("Comparisons within one conference", "caution",
-         f"Predicting a held-out conference correlates {lc.min():.2f} ({lc.idxmin()}) to {lc.max():.2f} ({lc.idxmax()}): "
-         "rankings across FBS are firmer than within a conference."),
-        ("Pre-season market value as a guide to results", "caution",
-         f"Correlates {prem['corr']:.2f} with how A4 teams have played: it explains about {prem['corr'] ** 2:.0%} of it."),
+         f"Rankings across FBS are firmer than within a conference. For a conference the model hasn't seen, predicted and actual ratings correlate "
+         f"{lc.min():.2f} at worst ({lc.idxmin()}) and {lc.max():.2f} at best ({lc.idxmax()})."),
+        ("Preseason market value as a guide to results", "caution",
+         f"It explains about {prem['corr'] ** 2:.0%} of how A4 teams have played (correlation {prem['corr']:.2f})."),
         _weights_verdict(s["weights"], w25),
         ("Individual player values", "not ready",
          "No individual contracts exist to test against, so only program totals are shown."),
     ]
     if p := result.get("portal"):
         rows.insert(-1, ("Transfer portal: player production", "caution",
-                         f"{p['matched']:.0%} of entries match a roster, and production repeats: {p['stayed_again']:.0%} of "
-                         "top-third producers who stayed put were top third again, where noise would give a third. It is "
-                         "not adjusted for opponents, and offensive linemen have none."))
+                         f"Production repeats: {p['stayed_again']:.0%} of top-third producers who stayed put were top third again, where chance "
+                         "would give a third. It isn't adjusted for opponents, and offensive linemen have none. "
+                         f"{p['matched']:.0%} of entries match a roster."))
     if k := result.get("retention"):
-        rows.insert(-1, ("Retention: what returning players cost", "caution",
-                         f"The rule for who can come back held last cycle: of players with years left who stayed out of the portal, "
-                         f"{k['kept_value']:.0%} of market value was on the same roster the next fall. It can't see draft entries, and "
-                         f"{k['portal_value']:.0%} of the value that could return left through the portal."))
+        rows.insert(-1, ("Cost to keep returning players", "caution",
+                         f"The rule for who can come back held last cycle: {k['kept_value']:.0%} of the market value it said could stay, outside "
+                         f"the portal, was on the same roster the next fall. Another {k['portal_value']:.0%} of the value that could return left "
+                         "through the portal, and the rule can't see who enters the draft."))
     if d := result.get("ladder"):
         rows.insert(-1, ("Seasons left on a roster", "caution",
-                         f"Enrollment years come from recruiting records for {d['from_record']:.0%} of players; where a player has both, his "
-                         f"first roster gives the same year {d['year_agrees']:.1%} of the time. Portal entries and recruiting records agree on "
+                         f"Enrollment years come from recruiting records for {d['from_record']:.0%} of players. Where a player has both, their "
+                         f"first roster gives the same year {d['year_agrees']:.1%} of the time, and portal entries and recruiting records agree on "
                          f"who is a transfer for {d['transfer_agrees']:.0%}. A step's share of the value typically has a "
                          f"{d['share_width'] * 100:.0f}-point range. It counts eligibility, not contracts, which aren't public."))
     if m := result.get("risk"):
-        rows.insert(-1, ("Risk of leaving, program level", "caution",
-                         f"Fit on one portal cycle and tested on the other, with about a quarter of the entries in: program totals correlate "
-                         f"{m['total_low']:.2f} and {m['total_high']:.2f} with what was finally lost, and the part still to come "
-                         f"{m['more_low']:.2f} and {m['more_high']:.2f}. Totals miss by {m['miss'] * 100:.0f} points on average, and "
-                         f"{m['in_range']:.0%} fall inside the 80% range. "
+        rows.insert(-1, ("Risk of leaving", "caution",
+                         f"Built on one portal cycle and tested on the other, with about a quarter of the entries in, program totals correlate "
+                         f"{m['total_low']:.2f} and {m['total_high']:.2f} with what was finally lost, and the part still to come {m['more_low']:.2f} "
+                         f"and {m['more_high']:.2f}. Totals miss by {m['miss'] * 100:.0f} points on average, and {m['in_range']:.0%} fall inside "
+                         "the 80% range. "
                          + (f"So far this cycle its order of programs correlates {m['so_far']:.2f} with who has left. " if m["so_far"] is not None else "")
                          + f"It barely tells players apart (it ranks a leaver above a stayer {m['auc']:.0%} of the time), so none is shown. "
                          "Two cycles is a short record, and the draft isn't covered."))
@@ -447,10 +447,9 @@ def _weights_verdict(weights: pd.DataFrame, w25: dict) -> tuple[str, str, str]:
     if bool(weights.pooled.iloc[0]):
         loss = float((weights.cv_r2_this_season_own_best - weights.cv_r2_this_season_pooled_weights).max())
         return ("Player-score weights", "caution",
-                f"One set fit on 2025 and 2026 together, each season on its own rosters: production {w.production:.1f} / "
-                f"rating {w.rating:.1f} / class year {w.experience:.1f}. Against each rating's own best for this season it "
-                f"gives up at most {loss:.2f} R². Read it as production first, not as exact shares.")
+                f"Read them as production first, not as exact shares: production {w.production:.1f}, recruiting or portal rating "
+                f"{w.rating:.1f}, class year {w.experience:.1f}. One set covers 2025 and 2026, and gives up at most {loss:.2f} R² "
+                "against each team rating's own best.")
     return ("Player-score weights", "not ready",
-            f"The 2025 fit weights production {w25['production']:.1f} / rating {w25['rating']:.1f} / class year "
-            f"{w25['experience']:.1f}; the 2026 fit {w.production:.1f} / {w.rating:.1f} / {w.experience:.1f}. Don't read "
-            "meaning into the weights.")
+            f"Don't read meaning into them: 2025 gives production {w25['production']:.1f}, rating {w25['rating']:.1f} and class year "
+            f"{w25['experience']:.1f}, and 2026 gives {w.production:.1f}, {w.rating:.1f} and {w.experience:.1f}.")

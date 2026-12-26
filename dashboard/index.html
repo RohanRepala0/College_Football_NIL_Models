@@ -9,11 +9,11 @@
   --color-fg: #0a0a0a; --color-fg-muted: #6b6b6b; --cds-text-secondary: #6b6b6b;
   --color-panel: #f1f1f1; --pb-inner: #ffffff; --color-border-line: #e5e5e5;
   --cds-surface-popover: #ffffff; --cds-border: #e5e5e5;
-  --cds-chart-grid: #ebebeb; --cds-chart-axis: #d4d4d4; --cds-chart-reference: #a1a1a1; --cds-chart-muted: #d4d4d4;
+  --cds-chart-grid: #ebebeb; --cds-chart-axis: #d4d4d4; --cds-chart-reference: #a1a1a1; --cds-chart-muted: #8a8a8a;
   --cds-chart-categorical-1: #155dfc; --cds-chart-categorical-2: #f6339a; --cds-chart-categorical-3: #00bba7; --cds-chart-categorical-4: #ad46ff;
   --cds-chart-categorical-5: #f0b100; --cds-chart-categorical-6: #00a6f4; --cds-chart-categorical-7: #7ccf00; --cds-chart-categorical-8: #615fff;
   --pb-accent: var(--cds-chart-categorical-1);
-  --pb-hover: color-mix(in srgb, var(--color-fg) 4%, transparent);
+  --pb-row-on: color-mix(in srgb, var(--color-fg) 3%, var(--pb-inner));
   --pb-line-hover: color-mix(in srgb, var(--color-fg) 22%, var(--pb-inner));
   --pb-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   display: grid; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); color: var(--color-fg);
@@ -22,7 +22,7 @@
   --color-fg: #fafafa; --color-fg-muted: #a1a1a1; --cds-text-secondary: #a1a1a1;
   --color-panel: #171717; --pb-inner: #1f1f1f; --color-border-line: #2a2a2a;
   --cds-surface-popover: #262626; --cds-border: #404040;
-  --cds-chart-grid: #262626; --cds-chart-axis: #404040; --cds-chart-reference: #737373; --cds-chart-muted: #404040;
+  --cds-chart-grid: #262626; --cds-chart-axis: #404040; --cds-chart-reference: #737373; --cds-chart-muted: #7a7a7a;
   --cds-chart-categorical-1: #3392ff; --cds-chart-categorical-2: #fb64b6; --cds-chart-categorical-3: #00d5be; --cds-chart-categorical-4: #c27aff;
   --cds-chart-categorical-5: #fdc700; --cds-chart-categorical-6: #00bcff; --cds-chart-categorical-7: #9ae600; --cds-chart-categorical-8: #7c86ff;
   --pb-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
@@ -31,62 +31,106 @@
   --color-fg: #fafafa; --color-fg-muted: #a1a1a1; --cds-text-secondary: #a1a1a1;
   --color-panel: #171717; --pb-inner: #1f1f1f; --color-border-line: #2a2a2a;
   --cds-surface-popover: #262626; --cds-border: #404040;
-  --cds-chart-grid: #262626; --cds-chart-axis: #404040; --cds-chart-reference: #737373; --cds-chart-muted: #404040;
+  --cds-chart-grid: #262626; --cds-chart-axis: #404040; --cds-chart-reference: #737373; --cds-chart-muted: #7a7a7a;
   --cds-chart-categorical-1: #3392ff; --cds-chart-categorical-2: #fb64b6; --cds-chart-categorical-3: #00d5be; --cds-chart-categorical-4: #c27aff;
   --cds-chart-categorical-5: #fdc700; --cds-chart-categorical-6: #00bcff; --cds-chart-categorical-7: #9ae600; --cds-chart-categorical-8: #7c86ff;
   --pb-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
 } }
-.pb-head { display: grid; gap: 4px; }
+.pb-head { position: relative; display: grid; gap: 4px; }
+.pb {
+  --pb-icon-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.6'/%3E%3Cpath d='M8 7.4v3.6M8 5v.1'/%3E%3C/svg%3E");
+  --pb-icon-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5'/%3E%3C/svg%3E");
+}
 .pb-title { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 500; font-size: var(--cds-font-size-title); line-height: 1.4; letter-spacing: -0.01em; text-wrap: balance; }
-.pb-take { margin: 0; max-width: 72ch; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); line-height: 1.45; }
-.pb .pb-take b { color: var(--color-fg); font-weight: 500; }
+.pb-take { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); line-height: 1.45; }
+/* dates and links under the title */
+.pb-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.pb-head .pb-site-nav { position: absolute; top: 8px; right: 0; margin: 0; font-size: var(--cds-font-size-caption); }
+.pb :is(a, button, select, input, summary, [role="tabpanel"]):focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 2px; border-radius: 6px; }
 
+/* a selected tab or choice changes color, never weight, so its neighbours stay where they are */
 .pb-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--color-border-line); }
-.pb-tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 10px; font: inherit; font-size: var(--cds-font-size-body); font-weight: 400; line-height: 1.45; color: var(--color-fg); cursor: pointer; transition: color 150ms ease, border-color 200ms ease; }
+.pb-tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 10px; font: inherit; line-height: 1.45; color: var(--color-fg); cursor: pointer; transition: color 150ms ease, border-color 200ms ease; }
 .pb-tab:hover { color: var(--pb-accent); }
-.pb-tab[aria-selected="true"] { color: var(--pb-accent); border-bottom-color: var(--pb-accent); font-weight: 500; }
-.pb-tab:focus-visible, .pb-seg button:focus-visible, .pb-table th button:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 2px; border-radius: 4px; }
+.pb-tab[aria-selected="true"] { color: var(--pb-accent); border-bottom-color: var(--pb-accent); }
 .pb-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-md); }
 
 .pb-filters { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; }
-.pb-filters label { display: grid; gap: 6px; font-size: var(--cds-font-size-body); font-weight: 500; color: var(--color-fg); }
-.pb-filters select, .pb-filters input { font: inherit; font-size: var(--cds-font-size-body); font-weight: 400; color: var(--color-fg); background: var(--pb-inner); border: 1px solid var(--color-border-line); border-radius: calc(var(--cds-radius) - 2px); box-shadow: var(--pb-shadow-xs); height: 36px; padding: 0 10px; min-width: 0; max-width: 100%; transition: border-color 150ms ease; }
-.pb-filters select:hover, .pb-filters input:hover { border-color: var(--pb-line-hover); }
-.pb-filters select:focus-visible, .pb-filters input:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 1px; }
+.pb-filters label { display: grid; gap: 6px; font-weight: 500; }
+.pb-filters select, .pb-filters input { font: inherit; font-weight: 400; color: var(--color-fg); background: var(--pb-inner); border: 1px solid var(--color-border-line); border-radius: calc(var(--cds-radius) - 2px); box-shadow: var(--pb-shadow-xs); height: 36px; padding: 0 10px; min-width: 0; max-width: 100%; transition: border-color 150ms ease; }
+.pb-filters :is(select, input):hover:enabled { border-color: var(--pb-line-hover); }
+.pb-filters select:disabled { color: var(--color-fg-muted); background: var(--color-panel); box-shadow: none; opacity: 1; }
 .pb-filters input::placeholder { color: var(--color-fg-muted); }
 .pb-amt { width: 9.5rem; font-variant-numeric: tabular-nums; }
 .pb-search { width: 16rem; }
 .pb-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; background: var(--color-panel); border-radius: calc(var(--cds-radius) - 2px); }
-.pb-seg button { appearance: none; border: 0; background: transparent; color: var(--color-fg-muted); font: inherit; font-size: var(--cds-font-size-body); font-weight: 400; line-height: 1.45; padding: 4px 10px; border-radius: calc(var(--cds-radius) - 6px); cursor: pointer; white-space: nowrap; transition: color 150ms ease, background-color 200ms ease, box-shadow 200ms ease; }
+.pb-card .pb-seg { background: var(--pb-inner); }
+.pb-seg button { appearance: none; border: 0; background: transparent; color: var(--color-fg-muted); font: inherit; line-height: 20px; padding: 4px 10px; border-radius: calc(var(--cds-radius) - 6px); cursor: pointer; white-space: nowrap; transition: color 150ms ease, background-color 200ms ease, box-shadow 200ms ease; }
 .pb-seg button:hover { color: var(--color-fg); }
-.pb-seg button[aria-pressed="true"] { background: var(--pb-inner); color: var(--color-fg); font-weight: 500; box-shadow: 0 0 0 1px var(--color-border-line), var(--pb-shadow-xs); }
+.pb-seg button[aria-pressed="true"] { background: var(--pb-inner); color: var(--color-fg); box-shadow: 0 0 0 1px var(--color-border-line), var(--pb-shadow-xs); }
+.pb-card .pb-seg button[aria-pressed="true"] { background: var(--color-panel); }
 
 .pb-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
 .pb-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; min-width: 0; background: var(--color-panel); border-radius: calc(var(--cds-radius) + 4px); padding: 16px 16px 12px; }
 .pb-card h2 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: 500; line-height: 1.4; }
 .pb-card h3 { margin: 8px 0 0; font-size: var(--cds-font-size-body); font-weight: 500; }
-.pb-card p, .pb-foot { margin: 0; max-width: 72ch; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; letter-spacing: 0.01em; }
-.pb-result { display: grid; background: var(--pb-inner); border-radius: calc(var(--cds-radius) - 2px); box-shadow: 0 0 0 1px var(--color-border-line), var(--pb-shadow-xs); padding: 0 12px; }
+.pb-card p, .pb-foot { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; letter-spacing: 0.01em; }
+.pb .pb-card p b { color: var(--color-fg); font-weight: 500; white-space: nowrap; }
+.pb-list { margin: 0; padding-left: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; color: var(--color-fg-muted); line-height: 1.5; overflow-wrap: anywhere; }
+.pb .pb-list b { color: var(--color-fg); font-weight: 500; }
+.pb-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; }
+.pb-kv dt { color: var(--color-fg-muted); }
+.pb-kv dd { margin: 0; }
+
+/* long text keeps a readable line */
+.pb-list, .pb-more > p, .pb-topics details > :is(p, .pb-kv) { max-width: 80ch; }
+
+/* the numbers a view opens on: one panel, no boxes inside it */
+.pb-stats { display: grid; gap: 2px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); background: var(--color-panel); border-radius: calc(var(--cds-radius) + 4px); padding: 16px 16px 2px; }
+.pb-card .pb-stats { padding: 0; margin-bottom: -14px; background: none; border-radius: 0; }
+/* label, figure and notes sit on shared rows, so a label that wraps moves the whole line */
+.pb-stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; min-width: 0; padding-bottom: 14px; }
+.pb-stat > :first-child { align-self: end; }
+.pb-stat p { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.45; }
+.pb-stat-v { font-size: var(--cds-font-size-title); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+
+/* an amount placed against each group */
+.pb-result { display: grid; background: var(--pb-inner); border-radius: calc(var(--cds-radius) - 2px); padding: 0 12px; }
 .pb-result:empty { display: none; }
 .pb-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--cds-gap-md); align-items: center; padding-block: 10px; }
 .pb-row + .pb-row { border-top: 1px solid var(--color-border-line); }
-.pb-row-name { font-size: var(--cds-font-size-body); font-weight: 500; }
+.pb-row-name { font-weight: 500; }
 .pb-row-detail { grid-column: 1; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.pb-row-pct { grid-column: 2; grid-row: 1 / span 2; font-family: var(--font-anthropic-serif); font-weight: 500; font-size: var(--cds-font-size-title); line-height: 1.4; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-align: right; }
-.pb-row-est { display: block; font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); font-weight: 400; letter-spacing: 0.01em; color: var(--color-fg-muted); }
+.pb-row-pct { grid-column: 2; grid-row: 1 / span 2; font-weight: 500; font-size: var(--cds-font-size-title); line-height: 1.4; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; text-align: right; }
+.pb-row-est { display: block; font-size: var(--cds-font-size-caption); font-weight: 400; letter-spacing: 0.01em; color: var(--color-fg-muted); }
 
-.pb-finds { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
-.pb-find { display: grid; gap: 6px; align-content: start; min-width: 0; background: var(--color-panel); border-radius: calc(var(--cds-radius) + 4px); padding: 16px; }
-.pb-find-k { font-size: var(--cds-font-size-body); font-weight: 500; color: var(--color-fg-muted); }
-.pb-find-v { font-family: var(--font-anthropic-serif); font-size: calc(var(--cds-font-size-title) * 1.33); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--color-fg); }
-.pb-find p { margin: 0; max-width: none; font-size: var(--cds-font-size-body); line-height: 1.5; letter-spacing: 0; color: var(--color-fg-muted); }
-.pb .pb-find p b, .pb .pb-card p b { color: var(--color-fg); font-weight: 500; white-space: nowrap; }
-.pb-clear { border-top: 1px solid var(--color-border-line); padding-top: 10px; }
 .pb-link { color: var(--pb-accent); font-weight: 500; text-decoration: none; }
 .pb-link:hover { text-decoration: underline; }
 .pb-go { justify-self: start; margin-top: 4px; appearance: none; background: var(--pb-inner); border: 1px solid var(--color-border-line); border-radius: calc(var(--cds-radius) - 4px); box-shadow: var(--pb-shadow-xs); color: var(--color-fg); font: inherit; font-size: var(--cds-font-size-caption); font-weight: 500; padding: 4px 10px; cursor: pointer; }
 .pb-go:hover { border-color: var(--pb-line-hover); }
-.pb-go:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 2px; }
+
+/* explanations wait behind the i beside a heading */
+.pb-h { position: relative; display: flex; align-items: center; gap: 4px; }
+.pb-i { all: unset; position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; color: var(--color-fg-muted); cursor: pointer; }
+.pb-i::before { content: ""; width: 15px; height: 15px; background: currentColor; -webkit-mask: var(--pb-icon-i) center / contain no-repeat; mask: var(--pb-icon-i) center / contain no-repeat; }
+.pb-i::after { content: ""; position: absolute; inset: -8px; }
+.pb-i:hover, .pb-i[aria-expanded="true"] { color: var(--color-fg); }
+.pb-note { display: none; position: absolute; top: 100%; left: 0; z-index: 5; gap: 8px; box-sizing: border-box; max-width: min(100%, 34rem); padding: 12px 14px; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: calc(var(--cds-radius) - 4px); box-shadow: var(--cds-shadow-popover); }
+.pb-i[aria-expanded="true"] + .pb-note { display: grid; }
+.pb .pb-note p { color: var(--color-fg); }
+
+/* tables and long notes that open on request */
+.pb summary { width: fit-content; color: var(--pb-accent); font-size: var(--cds-font-size-caption); font-weight: 500; cursor: pointer; }
+.pb-more[open] > summary { margin-bottom: 8px; }
+.pb-more p { margin: 8px 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; }
+.pb-topics { gap: 0; }
+.pb-topics details { padding-block: 12px; border-top: 1px solid var(--color-border-line); }
+.pb-topics :is(h2, .pb-h) + details { border-top: 0; }
+.pb-topics summary { width: auto; color: var(--color-fg); font-size: var(--cds-font-size-body); }
+.pb-topics details[open] > summary { margin-bottom: 8px; }
+.pb-topics details > p { font-size: var(--cds-font-size-body); }
+.pb-topics details > * + :is(p, .pb-scroll) { margin-top: 12px; }
+
 .pb-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--cds-font-size-caption); font-weight: 500; color: var(--color-fg-muted); }
 .pb-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .pb-sw { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--cds-chart-muted); }
@@ -95,6 +139,7 @@
 .pb-chart svg { display: block; overflow: visible; }
 .pb-axis text, .pb-lab { fill: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
 .pb-lab-strong { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-weight: 500; font-family: var(--font-anthropic-sans); }
+.pb-halo { paint-order: stroke; stroke: var(--color-panel); stroke-width: 4px; stroke-linejoin: round; }
 .pb-gridline { stroke: var(--cds-chart-grid); stroke-width: 1; }
 .pb-axisline { stroke: var(--cds-chart-axis); stroke-width: 1; }
 .pb-ref { stroke: var(--cds-chart-reference); stroke-width: 1.5; stroke-dasharray: 4 3; }
@@ -103,102 +148,105 @@
 .pb-tip-h { color: var(--cds-text-secondary); }
 .pb-tip-l { display: flex; align-items: center; gap: 6px; color: var(--color-fg); }
 
-.pb-scroll { overflow: auto; max-height: 34rem; background: var(--pb-inner); border-radius: calc(var(--cds-radius) - 2px); box-shadow: 0 0 0 1px var(--color-border-line), var(--pb-shadow-xs); }
+/* a white panel already stands out on the card, so tables carry row lines and no outline */
+.pb-scroll { overflow: auto; background: var(--pb-inner); border-radius: calc(var(--cds-radius) - 2px); }
+.pb-scroll.pb-long { max-height: 80vh; }
 .pb-table { width: 100%; border-collapse: collapse; font-size: calc((var(--cds-font-size-caption) + var(--cds-font-size-body)) / 2); font-variant-numeric: tabular-nums; }
 .pb-table th, .pb-table td { padding: 8px 12px; text-align: left; white-space: nowrap; }
-.pb-table th { position: sticky; top: 0; z-index: 1; background: var(--color-panel); color: var(--color-fg-muted); font-weight: 500; border-bottom: 1px solid var(--color-border-line); }
-.pb-table td { font-weight: 500; color: var(--color-fg); }
+.pb-table th { position: sticky; top: 0; z-index: 1; background: var(--pb-inner); color: var(--color-fg-muted); font-weight: 500; border-bottom: 1px solid var(--color-border-line); }
+.pb-table td:first-child { font-weight: 500; }
 .pb-table tbody tr + tr td { border-top: 1px solid var(--color-border-line); }
 .pb-table tbody tr { transition: background-color 150ms ease; }
-.pb-table tbody tr:hover { background: var(--pb-hover); }
+.pb-table tbody tr:hover, .pb-table tbody tr.pb-row-on { background: var(--pb-row-on); }
+/* the name stays in place when a wide table scrolls sideways */
+.pb-table th:first-child, .pb-table td:first-child:not(.pb-none) { position: sticky; left: 0; background: var(--pb-inner); }
+.pb-table th:first-child { z-index: 2; }
+.pb-table tbody tr:hover td:first-child, .pb-table tbody tr.pb-row-on td:first-child { background: var(--pb-row-on); }
+.pb-table tbody tr.pb-row-on td:first-child { box-shadow: inset 2px 0 0 var(--pb-accent); }
 .pb-table .num { text-align: right; }
+.pb-table .pb-wrap-1 { white-space: normal; min-width: 9rem; }
+.pb-sub { display: none; font-weight: 400; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.pb-table .pb-none { padding-block: 20px; color: var(--color-fg-muted); font-weight: 400; white-space: normal; }
 .pb-table th button { all: unset; cursor: pointer; }
-.pb-table th button:hover { color: var(--color-fg); }
-.pb-table th[aria-sort="ascending"] button, .pb-table th[aria-sort="descending"] button { color: var(--color-fg); }
-.pb-steps { margin: 0; padding-left: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: 6px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; max-width: 72ch; }
-.pb-steps li::marker { color: var(--pb-accent); font-weight: 500; }
+.pb-table th button:hover, .pb-table th[aria-sort] button { color: var(--color-fg); }
+.pb-table th[aria-sort] button::after { content: "↓"; display: inline-block; width: 0; text-indent: 3px; }
+.pb-table th[aria-sort="ascending"] button::after { content: "↑"; }
+/* a row that opens something: its name is a button in the link color */
+.pb-pick tbody tr { cursor: pointer; }
+.pb-name { all: unset; color: var(--pb-accent); cursor: pointer; -webkit-user-select: text; user-select: text; }
 [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
 [data-dash-source-state=empty] { color: transparent; }
-@media (prefers-reduced-motion: reduce) { .pb-tab, .pb-seg button, .pb-filters select, .pb-filters input, .pb-table tbody tr { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pb * { transition: none !important; } }
+/* fingers need more room than a pointer, and iPhones zoom into a field set smaller than 16px */
+/* on a phone the all-sports table folds its naming columns and the count under the sport, so pay is on screen */
+@media (max-width: 600px) {
+  .pb-table th, .pb-table td { padding-inline: 8px; }
+  .pb-table .pb-wrap-1 { min-width: 7.5rem; }
+  .pb-fold th:nth-child(n+2):nth-child(-n+6), .pb-fold td:nth-child(n+2):nth-child(-n+6) { display: none; }
+  .pb-fold td:first-child { white-space: normal; min-width: 8.5rem; }
+  .pb-fold .pb-sub { display: block; }
+}
+@media (pointer: coarse) {
+  .pb-tab { padding-block: 11px; }
+  .pb-seg button { padding-block: 9px; }
+  .pb-go { padding-block: 12px; }
+  .pb-filters select, .pb-filters input { height: 44px; font-size: 16px; }
+  .pb summary { padding-block: 13px; }
+}
 </style>
 
 <div class="pb">
   <header class="pb-head">
     <h1 class="pb-title">College athlete pay benchmarks</h1>
-    <p class="pb-take">Where an offer sits against what the College Sports Commission reports athletes are paid. The latest release was first seen <b data-draw="latest" data-source="summary" data-field="first_seen">—</b>, with <b data-draw="ncohorts" data-source="summary" data-field="cohorts">—</b> published cohorts across <b data-draw="nsports" data-source="summary" data-field="sports">—</b> sports. Revenue share and NIL Go are separate reports, and this page never combines them. Football rosters, on-field value and how teams compare with their pre-game projections are on the <a class="pb-link" href="https://claude.ai/artifact/9v4QgdKc6xqCNpqV6FuWuB" target="_blank" rel="noopener">football page</a>.</p>
+    <p class="pb-take">What college athletes are paid in every sport, from the percentiles the College Sports Commission (CSC) publishes.</p>
+    <p class="pb-meta">
+      <span>Pay data: <span data-draw="latest" data-source="summary" data-field="first_seen">—</span></span>
+      <span><span data-draw="ncohorts" data-source="summary" data-field="cohorts">—</span> groups in <span data-draw="nsports" data-source="summary" data-field="sports">—</span> sports</span>
+      <a class="pb-link" href="https://claude.ai/artifact/9v4QgdKc6xqCNpqV6FuWuB" target="_blank" rel="noopener">Football rosters and results</a>
+    </p>
   </header>
 
   <nav class="pb-tabs" role="tablist" aria-label="Views">
-    <button class="pb-tab" role="tab" data-tab="findings" aria-selected="true">Findings</button>
+    <button class="pb-tab" role="tab" data-tab="findings" aria-selected="true">Overview</button>
     <button class="pb-tab" role="tab" data-tab="offer" aria-selected="false">Offer check</button>
-    <button class="pb-tab" role="tab" data-tab="football" aria-selected="false">Football market</button>
+    <button class="pb-tab" role="tab" data-tab="football" aria-selected="false">Football</button>
     <button class="pb-tab" role="tab" data-tab="basketball" aria-selected="false">Basketball</button>
     <button class="pb-tab" role="tab" data-tab="sports" aria-selected="false">All sports</button>
     <button class="pb-tab" role="tab" data-tab="method" aria-selected="false">Method</button>
   </nav>
 
   <section class="pb-page" id="findings">
-    <p class="pb-foot">Six things the latest release shows. Each number is worked out from the data, so it updates with the next release.</p>
-    <div class="pb-finds">
-      <article class="pb-find" id="find-paid">
-        <span class="pb-find-k">Who gets paid</span>
-        <span class="pb-find-v" data-draw="f-paid-a4" data-source="paid_share" data-field="share" data-where="key=A4|All positions">—</span>
-        <p>of A4 football players were paid revenue share in calendar 2026, <b data-draw="f-paid-a4-paid" data-source="paid_share" data-field="paid" data-where="key=A4|All positions">—</b> of <b data-draw="f-paid-a4-rostered" data-source="paid_share" data-field="rostered" data-where="key=A4|All positions">—</b>. In the rest of FBS it was <b data-draw="f-paid-non" data-source="paid_share" data-field="share" data-where="key=Non-A4 FBS|All positions">—</b>, and in FCS <b data-draw="f-paid-fcs" data-source="paid_share" data-field="share" data-where="key=Non-A4 FCS|All positions">—</b>.</p>
-        <button class="pb-go" data-go="football">Football market</button>
-      </article>
-      <article class="pb-find" id="find-position">
-        <span class="pb-find-k">Most often paid</span>
-        <span class="pb-find-v" data-draw="f-top-a4" data-source="top_paid" data-field="a4_share" data-row="0">—</span>
-        <p>of A4 <b data-draw="f-top-label" data-source="top_paid" data-field="label" data-row="0">—</b> were paid, more than any other position. Outside the A4 the same position: <b data-draw="f-top-non" data-source="top_paid" data-field="non_share" data-row="0">—</b>.</p>
-        <button class="pb-go" data-go="football">Football market</button>
-      </article>
-      <article class="pb-find" id="find-floor">
-        <span class="pb-find-k">What every A4 program pays at least</span>
-        <span class="pb-find-v" data-draw="f-floor" data-source="totals" data-field="floor_per_program" data-row="0">—</span>
-        <p>is the least A4 football revenue share per program in 2026, with no model: each paid player earns at least the published percentile below him. That is <b data-draw="f-floor-share" data-source="totals" data-field="floor_cap_share" data-row="0">—</b> of a <b data-draw="f-cap" data-source="totals" data-field="cap" data-row="0">—</b> cap shared by every sport.</p>
-        <button class="pb-go" data-go="method">Method</button>
-      </article>
-      <article class="pb-find" id="find-tail">
-        <span class="pb-find-k">The top of the quarterback market</span>
-        <span class="pb-find-v" data-draw="f-qb-p99" data-source="totals" data-field="qb_p99_calibrated" data-row="0">—</span>
-        <p>is about where the 99th percentile of A4 quarterback revenue share sits. The CSC's table stops at the 90th, <b data-draw="f-qb-p90" data-source="totals" data-field="qb_p90" data-row="0">—</b>. Past it, this is <span data-draw="f-qb-how" data-source="totals" data-field="tail_basis" data-row="0">—</span>, which puts football at <b data-draw="f-qb-share" data-source="totals" data-field="football_share" data-row="0">—</b> of the cap. A lognormal tail with no constraint would have said <b data-draw="f-qb-fit" data-source="totals" data-field="qb_p99_fitted" data-row="0">—</b>.</p>
-        <button class="pb-go" data-go="offer">Offer check</button>
-      </article>
-      <article class="pb-find" id="find-tiers">
-        <span class="pb-find-k">Flat payment tiers</span>
-        <span class="pb-find-v" data-draw="f-tier-nil-n" data-source="tier_summary" data-field="count" data-where="key=nil_p10">—</span>
-        <p>of <b data-draw="f-tier-nil-of" data-source="tier_summary" data-field="of" data-where="key=nil_p10">—</b> published NIL Go 10th percentiles sit at exactly <b data-draw="f-tier-nil-v" data-source="tier_summary" data-field="value" data-where="key=nil_p10">—</b>, and <b data-draw="f-tier-rs-n" data-source="tier_summary" data-field="count" data-where="key=rs_flat">—</b> revenue-share cohorts have a run of equal percentiles at <b data-draw="f-tier-rs-v" data-source="tier_summary" data-field="value" data-where="key=rs_flat">—</b>. Many athletes getting the same amount points to standard group payments, not negotiated deals.</p>
-      </article>
-      <article class="pb-find" id="find-basketball">
-        <span class="pb-find-k">Men's basketball</span>
-        <span class="pb-find-v" data-draw="f-bb-share" data-source="bb_top" data-field="share" data-row="0">—</span>
-        <p>of the <b data-draw="f-bb-conf" data-source="bb_top" data-field="cohort" data-row="0">—</b>'s rostered players were paid revenue share, the most of any conference. The highest paid median is the <b data-draw="f-bb-med-conf" data-source="bb_top" data-field="median_cohort" data-row="0">—</b>'s, <b data-draw="f-bb-med" data-source="bb_top" data-field="median" data-row="0">—</b>.</p>
-        <button class="pb-go" data-go="basketball">Basketball</button>
-      </article>
-    </div>
-    <article class="pb-card" id="nil-flow">
-      <h2>NIL Go deals cleared, all sports</h2>
-      <p>Value cleared through NIL Go per month in each reporting period, split into deals with Associated entities (collectives and other school-connected payors) and Non-Associated ones. From the CSC's NIL Data Reports, current as of <b data-draw="flow-asof" data-source="nil_flow" data-field="as_of" data-row="0">—</b>.</p>
+    <article class="pb-card">
+      <h2>Revenue share, paid by schools</h2>
+      <div class="pb-stats" data-draw="rs-facts" data-source="paid_share top_paid totals bb_top"></div>
+    </article>
+    <article class="pb-card">
+      <div class="pb-h"><h2>NIL Go deals cleared, monthly average</h2><button class="pb-i" aria-label="About NIL Go deals" aria-expanded="false"></button><div class="pb-note">
+        <p>Each bar is one reporting period from the CSC's NIL Data Reports. Associated entities are collectives and other payors connected to a school.</p>
+        <p>The CSC notes that some Non-Associated deals likely belong in the Associated column.</p></div></div>
+      <div class="pb-stats" data-draw="flow-facts" data-source="flow_totals"></div>
       <div class="pb-legend">
         <span><i class="pb-sw" data-color="0"></i>Associated</span>
         <span><i class="pb-sw" data-color="2"></i>Non-Associated</span>
       </div>
       <div class="pb-chart" data-draw="flow-chart" data-source="nil_flow"></div>
-      <p>Since launch, <b data-draw="flow-value" data-source="flow_totals" data-field="cleared_value" data-row="0">—</b> cleared across <b data-draw="flow-deals" data-source="flow_totals" data-field="cleared_deals" data-row="0">—</b> deals, <b data-draw="flow-assoc" data-source="flow_totals" data-field="associated_share" data-row="0">—</b> of the value with Associated entities. Another <b data-draw="flow-not" data-source="flow_totals" data-field="not_cleared_value" data-row="0">—</b> in <b data-draw="flow-not-n" data-source="flow_totals" data-field="not_cleared_deals" data-row="0">—</b> deals was not cleared. The CSC notes that some Non-Associated deals likely belong in the Associated column.</p>
     </article>
-    <article class="pb-card" id="tiers-table">
-      <h2>Every flat payment tier</h2>
-      <p>Runs of equal published percentiles above $0, across every cohort. Wherever an amount lands on one, the offer check answers with a range.</p>
-      <div class="pb-scroll">
-        <table class="pb-table" data-source="tiers" data-row-key="key">
-          <thead><tr>
-            <th data-field="report_label">Report</th><th data-field="sport">Sport</th><th data-field="gender_label">Gender</th>
-            <th data-field="position">Position</th><th data-field="cohort">Group</th><th data-field="population_label">Among</th>
-            <th class="num" data-field="value">Amount</th><th data-field="span">Percentiles</th>
-          </tr></thead>
-          <tbody data-draw="tier-rows"></tbody>
-        </table>
-      </div>
+    <article class="pb-card">
+      <h2>Many athletes, the same amount</h2>
+      <p><b data-draw="f-tier-nil-n" data-source="tier_summary" data-field="count" data-where="key=nil_p10">—</b> of <span data-draw="f-tier-nil-of" data-source="tier_summary" data-field="of" data-where="key=nil_p10">—</span> NIL Go groups have a 10th percentile of exactly <b data-draw="f-tier-nil-v" data-source="tier_summary" data-field="value" data-where="key=nil_p10">—</b>. In revenue share, <b data-draw="f-tier-rs-n" data-source="tier_summary" data-field="count" data-where="key=rs_flat">—</b> groups have two or more percentiles in a row at <b data-draw="f-tier-rs-v" data-source="tier_summary" data-field="value" data-where="key=rs_flat">—</b>. That points to standard group payments, not negotiated deals.</p>
+      <details class="pb-more"><summary>Show every flat amount</summary>
+        <div class="pb-scroll">
+          <table class="pb-table" data-source="tiers" data-row-key="key">
+            <thead><tr>
+              <th data-field="sport">Sport</th><th class="num" data-field="value">Amount</th><th data-field="span">Percentiles</th>
+              <th data-field="gender_label">Gender</th><th data-field="position">Position</th><th data-field="cohort">Group</th>
+              <th data-field="report_label">Report</th><th data-field="population_label">Among</th>
+            </tr></thead>
+            <tbody data-draw="tier-rows"></tbody>
+          </table>
+        </div>
+        <button class="pb-go" data-all="tiers">Show all</button>
+      </details>
     </article>
   </section>
 
@@ -211,110 +259,117 @@
       <label>Revenue share, dollars <input id="pb-rs" class="pb-amt" data-param="rs" type="number" min="0" step="500" inputmode="numeric"></label>
       <label>NIL deals, dollars <input id="pb-nil" class="pb-amt" data-param="nil" type="number" min="0" step="500" inputmode="numeric"></label>
     </div>
+    <!-- block:offer-cards -->
     <div class="pb-grid">
       <article class="pb-card" id="offer-rs">
-        <h2>Revenue share</h2>
-        <p>Payments from the school, reported to CAPS. <span data-draw="rs-window" data-source="cohorts" data-field="window_label">—</span></p>
+        <div class="pb-h"><h2>Revenue share</h2><button class="pb-i" aria-label="About the revenue-share report" aria-expanded="false"></button><div class="pb-note">
+          <p>Payments from the school, reported to CAPS. <span data-draw="rs-window" data-source="cohorts" data-field="window_label">—</span></p></div></div>
         <p data-when="rs-none" hidden>The revenue-share report publishes no table for this group.</p>
         <p data-when="rs-bracket" hidden>Too few published percentiles for a curve, so only the published bracket is shown.</p>
         <span data-draw="rs-state"></span>
         <div class="pb-result" data-draw="rs-result" data-source="curves cohorts"></div>
-        <div class="pb-legend">
+        <div class="pb-legend" data-when="rs-curve">
           <span><i class="pb-sw" data-color="0"></i>Paid athletes</span>
           <span><i class="pb-sw" data-color="1"></i>Everyone rostered</span>
-          <span><i class="pb-sw pb-sw-dash"></i>Past the published 10th–90th</span>
+          <span><i class="pb-sw pb-sw-dash"></i>Estimate, past the published 10th to 90th</span>
         </div>
-        <div class="pb-chart" id="offer-rs-chart" data-draw="rs-chart" data-source="curves cohorts"></div>
+        <div class="pb-chart" data-draw="rs-chart" data-source="curves cohorts" data-when="rs-curve"></div>
       </article>
       <article class="pb-card" id="offer-nil">
-        <h2>NIL Go</h2>
-        <p>Third-party deals cleared through NIL Go, at full contract value, not per year. <span data-draw="nil-window" data-source="cohorts" data-field="window_label">—</span></p>
+        <div class="pb-h"><h2>NIL Go</h2><button class="pb-i" aria-label="About the NIL Go report" aria-expanded="false"></button><div class="pb-note">
+          <p>Third-party deals cleared through NIL Go, at full contract value, not per year. <span data-draw="nil-window" data-source="cohorts" data-field="window_label">—</span></p></div></div>
         <p data-when="nil-none" hidden>The NIL Go report publishes no table for this group.</p>
         <p data-when="nil-bracket" hidden>Too few published percentiles for a curve, so only the published bracket is shown.</p>
         <span data-draw="nil-state"></span>
         <div class="pb-result" data-draw="nil-result" data-source="curves cohorts"></div>
-        <div class="pb-legend">
+        <div class="pb-legend" data-when="nil-curve">
           <span><i class="pb-sw" data-color="0"></i>Athletes with a deal</span>
-          <span><i class="pb-sw pb-sw-dash"></i>Past the published 10th–90th</span>
+          <span><i class="pb-sw pb-sw-dash"></i>Estimate, past the published 10th to 90th</span>
         </div>
-        <div class="pb-chart" id="offer-nil-chart" data-draw="nil-chart" data-source="curves cohorts"></div>
-        <p class="pb-clear">Not every deal clears. Since NIL Go launched, <b data-draw="nc-deal-share" data-source="clearance" data-field="deal_share" data-row="0">—</b> of submitted deals and <b data-draw="nc-value-share" data-source="clearance" data-field="value_share" data-row="0">—</b> of their value were not cleared (<b data-draw="nc-value" data-source="clearance" data-field="not_cleared_value" data-row="0">—</b> in <b data-draw="nc-deals" data-source="clearance" data-field="not_cleared_deals" data-row="0">—</b> deals). Deals not cleared averaged <b data-draw="nc-avg" data-source="clearance" data-field="not_cleared_avg" data-row="0">—</b>, against <b data-draw="c-avg" data-source="clearance" data-field="cleared_avg" data-row="0">—</b> for cleared ones. In <b data-draw="nc-latest" data-source="clearance" data-field="latest_period" data-row="0">—</b>, <b data-draw="nc-latest-share" data-source="clearance" data-field="latest_value_share" data-row="0">—</b> of submitted value was not cleared. All sports, from the CSC's NIL Data Reports.</p>
+        <div class="pb-chart" data-draw="nil-chart" data-source="curves cohorts" data-when="nil-curve"></div>
       </article>
     </div>
-    <p class="pb-foot">The large number is the curve's estimate. Under it, "published" names the percentiles the CSC printed on either side of the amount, which hold with no model at all. A range such as "10th to 50th" means many athletes got exactly that amount. Dots are the published percentiles; the dashed line is the amount you entered.</p>
+    <!-- /block -->
+    <details class="pb-more pb-about"><summary>How to read these percentiles</summary>
+      <!-- block:offer-reading -->
+      <p>The large number is the curve's estimate. Under it, "published" names the percentiles the CSC printed on either side of the amount, which hold with no model at all. A range such as "10th to 50th" means many athletes got exactly that amount.</p>
+      <!-- /block -->
+      <p>Revenue share and NIL Go are separate reports and are never combined.</p>
+    </details>
+    <details class="pb-more pb-about"><summary>How often NIL Go deals don't clear</summary>
+      <p>Since launch, <b data-draw="nc-deal-share" data-source="clearance" data-field="deal_share" data-row="0">—</b> of submitted deals and <b data-draw="nc-value-share" data-source="clearance" data-field="value_share" data-row="0">—</b> of their value were not cleared. Those deals averaged <b data-draw="nc-avg" data-source="clearance" data-field="not_cleared_avg" data-row="0">—</b>, against <b data-draw="c-avg" data-source="clearance" data-field="cleared_avg" data-row="0">—</b> for cleared ones. In <b data-draw="nc-latest" data-source="clearance" data-field="latest_period" data-row="0">—</b>, <b data-draw="nc-latest-share" data-source="clearance" data-field="latest_value_share" data-row="0">—</b> of submitted value was not cleared. All sports, from the CSC's NIL Data Reports.</p>
+    </details>
   </section>
 
   <section class="pb-page" id="football" hidden>
+    <!-- block:market -->
     <div class="pb-filters">
       <div class="pb-seg" role="group" aria-label="Group">
-        <button class="pb-cut" data-cut="A4" aria-pressed="true">A4 conferences</button>
-        <button class="pb-cut" data-cut="Non-A4 FBS" aria-pressed="false">Rest of FBS</button>
-        <button class="pb-cut" data-cut="Non-A4 FCS" aria-pressed="false">FCS</button>
+        <button data-set="cut" data-value="A4" aria-pressed="true">A4 conferences</button>
+        <button data-set="cut" data-value="Non-A4 FBS" aria-pressed="false">Rest of FBS</button>
+        <button data-set="cut" data-value="Non-A4 FCS" aria-pressed="false">FCS</button>
       </div>
     </div>
-    <div class="pb-grid">
-      <article class="pb-card" id="market-rs">
-        <h2>Revenue share by position</h2>
-        <p>Paid athletes, calendar 2026. The line runs from the 10th to the 90th percentile, the bar spans the middle half, and the dot is the median. Log scale.</p>
-        <div class="pb-chart" data-draw="market-rs" data-source="cohorts"></div>
-      </article>
-      <article class="pb-card" id="paid-share">
-        <h2>Share of the roster paid</h2>
-        <p>Revenue share: rostered players with any payment in calendar 2026. FCS covers only the eight positions with both counts published.</p>
-        <div class="pb-legend">
-          <span><i class="pb-sw" data-color="0"></i>A4 conferences</span>
-          <span><i class="pb-sw" data-color="2"></i>Rest of FBS</span>
-          <span><i class="pb-sw" data-color="4"></i>FCS</span>
-        </div>
-        <div class="pb-chart" data-draw="paid-share" data-source="paid_share"></div>
-      </article>
-    </div>
-    <article class="pb-card" id="market-nil">
+    <article class="pb-card">
+      <h2>Revenue share by position</h2>
+      <p>Paid athletes, calendar 2026. Dot: median. Bar: middle half. Line: 10th to 90th percentile. Log scale.</p>
+      <div class="pb-chart" data-draw="market-rs" data-source="cohorts"></div>
+    </article>
+    <article class="pb-card">
+      <div class="pb-h"><h2>Share of the roster paid</h2><button class="pb-i" aria-label="About the share of the roster paid" aria-expanded="false"></button><div class="pb-note">
+        <p>Rostered players with any revenue-share payment in calendar 2026. FCS covers only the eight positions with both counts published.</p></div></div>
+      <div class="pb-legend">
+        <span><i class="pb-sw" data-color="0"></i>A4 conferences</span>
+        <span><i class="pb-sw" data-color="2"></i>Rest of FBS</span>
+        <span><i class="pb-sw" data-color="4"></i>FCS</span>
+      </div>
+      <div class="pb-chart" data-draw="paid-share" data-source="paid_share"></div>
+    </article>
+    <article class="pb-card">
       <h2>NIL Go by position</h2>
-      <p>Athletes with at least one cleared deal, <b data-draw="nil-window" data-source="cohorts" data-field="window_label">—</b>, at full contract value. Same marks as above, on this report's own log scale.</p>
+      <p>Athletes with a cleared deal, <span data-draw="fb-nil-window" data-source="cohorts" data-field="window_label">—</span>, at full contract value. Its own log scale.</p>
       <div class="pb-chart" data-draw="market-nil" data-source="cohorts"></div>
     </article>
+    <!-- /block -->
   </section>
 
   <section class="pb-page" id="basketball" hidden>
     <div class="pb-filters">
       <div class="pb-seg" role="group" aria-label="Gender">
-        <button class="pb-bbg" data-bbg="men" aria-pressed="true">Men's</button>
-        <button class="pb-bbg" data-bbg="women" aria-pressed="false">Women's</button>
+        <button data-set="bbg" data-value="men" aria-pressed="true">Men's</button>
+        <button data-set="bbg" data-value="women" aria-pressed="false">Women's</button>
       </div>
     </div>
-    <div class="pb-grid">
-      <article class="pb-card" id="bb-rs-card">
-        <h2>Revenue share by conference</h2>
-        <p>Paid athletes. <span data-draw="bb-rs-window" data-source="cohorts" data-field="window_label">—</span> The line runs from the 10th to the 90th percentile, the bar spans the middle half, and the dot is the median. Log scale.</p>
-        <div class="pb-chart" data-draw="bb-rs" data-source="cohorts"></div>
-      </article>
-      <article class="pb-card" id="bb-paid-card">
-        <h2>Share of the roster paid</h2>
-        <p>Revenue share: rostered players with any payment, by conference.</p>
-        <div class="pb-chart" data-draw="bb-paid" data-source="bb_paid_share"></div>
-      </article>
-    </div>
-    <article class="pb-card" id="bb-nil-card">
+    <article class="pb-card">
+      <h2>Revenue share by conference</h2>
+      <p>Paid athletes. <span data-draw="bb-rs-window" data-source="cohorts" data-field="window_label">—</span>. Dot: median. Bar: middle half. Line: 10th to 90th percentile. Log scale.</p>
+      <div class="pb-chart" data-draw="bb-rs" data-source="cohorts"></div>
+    </article>
+    <article class="pb-card">
+      <h2>Share of the roster paid</h2>
+      <p>Rostered players with any revenue-share payment.</p>
+      <div class="pb-chart" data-draw="bb-paid" data-source="bb_paid_share"></div>
+    </article>
+    <article class="pb-card">
       <h2>NIL Go by conference</h2>
-      <p>Athletes with at least one cleared deal, at full contract value. <span data-draw="bb-nil-window" data-source="cohorts" data-field="window_label">—</span> Same marks as above, on this report's own log scale.</p>
+      <p>Athletes with a cleared deal, <span data-draw="bb-nil-window" data-source="cohorts" data-field="window_label">—</span>, at full contract value. Its own log scale.</p>
       <div class="pb-chart" data-draw="bb-nil" data-source="cohorts"></div>
     </article>
   </section>
 
   <section class="pb-page" id="sports" hidden>
     <div class="pb-filters">
+      <label>Search <input id="pb-search" class="pb-search" data-param="q" type="search" placeholder="Sport, position or group" autocomplete="off"></label>
       <div class="pb-seg" role="group" aria-label="Report">
-        <button class="pb-rep" data-report="revenue_share" aria-pressed="true">Revenue share</button>
-        <button class="pb-rep" data-report="nil_go" aria-pressed="false">NIL Go</button>
+        <button data-set="report" data-value="revenue_share" aria-pressed="true">Revenue share</button>
+        <button data-set="report" data-value="nil_go" aria-pressed="false">NIL Go</button>
       </div>
-      <label>Search <input id="pb-search" class="pb-search" type="search" placeholder="Sport, position or group"></label>
     </div>
-    <article class="pb-card" id="sports-table">
-      <h2>Every published cohort</h2>
-      <p>One row per cohort and population in the latest release. A blank cell is a percentile the CSC hid because too few athletes were in the group. Select a column to sort.</p>
+    <article class="pb-card">
+      <h2>Every published group</h2>
+      <p>A blank cell is a percentile the CSC hid because the group has too few athletes.</p>
       <div class="pb-scroll">
-        <table class="pb-table" data-source="cohorts" data-row-key="id">
+        <table class="pb-table pb-fold" data-source="cohorts" data-row-key="id">
           <thead><tr>
             <th data-field="sport"><button data-sort="sport">Sport</button></th>
             <th data-field="gender"><button data-sort="gender">Gender</button></th>
@@ -331,59 +386,70 @@
           <tbody data-draw="sports-rows"></tbody>
         </table>
       </div>
+      <button class="pb-go" data-all="sports">Show all</button>
     </article>
   </section>
 
   <section class="pb-page" id="method" hidden>
-    <div class="pb-grid">
-      <article class="pb-card" id="validation">
-        <h2>How close the benchmark gets</h2>
-        <p>Mean miss, in percentile points, when a published value is held out and placed with a curve fit to the rest. Lower is better. This page uses linear.</p>
-        <div class="pb-legend">
-          <span><i class="pb-sw" data-color="0"></i>Linear</span>
-          <span><i class="pb-sw" data-color="1"></i>PCHIP</span>
-          <span><i class="pb-sw" data-color="2"></i>Lognormal</span>
-        </div>
-        <div class="pb-chart" data-draw="validation-chart" data-source="validation"></div>
+    <article class="pb-card pb-topics">
+      <h2>How each number is made</h2>
+      <details open><summary>The curve behind the offer check</summary>
+        <ol class="pb-list">
+          <li>The CSC publishes up to five percentiles for each group: the 10th, 25th, median, 75th and 90th.</li>
+          <li>A curve runs straight between them, on a scale of log dollars against the normal score of the percentile.</li>
+          <li>Revenue share prints each group twice, with and without athletes paid $0. Those are one distribution, so the table with $0 adds points to the paid curve.</li>
+          <li>Equal neighbouring percentiles mean many athletes got the same amount, so an amount there gets a range.</li>
+          <li>Past the published 10th and 90th, the curve is an estimate.</li>
+        </ol>
+      </details>
+      <details><summary>How close the curve gets</summary>
+        <p>Each published value was left out in turn and placed with a curve fit to the rest. Misses are in percentile points, and lower is better. The last two columns are other ways to draw the curve.</p>
         <div class="pb-scroll">
           <table class="pb-table" data-source="validation" data-row-key="id">
             <thead><tr>
-              <th data-field="report_label">Report</th><th data-field="test_label">Test</th><th data-field="method">Method</th>
-              <th class="num" data-field="points">Points</th><th class="num" data-field="mean">Mean</th>
-              <th class="num" data-field="median">Median</th><th class="num" data-field="p90">90th</th>
+              <th data-field="test_label">Values left out</th><th data-field="report_label">Report</th><th class="num" data-field="points">Values</th>
+              <th class="num" data-field="mean">Average miss</th><th class="num" data-field="median">Median</th><th class="num" data-field="p90">90th</th>
+              <th class="num" data-field="mean">Average, smooth curve</th><th class="num" data-field="mean">Average, lognormal</th>
             </tr></thead>
             <tbody data-draw="validation-rows"></tbody>
           </table>
         </div>
-      </article>
-      <article class="pb-card" id="how">
-        <h2>How the curves work</h2>
-        <ol class="pb-steps">
-          <li>The CSC publishes up to five percentiles per cohort: the 10th, 25th, median, 75th and 90th.</li>
-          <li>A curve runs through them on a scale of log dollars against the normal score of the percentile, straight between published points.</li>
-          <li>Revenue share prints each cohort twice, with and without athletes paid $0. Those are one distribution, so the With $0 table adds points to the paid curve.</li>
-          <li>Past the published 10th and 90th the curve continues on a lognormal slope. For A4 football revenue share, all football NIL and every non-A4 revenue-share cohort, the slope past the 90th is calibrated to outside totals: the revenue-share cap, NIL Go's own totals, and what CAPS recorded schools paying in year one. A4 football revenue share is also held high enough to fit press reports of revenue-share deals. That makes the top much thinner. Answers out there are estimates.</li>
-          <li>Equal neighbouring percentiles mean many athletes got the same amount, so an amount there gets a range.</li>
-        </ol>
-        <h3>What NIL Go leaves out</h3>
-        <p>Athletes report third-party deals worth <b data-draw="rule-min">—</b> or more to NIL Go, so smaller deals are not in its tables. The CSC has also raised the size of deal that skips its check on whether pay is in a reasonable range, reported in the trade press at up to <b data-draw="rule-review">—</b> unless an athlete passes <b data-draw="rule-season">—</b> in deals in an academic year. Flat tiers such as <b data-draw="rule-tier" data-source="tier_summary" data-field="value" data-where="key=nil_p10">—</b> at the 10th percentile may be standard payments of that kind.</p>
-        <h3>Checked against what schools actually paid</h3>
-        <p>In the first cap year, July 1, 2025 to June 30, 2026, schools paid <b data-draw="caps-total" data-source="totals" data-field="caps_total" data-row="0">—</b> in revenue share to <b data-draw="caps-ath" data-source="totals" data-field="caps_athletes" data-row="0">—</b> athletes. The published cohorts' floors add up to <b data-draw="caps-floor" data-source="totals" data-field="caps_floor" data-row="0">—</b>, safely under that. With fitted tails they would add up to <b data-draw="caps-fit" data-source="totals" data-field="caps_fitted" data-row="0">—</b>, more than was paid, so the non-A4 tails are held to what is left once the 68 schools at the cap are counted: <b data-draw="caps-na" data-source="totals" data-field="non_a4_mult" data-row="0">—</b> of the fitted slope past the 90th, which brings the published cohorts to <b data-draw="caps-est" data-source="totals" data-field="caps_estimate" data-row="0">—</b>, <b data-draw="caps-gap" data-source="totals" data-field="caps_estimate" data-row="0">—</b> what was paid. A4 football can take at most <b data-draw="caps-max" data-source="totals" data-field="football_share_max" data-row="0">—</b> of the cap, because the schools' other sports were paid at least their floor; the calibration puts it at <b data-draw="caps-share" data-source="totals" data-field="football_share" data-row="0">—</b>, the higher of an assumed 75% and what press reports of revenue-share deals imply.</p>
-        <h3>NIL Go totals in the tail calibration</h3>
-        <p>The A4 football NIL tail past the 90th is held to a share of all sports' cleared value over football's window, <b data-draw="nil-window-2" data-source="cohorts" data-field="window_label">—</b>: <b data-draw="flow-window" data-source="nil_flow">—</b> from the NIL Data Reports. A period that straddles the window counts by its days, and days no report covers yet count at the latest period's pace.</p>
-        <h3>Releases on file</h3>
-        <p>A release is one distinct version of a report. A daily job checks both pages and keeps every new version.</p>
+      </details>
+      <details><summary>Pay above the 90th percentile</summary>
+        <p>Past the 90th, the curve starts from a lognormal slope. For A4 football revenue share, all football NIL and every revenue-share group outside the A4, that slope is lowered to fit outside totals: the revenue-share cap, NIL Go's own totals, and what CAPS recorded schools paying in year one. A4 football revenue share is also held high enough to fit press reports of revenue-share deals.</p>
+        <p>The A4 quarterback table stops at <span data-draw="f-qb-p90" data-source="totals" data-field="qb_p90" data-row="0">—</span>, the 90th percentile. The 99th is about <span data-draw="f-qb-p99" data-source="totals" data-field="qb_p99_calibrated" data-row="0">—</span>: <span data-draw="f-qb-how" data-source="totals" data-field="tail_basis" data-row="0">—</span>, which puts football at <span data-draw="f-qb-share" data-source="totals" data-field="football_share" data-row="0">—</span> of the cap. With no limit it would have been <span data-draw="f-qb-fit" data-source="totals" data-field="qb_p99_fitted" data-row="0">—</span>.</p>
+      </details>
+      <details><summary>Least an average A4 program pays</summary>
+        <!-- block:floor -->
+        <p>This uses no model. Each paid player earns at least the published percentile below them, so adding those up gives the least A4 programs can have paid in football revenue share, per program.</p>
+        <!-- /block -->
+      </details>
+      <details><summary>Checked against what schools paid</summary>
+        <p>In the first cap year, July 1, 2025 to June 30, 2026, schools paid <span data-draw="caps-total" data-source="totals" data-field="caps_total" data-row="0">—</span> in revenue share to <span data-draw="caps-ath" data-source="totals" data-field="caps_athletes" data-row="0">—</span> athletes. The least the published groups can add up to is <span data-draw="caps-floor" data-source="totals" data-field="caps_floor" data-row="0">—</span>, safely under that.</p>
+        <p>With no limit past the 90th they would add up to <span data-draw="caps-fit" data-source="totals" data-field="caps_fitted" data-row="0">—</span>, more than was paid. So groups outside the A4 are held to what is left once the 68 schools at the cap are counted, <span data-draw="caps-na" data-source="totals" data-field="non_a4_mult" data-row="0">—</span> of the slope past the 90th. That brings the total to <span data-draw="caps-est" data-source="totals" data-field="caps_estimate" data-row="0">—</span>, <span data-draw="caps-gap" data-source="totals" data-field="caps_estimate" data-row="0">—</span> what was paid.</p>
+        <p>A4 football can take at most <span data-draw="caps-max" data-source="totals" data-field="football_share_max" data-row="0">—</span> of the cap, because the schools' other sports were paid at least their own minimum. This page puts it at <span data-draw="caps-share" data-source="totals" data-field="football_share" data-row="0">—</span>, the higher of an assumed 75% and what press reports of revenue-share deals imply.</p>
+      </details>
+      <details><summary>NIL Go's total for football</summary>
+        <p>A4 football NIL past the 90th is held to a share of the value cleared in all sports over football's window, <span data-draw="fb-nil-window" data-source="cohorts" data-field="window_label">—</span>: <span data-draw="flow-window" data-source="nil_flow">—</span> from the NIL Data Reports. A period that straddles the window counts by its days, and days no report covers yet count at the latest period's pace.</p>
+      </details>
+      <details><summary>What NIL Go leaves out</summary>
+        <!-- block:nilgo-rules -->
+        <p>Athletes report third-party deals worth <span data-draw="rule-min">—</span> or more to NIL Go, so smaller deals are not in its tables. The CSC has also raised the size of deal that skips its check on whether pay is in a reasonable range, reported in the trade press at up to <span data-draw="rule-review">—</span> unless an athlete passes <span data-draw="rule-season">—</span> in deals in an academic year.</p>
+        <!-- /block -->
+      </details>
+      <details><summary>CSC releases on file</summary>
+        <!-- block:releases -->
         <div class="pb-scroll">
           <table class="pb-table" data-source="releases" data-row-key="id">
             <thead><tr>
-              <th data-field="report">Report</th><th data-field="release">Release</th>
-              <th data-field="first_seen">First seen</th><th class="num" data-field="cohorts">Cohorts</th>
+              <th data-field="report">Report</th><th data-field="first_seen">First seen</th><th class="num" data-field="cohorts">Groups</th>
             </tr></thead>
             <tbody data-draw="release-rows"></tbody>
           </table>
         </div>
-      </article>
-    </div>
+        <!-- /block -->
+      </details>
+    </article>
   </section>
 </div>
 
@@ -396,6 +462,13 @@ const POS_ORDER = ['All Positions', 'Quarterback', 'Running Back', 'Wide Receive
 const COHORT_ORDER = ['A4', 'ACC', 'Big Ten', 'Big 12', 'SEC', 'Non-A4', 'Non-A4 FBS', 'Non-A4 FCS'];
 const CUT_LABEL = { A4: 'A4', 'Non-A4 FBS': 'Rest of FBS', 'Non-A4 FCS': 'FCS' };
 const GENDER_LABEL = { men: "Men's", women: "Women's", mixed: 'Mixed' };
+
+// ---- the view lives in the address (tab, choices, order, opened lists), so a link or a refresh brings it back:
+// #offer?sport=Baseball&rs=20000. A choice at its usual value is left out.
+const LINKED = { sport: '', gender: '', position: '', cohort: '', cut: '', rs: '', nil: '', report: '', conf: 'All', bbg: 'men', q: '', all: '' };
+for (const [k, v] of Object.entries(dash.params())) if (k in LINKED) LINKED[k] = String(v);
+const choice = (k) => dash.param(k) ?? LINKED[k];
+const reset = () => dash.setParams({});           // draw again with the same choices
 
 const fmtUsd = (v) => (v == null ? '—' : '$' + d3.format(',.0f')(v));
 const fmtAxis = (v) => '$' + d3.format('~s')(v).replace('G', 'B');
@@ -457,6 +530,7 @@ for (const param of ['sport', 'gender', 'position', 'cohort']) {
     const label = (v) => (param === 'gender' ? GENDER_LABEL[v] || v : v === 'All Positions' ? 'All positions' : v);
     sel.replaceChildren(...options(coh, p)[param].map((v) => new Option(label(v), v)));
     sel.value = p[param];
+    sel.disabled = sel.options.length < 2;
     sel.onchange = () => dash.setParams(normalized(coh, { ...dash.params(), [param]: sel.value }));
   });
 }
@@ -511,6 +585,13 @@ function estimateText(r, curve) {
   return [text, extra ? 'estimate past the published range' : 'percentile'];
 }
 
+// ---- a report's window as the CSC labels it, in words: '6/11/25 – 4/6/26' is 'June 11, 2025 to April 6, 2026'
+const windowDates = (label) => {
+  const m = String(label).match(/(\d+)\/(\d+)\/(\d+)\D+(\d+)\/(\d+)\/(\d+)/);
+  return m ? [new Date(Date.UTC(2000 + +m[3], m[1] - 1, +m[2])), new Date(Date.UTC(2000 + +m[6], m[4] - 1, +m[5]))] : null;
+};
+const windowText = (label) => { const w = windowDates(label), f = d3.utcFormat('%B %-d, %Y'); return w ? `${f(w[0])} to ${f(w[1])}` : String(label).replace(/ · (.*)$/, ' ($1)'); };
+
 // ---- the offer cards
 const amountFor = (report) => { const v = Number(dash.params()[report === 'nil_go' ? 'nil' : 'rs']); return Number.isFinite(v) ? v : 0; };
 const populations = (report) => (report === 'nil_go' ? ['deal_holders'] : ['paid', 'all_rostered']);
@@ -521,7 +602,7 @@ function drawWindow(el, report) {
   const p = normalized(coh, dash.params());
   const row = coh.find((r) => r.id === keyOf(report, p, BASE[report]));
   el.dataset.where = 'id=' + encodeURIComponent(row ? row.id : '');
-  el.textContent = row ? row.window_label.replace(' · ', ', ') + '.' : '—';
+  el.textContent = row ? windowText(row.window_label) + '.' : '—';
 }
 function drawState(el, report, prefix) {
   el.textContent = '';
@@ -530,6 +611,7 @@ function drawState(el, report, prefix) {
   const base = coh && coh.find((r) => r.id === keyOf(report, p, BASE[report]));
   const fitted = !!(base && cur && cur.some((c) => c.id === base.id));
   document.querySelectorAll(`[data-when="${prefix}-none"]`).forEach((e) => { e.hidden = !coh || !!base; });
+  document.querySelectorAll(`[data-when="${prefix}-curve"]`).forEach((e) => { e.hidden = !fitted; });
   document.querySelectorAll(`[data-when="${prefix}-bracket"]`).forEach((e) => { e.hidden = !base || !cur || fitted; });
 }
 function drawResult(el, report) {
@@ -542,7 +624,7 @@ function drawResult(el, report) {
     const row = coh.find((r) => r.id === keyOf(report, p, pop));
     if (!row) continue;
     const curve = cur.find((c) => c.id === row.id);
-    const [pct, note] = curve ? estimateText(rankIn(curve, amount), curve) : ['—', 'no curve'];
+    const [pct, note] = curve ? estimateText(rankIn(curve, amount), curve) : ['', ''];
     const div = document.createElement('div');
     div.className = 'pb-row';
     const name = document.createElement('span');
@@ -558,7 +640,7 @@ function drawResult(el, report) {
     const detail = document.createElement('span');
     detail.className = 'pb-row-detail';
     detail.textContent = publishedText(publishedPoints(coh, report, p, pop, curve), amount);
-    div.append(name, big, detail);
+    div.append(name, ...(curve ? [big] : []), detail);
     el.append(div);
   }
 }
@@ -680,6 +762,82 @@ for (const [report, prefix] of [['revenue_share', 'rs'], ['nil_go', 'nil']]) {
   dash.draw(prefix + '-chart', (el) => drawOfferChart(el, report));
 }
 
+// ---- tables, rows and numbers
+const addRow = (tb, key, cells) => {
+  const tr = document.createElement('tr');
+  tr.dataset.key = key;
+  for (const c of cells) {
+    const [text, cls] = Array.isArray(c) ? c : [c], td = document.createElement('td');
+    if (cls) td.className = cls;
+    td.append(text ?? '');
+    tr.append(td);
+  }
+  tb.append(tr);
+  return tr;
+};
+const noRows = (tb, text) => { const tr = addRow(tb, '', [[text, 'pb-none']]); tr.cells[0].colSpan = tb.closest('table').tHead.rows[0].cells.length; };
+// A row that opens something: a click anywhere on it, unless text is being selected, or its name with the keyboard.
+const pickRow = (tr, label, go) => {
+  const name = document.createElement('button'), tb = tr.parentElement, key = tr.dataset.key;
+  name.className = 'pb-name';
+  name.textContent = tr.cells[0].textContent;
+  name.setAttribute('aria-label', label);
+  tr.cells[0].replaceChildren(name);
+  tr.addEventListener('click', (e) => {
+    if (e.detail && String(getSelection())) return;
+    go();
+    requestAnimationFrame(() => requestAnimationFrame(() => {        // the table was drawn again: keep the keyboard's place in it
+      if (document.activeElement === document.body) tb.querySelector(`[data-key="${CSS.escape(key)}"] .pb-name`)?.focus({ preventScroll: true });
+    }));
+  });
+};
+const compare = (k, dir) => (a, b) => {
+  const x = a[k], y = b[k];
+  if (x == null || y == null) return (x == null) - (y == null);
+  return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir;
+};
+// A table that sorts: its header buttons carry data-NAME="column", and the order is the choice NAME, as in out.down.
+const sortOf = (name) => { const [k, d] = String(choice(name)).split('.'); return [k, d === 'up' ? 1 : -1]; };
+function sortable(name, key, dir) {
+  LINKED[name] = `${key}.${dir > 0 ? 'up' : 'down'}`;
+  const buttons = [...document.querySelectorAll(`[data-${name}]`)], column = (b) => b.getAttribute('data-' + name);
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const [k, d] = sortOf(name), number = b.closest('th').classList.contains('num') || 'down' in b.dataset;
+    dash.setParams({ [name]: `${column(b)}.${(k === column(b) ? d < 0 : !number) ? 'up' : 'down'}` });
+  }));
+  dash.onData(() => {
+    const [k, d] = sortOf(name);
+    buttons.forEach((b) => { const th = b.closest('th'); if (column(b) === k) th.setAttribute('aria-sort', d > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
+  });
+}
+// Long lists open short: the button marked data-all="name" shows every row.
+const openLists = () => new Set(choice('all').split(',').filter(Boolean));
+const listOpen = (name, total, cap) => {
+  const b = document.querySelector(`[data-all="${name}"]`), open = openLists().has(name);
+  if (b) { b.style.display = total > cap ? '' : 'none'; b.textContent = open ? 'Show fewer' : `Show all ${d3.format(',')(total)}`; }
+  return total <= cap || open;
+};
+const capTable = (tb, name, cap) => {
+  const rows = [...tb.rows], open = listOpen(name, rows.length, cap);
+  rows.forEach((r, i) => { r.hidden = !open && i >= cap && !r.classList.contains('pb-row-on'); });
+  tb.closest('.pb-scroll').classList.toggle('pb-long', open && rows.length > 2 * cap);
+};
+document.querySelectorAll('[data-all]').forEach((b) => b.addEventListener('click', () => {
+  const lists = openLists();
+  if (!lists.delete(b.dataset.all)) lists.add(b.dataset.all);
+  dash.setParams({ all: [...lists].join(',') });
+}));
+// A strip of numbers: [label, value, line, line...] each.
+const stats = (el, items) => el.replaceChildren(...items.map(([k, v, ...lines]) => {
+  const box = document.createElement('div');
+  box.className = 'pb-stat';
+  const [name, value, notes] = ['span', 'span', 'div'].map((tag) => document.createElement(tag));
+  name.textContent = k; value.textContent = v; value.className = 'pb-stat-v';
+  notes.append(...lines.filter(Boolean).map((t) => { const p = document.createElement('p'); p.textContent = t; return p; }));
+  box.append(name, value, notes);
+  return box;
+}));
+
 // ---- football market by position
 function drawRanges(el, rows, labelOf, headOf, aria) {
   el.replaceChildren();
@@ -728,7 +886,7 @@ function drawRanges(el, rows, labelOf, headOf, aria) {
 }
 function drawMarket(el, report) {
   const coh = rowsOf('cohorts');
-  const cut = dash.params().cut || 'A4';
+  const cut = choice('cut');
   const rows = coh ? POS_ORDER.map((pos) => coh.find((r) => r.report === report && r.sport === 'Football' && r.gender === 'men'
     && r.position === pos && r.cohort === cut && r.population === BASE[report])).filter(Boolean) : null;
   drawRanges(el, rows, (r) => r.position, (r) => `${r.position}, ${CUT_LABEL[cut] || cut}`, 'Pay range by position');
@@ -808,105 +966,42 @@ dash.draw('paid-share', (el) => {
 });
 
 // ---- all sports table
-let sortKey = 'sport', sortDir = 1;
+sortable('sort', 'sport', 1);
 dash.draw('sports-rows', (tb) => {
   tb.replaceChildren();
   const coh = rowsOf('cohorts');
   if (!coh) return;
-  const report = dash.params().report || 'revenue_share';
-  const q = (document.querySelector('.pb-search')?.value || '').trim().toLowerCase();
-  let rows = coh.filter((r) => r.report === report);
-  if (q) rows = rows.filter((r) => [r.sport, GENDER_LABEL[r.gender], r.position, r.cohort, r.population_label].join(' ').toLowerCase().includes(q));
-  const numeric = ['n', ...PCTS.map((p) => 'p' + p)].includes(sortKey);
-  rows.sort((a, b) => {
-    const va = a[sortKey], vb = b[sortKey];
-    if (numeric) return ((va ?? -1) - (vb ?? -1)) * sortDir;
-    return String(va).localeCompare(String(vb)) * sortDir || a.position.localeCompare(b.position) || a.cohort.localeCompare(b.cohort);
-  });
+  const q = choice('q').trim().toLowerCase(), [key, dir] = sortOf('sort');
+  const report = choice('report'), rows = coh.filter((r) => r.report === report
+    && (!q || [r.sport, GENDER_LABEL[r.gender], r.position, r.cohort, r.population_label].join(' ').toLowerCase().includes(q)));
+  const text = (r) => [r.sport, r.gender, r.position, r.cohort].join('|');
+  rows.sort((a, b) => compare(key, dir)(a, b) || text(a).localeCompare(text(b)));
   for (const r of rows) {
-    const tr = document.createElement('tr');
-    tr.dataset.key = r.id;
-    const cells = [r.sport, GENDER_LABEL[r.gender] || r.gender, r.position === 'All Positions' ? 'All positions' : r.position, r.cohort,
-      r.population_label, r.n != null ? d3.format(',')(r.n) : r.n_text || '', ...PCTS.map((p) => (r['p' + p] != null ? fmtUsd(r['p' + p]) : ''))];
-    cells.forEach((c, i) => { const td = document.createElement('td'); if (i >= 5) td.className = 'num'; td.textContent = c; tr.append(td); });
-    tb.append(tr);
+    const names = [GENDER_LABEL[r.gender] || r.gender, r.position === 'All Positions' ? 'All positions' : r.position, r.cohort, r.population_label];
+    const tr = addRow(tb, r.id, [r.sport, ...names, [r.n != null ? d3.format(',')(r.n) : r.n_text || '', 'num'], ...PCTS.map((p) => [r['p' + p] != null ? fmtUsd(r['p' + p]) : '', 'num'])]);
+    const sub = document.createElement('span');                // the same names, shown under the sport on a phone
+    sub.className = 'pb-sub';
+    sub.textContent = `${names.slice(0, 3).filter((n) => n !== 'All positions').join(', ')}, ${tr.cells[5].textContent} ${{ all_rostered: 'rostered', paid: 'paid', deal_holders: 'with a deal' }[r.population]}`;
+    tr.cells[0].append(sub);
   }
+  if (!rows.length) noRows(tb, `No published group matches “${choice('q')}”.`);
+  capTable(tb, 'sports', 25);
 });
-document.querySelectorAll('.pb-table th button[data-sort]').forEach((b) => b.addEventListener('click', () => {
-  const k = b.dataset.sort;
-  sortDir = sortKey === k ? -sortDir : (['n', 'p10', 'p25', 'p50', 'p75', 'p90'].includes(k) ? -1 : 1);
-  sortKey = k;
-  document.querySelectorAll('.pb-table th button[data-sort]').forEach((o) => {
-    o.closest('th').setAttribute('aria-sort', o.dataset.sort === sortKey ? (sortDir > 0 ? 'ascending' : 'descending') : 'none');
-  });
-  dash.draw('sports-rows');
-}));
-document.querySelectorAll('.pb-search').forEach((s) => s.addEventListener('input', () => dash.draw('sports-rows')));
 
 // ---- method
-dash.draw('validation-chart', (el) => {
-  el.replaceChildren();
-  const d = dash.data('validation');
-  if (d.status !== 'ok') return;
-  const rows = clean(d.data);
-  const methods = ['linear', 'pchip', 'lognormal'];
-  const groups = [...new Map(rows.map((r) => [`${r.report}|${r.test}`, r])).values()]
-    .sort((a, b) => a.report_label.localeCompare(b.report_label) || a.test.localeCompare(b.test));
-  const W = Math.max(260, el.clientWidth), labelH = 18, barH = 9, gap = 4, groupGap = 14, mb = 26;
-  const groupH = labelH + methods.length * (barH + gap) + groupGap;
-  const H = groups.length * groupH + mb;
-  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
-    .attr('role', 'img').attr('aria-label', 'Mean miss by method and test');
-  const mr = measure(svg, ['10.4']) + 10;
-  const x = d3.scaleLinear([0, d3.max(rows, (r) => r.mean) * 1.08], [0, W - mr]);
-  const xt = x.ticks(W < 420 ? 3 : 5);
-  svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'pb-gridline')
-    .attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', 0).attr('y2', H - mb);
-  svg.append('g').attr('class', 'pb-axis').selectAll('text').data(xt).join('text')
-    .attr('x', (v) => x(v)).attr('y', H - 8).attr('text-anchor', 'middle').text((v) => d3.format('~g')(v));
-  const t = tip(el);
-  groups.forEach((g, gi) => {
-    const y0 = gi * groupH;
-    svg.append('text').attr('class', 'pb-lab-strong').attr('x', 0).attr('y', y0 + 12).text(`${g.report_label}: ${g.test_label}`);
-    methods.forEach((m, mi) => {
-      const r = rows.find((v) => v.report === g.report && v.test === g.test && v.method === m);
-      if (!r) return;
-      const y = y0 + labelH + mi * (barH + gap);
-      svg.append('rect').attr('x', 0).attr('y', y).attr('width', Math.max(2, x(r.mean))).attr('height', barH).attr('rx', 2).attr('fill', dash.colors[mi]);
-      svg.append('rect').attr('x', 0).attr('y', y - gap / 2).attr('width', W).attr('height', barH + gap).attr('fill', 'transparent')
-        .on('pointermove', (ev) => {
-          tipLines(t, `${g.report_label}: ${g.test_label}`, [[dash.colors[mi], `${m}: mean ${r.mean}, median ${r.median}, 90th ${r.p90} (${r.points} points)`]]);
-          place(el, t, x(r.mean), d3.pointer(ev)[1]);
-        })
-        .on('pointerleave', () => { t.hidden = true; });
-    });
-  });
-});
+const LEFT_OUT = { loo_interior: 'Inside the published range', loo_tail: 'At the published ends', cross: 'With $0, from the paid curve' };
 dash.draw('validation-rows', (tb) => {
   tb.replaceChildren();
-  const d = dash.data('validation');
-  if (d.status !== 'ok') return;
-  for (const r of d.data) {
-    const tr = document.createElement('tr');
-    tr.dataset.key = r.id;
-    [r.report_label, r.test_label, r.method, r.points, r.mean, r.median, r.p90].forEach((c, i) => {
-      const td = document.createElement('td'); if (i >= 3) td.className = 'num'; td.textContent = c; tr.append(td);
-    });
-    tb.append(tr);
+  const rows = rowsOf('validation') || [];
+  const of = (r, method) => { const x = rows.find((v) => v.report === r.report && v.test === r.test && v.method === method); return [x ? x.mean.toFixed(1) : '', 'num']; };
+  for (const r of rows.filter((v) => v.method === 'linear').sort((a, b) => b.report.localeCompare(a.report) || a.mean - b.mean)) {
+    addRow(tb, r.id, [LEFT_OUT[r.test] || r.test_label, r.report_label, [r.points, 'num'], [r.mean.toFixed(1), 'num'], [r.median.toFixed(1), 'num'], [r.p90.toFixed(1), 'num'], of(r, 'pchip'), of(r, 'lognormal')]);
   }
 });
 dash.draw('release-rows', (tb) => {
   tb.replaceChildren();
-  const d = dash.data('releases');
-  if (d.status !== 'ok') return;
-  for (const r of d.data) {
-    const tr = document.createElement('tr');
-    tr.dataset.key = r.id;
-    [r.report, r.release, r.first_seen, r.cohorts].forEach((c, i) => {
-      const td = document.createElement('td'); if (i === 3) td.className = 'num'; td.textContent = c; tr.append(td);
-    });
-    tb.append(tr);
-  }
+  const names = { nil_go: 'NIL Go', revenue_share: 'Revenue share' };
+  for (const r of rowsOf('releases') || []) addRow(tb, r.id, [names[r.report] || r.report, d3.utcFormat('%B %-d, %Y')(new Date(r.first_seen + 'T00:00:00Z')), [r.cohorts, 'num']]);
 });
 
 // ---- rosters: market value against on-field value
@@ -915,7 +1010,7 @@ const fmtSigned = (v) => (v >= 0 ? '+' : '−') + fmtM(Math.abs(v));
 const confRows = () => {
   const rows = rowsOf('rosters');
   if (!rows) return null;
-  const c = dash.params().conf || 'All';
+  const c = choice('conf');
   return rows.filter((r) => c === 'All' || r.conference === c);
 };
 // Labels for a scatter: keep each one only where it doesn't overlap a label already placed.
@@ -923,26 +1018,13 @@ function scatterLabels(svg, rows, xOf, yOf, text, W) {
   const placed = [];
   for (const r of rows) {
     const right = xOf(r) > W * 0.7, x0 = xOf(r) + (right ? -8 : 8), y0 = yOf(r);
-    const el = svg.append('text').attr('class', 'pb-lab-strong').attr('x', x0).attr('y', y0).attr('dy', '0.32em')
+    const el = svg.append('text').attr('class', 'pb-lab-strong pb-halo').attr('x', x0).attr('y', y0).attr('dy', '0.32em')
       .attr('text-anchor', right ? 'end' : 'start').text(text(r));
     const w = el.node().getComputedTextLength(), box = { x1: right ? x0 - w : x0, x2: right ? x0 : x0 + w, y1: y0 - 7, y2: y0 + 7 };
     if (placed.some((b) => box.x1 < b.x2 + 4 && box.x2 > b.x1 - 4 && box.y1 < b.y2 && box.y2 > b.y1)) el.remove(); else placed.push(box);
   }
 }
-// long lists open short: the button marked data-all="name" shows every row
-const openLists = new Set();
-const listOpen = (name, total, cap) => {
-  const b = document.querySelector(`[data-all="${name}"]`);
-  if (b) { b.style.display = total > cap ? '' : 'none'; b.textContent = openLists.has(name) ? 'Show fewer' : `Show all ${d3.format(',')(total)}`; }
-  return total <= cap || openLists.has(name);
-};
-const capTable = (tb, name, cap) => {
-  const rows = [...tb.rows], open = listOpen(name, rows.length, cap);
-  rows.forEach((r, i) => { r.hidden = !open && i >= cap && !r.classList.contains('pb-row-on'); });
-  tb.closest('.pb-scroll').classList.toggle('pb-long', open && rows.length > 2 * cap);
-};
-document.querySelectorAll('[data-all]').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.all; if (!openLists.delete(k)) openLists.add(k); dash.setParams({}); }));
-const openProgram = (team) => { dash.setParams({ team }); showTab('program'); document.querySelector('.pb-tabs').scrollIntoView(); };
+const openProgram = (team) => { dash.setParams({ team }); showTab('program', true); document.querySelector('.pb-tabs').scrollIntoView(); };
 dash.draw('rosters-scatter', (el) => {
   el.replaceChildren();
   const rows = confRows();
@@ -1075,13 +1157,11 @@ dash.draw('rosters-rows', (tb) => {
       r.call.startsWith('Depends') ? 'Yes' : '', r.conference].forEach((c, i) => {
       const td = document.createElement('td'); if (i >= 1 && i <= 7) td.className = 'num'; td.textContent = c; tr.append(td);
     });
-    tr.style.cursor = 'pointer';
-    tr.addEventListener('click', () => openProgram(r.team));
     tb.append(tr);
+    pickRow(tr, `Open ${r.team}`, () => openProgram(r.team));
   }
   capTable(tb, 'rosters', 15);
 });
-document.querySelectorAll('.pb-conf').forEach((b) => b.addEventListener('click', () => dash.setParams({ conf: b.dataset.conf })));
 
 // ---- header
 dash.calc('summary', {
@@ -1155,37 +1235,27 @@ dash.calc('tier_summary', {
     return [{ key: 'nil_p10', value: nv, count: nc, of: nil.length }, { key: 'rs_flat', value: rv, count: rc, of: null }];
   },
 });
-dash.calc('surplus_ends', {
-  inputs: ['rosters'],
-  title: 'Largest and smallest roster surplus',
-  description: 'The A4 programs with the largest and smallest surplus: on-field value minus market value.',
-  fn: (rosters) => {
-    const s = [...rosters].sort((a, b) => b.surplus - a.surplus);
-    return s.length ? [{ end: 'top', team: s[0].team, surplus: s[0].surplus }, { end: 'bottom', team: s[s.length - 1].team, surplus: s[s.length - 1].surplus }] : [];
-  },
-});
 const fmtM2 = (v) => '$' + (v / 1e6).toFixed(2) + 'M';
 const pct0 = d3.format('.0%');
 const pick = (id, where) => { const rows = rowsOf(id); return rows ? (where ? rows.find(where) : rows[0]) : null; };
 const fill = (name, get) => dash.draw(name, (el) => { let v = null; try { v = get(); } catch (e) { v = null; } el.textContent = v == null ? '—' : v; });
 const paidKey = (k) => () => pick('paid_share', (r) => r.key === k);
 fill('f-paid-a4', () => { const r = paidKey('A4|All positions')(); return r && pct0(r.share); });
-fill('f-paid-a4-paid', () => { const r = paidKey('A4|All positions')(); return r && d3.format(',')(r.paid); });
-fill('f-paid-a4-rostered', () => { const r = paidKey('A4|All positions')(); return r && d3.format(',')(r.rostered); });
 fill('f-paid-non', () => { const r = paidKey('Non-A4 FBS|All positions')(); return r && pct0(r.share); });
 fill('f-paid-fcs', () => { const r = paidKey('Non-A4 FCS|All positions')(); return r && pct0(r.share); });
-// football's NIL Go window as the CSC labels it, '1/1/26 – 11/30/26', written out
-const nilWindow = () => {
-  const r = pick('cohorts', (x) => x.report === 'nil_go' && x.sport === 'Football');
-  const m = r && String(r.window_label).match(/(\d+)\/(\d+)\/(\d+)\D+(\d+)\/(\d+)\/(\d+)/);
-  return m ? [new Date(Date.UTC(2000 + +m[3], m[1] - 1, +m[2])), new Date(Date.UTC(2000 + +m[6], m[4] - 1, +m[5]))] : null;
-};
-const nilWindowText = () => { const w = nilWindow(); return w && `${d3.utcFormat('%b %-d')(w[0])} to ${d3.utcFormat('%b %-d, %Y')(w[1])}`; };
-fill('nil-window', nilWindowText);
-fill('nil-window-2', nilWindowText);
-fill('f-top-a4', () => { const r = pick('top_paid'); return r && pct0(r.a4_share); });
-fill('f-top-label', () => { const r = pick('top_paid'); return r && r.label; });
-fill('f-top-non', () => { const r = pick('top_paid'); return r && r.non_share != null ? pct0(r.non_share) : null; });
+const nilWindow = () => { const r = pick('cohorts', (x) => x.report === 'nil_go' && x.sport === 'Football'); return r && windowDates(r.window_label); };
+fill('fb-nil-window', () => { const r = pick('cohorts', (x) => x.report === 'nil_go' && x.sport === 'Football'); return r && windowText(r.window_label); });
+dash.draw('rs-facts', (el) => {
+  const [a4, non, fcs] = ['A4', 'Non-A4 FBS', 'Non-A4 FCS'].map((k) => paidKey(`${k}|All positions`)());
+  const top = pick('top_paid'), t = pick('totals'), bb = pick('bb_top'), n = d3.format(',');
+  if (!a4 || !top || !t || !bb) { el.replaceChildren(); return; }
+  stats(el, [
+    ['Power-conference (A4) football players paid', pct0(a4.share), `${n(a4.paid)} of ${n(a4.rostered)} rostered in 2026. Rest of FBS ${pct0(non.share)}, FCS ${pct0(fcs.share)}.`],
+    [`A4 ${top.label} paid`, pct0(top.a4_share), `The most of any football position.${top.non_share != null ? ` Rest of FBS ${pct0(top.non_share)}.` : ''}`],
+    ['Least an average A4 program pays for football', fmtM(t.floor_per_program), `${pct0(t.floor_cap_share)} of the ${fmtM(t.cap)} cap all sports share`],
+    [`${bb.cohort} men's basketball players paid`, pct0(bb.share), `The most of any conference. Highest median: ${bb.median_cohort}, ${fmtUsd(bb.median)}.`],
+  ]);
+});
 fill('f-floor', () => { const r = pick('totals'); return r && fmtM(r.floor_per_program); });
 fill('f-floor-share', () => { const r = pick('totals'); return r && pct0(r.floor_cap_share); });
 fill('f-cap', () => { const r = pick('totals'); return r && fmtM(r.cap); });
@@ -1200,11 +1270,6 @@ fill('f-tier-nil-of', () => { const r = tierOf('nil_p10')(); return r && String(
 fill('f-tier-nil-v', () => { const r = tierOf('nil_p10')(); return r && fmtUsd(r.value); });
 fill('f-tier-rs-n', () => { const r = tierOf('rs_flat')(); return r && String(r.count); });
 fill('f-tier-rs-v', () => { const r = tierOf('rs_flat')(); return r && fmtUsd(r.value); });
-fill('rule-tier', () => { const r = tierOf('nil_p10')(); return r && fmtUsd(r.value); });
-fill('f-sur-top', () => { const r = pick('surplus_ends', (x) => x.end === 'top'); return r && r.team; });
-fill('f-sur-top-v', () => { const r = pick('surplus_ends', (x) => x.end === 'top'); return r && fmtSigned(r.surplus); });
-fill('f-sur-bot', () => { const r = pick('surplus_ends', (x) => x.end === 'bottom'); return r && r.team; });
-fill('f-sur-bot-v', () => { const r = pick('surplus_ends', (x) => x.end === 'bottom'); return r && fmtSigned(r.surplus); });
 // NIL Go's reporting rules, as the CSC set them (the review threshold as reported in the trade press).
 const NILGO_RULES = { report_min: 600, review_max: 15000, season_total: 50000 };
 fill('rule-min', () => fmtUsd(NILGO_RULES.report_min));
@@ -1215,12 +1280,9 @@ dash.draw('tier-rows', (tb) => {
   const rows = rowsOf('tiers');
   if (!rows) return;
   for (const r of [...rows].sort((a, b) => a.report.localeCompare(b.report) || a.sport.localeCompare(b.sport) || a.value - b.value)) {
-    const tr = document.createElement('tr');
-    tr.dataset.key = r.key;
-    [r.report_label, r.sport, r.gender_label, r.position === 'All Positions' ? 'All positions' : r.position, r.cohort, r.population_label, fmtUsd(r.value), r.span]
-      .forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i === 6) td.className = 'num'; tr.append(td); });
-    tb.append(tr);
+    addRow(tb, r.key, [r.sport, [fmtUsd(r.value), 'num'], r.span, r.gender_label, r.position === 'All Positions' ? 'All positions' : r.position, r.cohort, r.report_label, r.population_label]);
   }
+  capTable(tb, 'tiers', 15);
 });
 
 // ---- NIL Go deal flow (NIL Data Reports)
@@ -1235,12 +1297,15 @@ dash.calc('flow_totals', {
       not_cleared_deals: sum('not_cleared_deals'), associated_share: v ? sum('associated_value') / v : null }];
   },
 });
-fill('flow-asof', () => { const r = (rowsOf('nil_flow') || [])[0]; return r && r.as_of ? d3.utcFormat('%B %-d, %Y')(new Date(r.as_of + 'T00:00:00Z')) : null; });
-fill('flow-value', () => { const r = pick('flow_totals'); return r && fmtM(r.cleared_value); });
-fill('flow-deals', () => { const r = pick('flow_totals'); return r && d3.format(',')(r.cleared_deals); });
-fill('flow-assoc', () => { const r = pick('flow_totals'); return r && r.associated_share != null ? pct0(r.associated_share) : null; });
-fill('flow-not', () => { const r = pick('flow_totals'); return r && fmtM(r.not_cleared_value); });
-fill('flow-not-n', () => { const r = pick('flow_totals'); return r && d3.format(',')(r.not_cleared_deals); });
+dash.draw('flow-facts', (el) => {
+  const r = pick('flow_totals'), asOf = (pick('nil_flow') || {}).as_of, n = d3.format(',');
+  if (!r) { el.replaceChildren(); return; }
+  stats(el, [
+    ['Cleared since launch, all sports', fmtM(r.cleared_value), `${n(r.cleared_deals)} deals${asOf ? `, as of ${d3.utcFormat('%B %-d, %Y')(new Date(asOf + 'T00:00:00Z'))}` : ''}`],
+    ['From Associated entities', pct0(r.associated_share), 'Of the value cleared'],
+    ['Not cleared', fmtM(r.not_cleared_value), `${n(r.not_cleared_deals)} deals`],
+  ]);
+});
 fill('flow-window', () => {
   const rows = rowsOf('nil_flow'), w = nilWindow();
   if (!rows || !rows.length || !w) return null;
@@ -1258,30 +1323,28 @@ dash.draw('flow-chart', (el) => {
   el.replaceChildren();
   const rows = rowsOf('nil_flow');
   if (!rows || !rows.length) return;
-  const W = Math.max(260, el.clientWidth), H = 220, mt = 18, mb = 40;
+  const W = Math.max(260, el.clientWidth), small = W < 520, H = small ? 234 : 220, mt = 18, mb = small ? 54 : 40;
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('role', 'img').attr('aria-label', 'NIL Go value cleared per month by reporting period, Associated and Non-Associated');
   const per = (r, k) => (r[k] || 0) / r.months;
   const max = d3.max(rows, (r) => per(r, 'associated_value') + per(r, 'non_associated_value'));
   const y = d3.scaleLinear([0, max * 1.12], [H - mb, mt]);
   const yt = y.ticks(4);
-  const ml = measure(svg, yt.map(fmtM)) + 10;
+  const ml = measure(svg, yt.map(fmtAxis)) + 10;
   const x = d3.scaleBand(rows.map((r) => r.id), [ml, W - 8]).padding(0.3);
   svg.append('g').selectAll('line').data(yt).join('line').attr('class', 'pb-gridline').attr('x1', ml).attr('x2', W - 8).attr('y1', (v) => y(v)).attr('y2', (v) => y(v));
   svg.append('g').attr('class', 'pb-axis').selectAll('text').data(yt).join('text').attr('x', ml - 8).attr('y', (v) => y(v)).attr('dy', '0.32em')
-    .attr('text-anchor', 'end').text(fmtM);
-  const short = (r) => { const s = new Date(r.start + 'T00:00:00Z'), e = new Date(r.end + 'T00:00:00Z'), f = d3.utcFormat('%b');
-    return r.start <= '2025-06-30' ? 'Launch–' + f(e) : f(s) + '–' + f(e); };
-  const yr = (r) => d3.utcFormat('%Y')(new Date(r.end + 'T00:00:00Z'));
-  svg.append('g').attr('class', 'pb-axis').selectAll('text').data(rows).join('text').attr('x', (r) => x(r.id) + x.bandwidth() / 2).attr('y', H - 22)
-    .attr('text-anchor', 'middle').text(short);
-  svg.append('g').attr('class', 'pb-axis').selectAll('text').data(rows).join('text').attr('x', (r) => x(r.id) + x.bandwidth() / 2).attr('y', H - 8)
-    .attr('text-anchor', 'middle').text(yr);
+    .attr('text-anchor', 'end').text(fmtAxis);
+  const month = (day) => d3.utcFormat('%b')(new Date(day + 'T00:00:00Z')), from = (r) => (r.start <= '2025-06-30' ? 'Launch' : month(r.start));
+  const lines = small ? [from, (r) => '–' + month(r.end), (r, i) => (i && rows[i - 1].end.slice(0, 4) === r.end.slice(0, 4) ? '' : r.end.slice(0, 4))]
+    : [(r) => `${from(r)}–${month(r.end)}`, (r) => r.end.slice(0, 4)];
+  lines.forEach((text, k) => svg.append('g').attr('class', 'pb-axis').selectAll('text').data(rows).join('text').attr('x', (r) => x(r.id) + x.bandwidth() / 2)
+    .attr('y', H - 8 - 14 * (lines.length - 1 - k)).attr('text-anchor', 'middle').text(text));
   for (const r of rows) {
     const a = per(r, 'associated_value'), n = per(r, 'non_associated_value');
     svg.append('rect').attr('x', x(r.id)).attr('width', x.bandwidth()).attr('y', y(a)).attr('height', y(0) - y(a)).attr('fill', dash.colors[0]);
     svg.append('rect').attr('x', x(r.id)).attr('width', x.bandwidth()).attr('y', y(a + n)).attr('height', y(a) - y(a + n)).attr('rx', 3).attr('fill', dash.colors[2]);
-    svg.append('text').attr('class', 'pb-lab-strong').attr('x', x(r.id) + x.bandwidth() / 2).attr('y', y(a + n) - 5).attr('text-anchor', 'middle').text(fmtM(a + n));
+    svg.append('text').attr('class', 'pb-lab-strong').attr('x', x(r.id) + x.bandwidth() / 2).attr('y', y(a + n) - 5).attr('text-anchor', 'middle').text(small ? `$${Math.round((a + n) / 1e6)}M` : fmtM(a + n));
   }
   const t = tip(el);
   svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.id) - 4).attr('width', x.bandwidth() + 8).attr('y', mt)
@@ -1315,8 +1378,6 @@ const pct1 = d3.format('.1%');
 const fmtK = (v) => (v >= 1e6 ? fmtM(v) : '$' + d3.format(',.0f')(Math.round(v / 100) * 100));
 fill('nc-deal-share', () => { const r = pick('clearance'); return r && pct1(r.deal_share); });
 fill('nc-value-share', () => { const r = pick('clearance'); return r && pct1(r.value_share); });
-fill('nc-value', () => { const r = pick('clearance'); return r && fmtM(r.not_cleared_value); });
-fill('nc-deals', () => { const r = pick('clearance'); return r && d3.format(',')(r.not_cleared_deals); });
 fill('nc-avg', () => { const r = pick('clearance'); return r && fmtK(r.not_cleared_avg); });
 fill('c-avg', () => { const r = pick('clearance'); return r && fmtK(r.cleared_avg); });
 fill('nc-latest', () => { const r = pick('clearance'); return r && r.latest_period; });
@@ -1356,11 +1417,7 @@ dash.calc('bb_top', {
     return top && med ? [{ cohort: top.cohort, share: top.share, median_cohort: med.cohort, median: Number(med.p50) }] : [];
   },
 });
-fill('f-bb-share', () => { const r = pick('bb_top'); return r && pct0(r.share); });
-fill('f-bb-conf', () => { const r = pick('bb_top'); return r && r.cohort; });
-fill('f-bb-med-conf', () => { const r = pick('bb_top'); return r && r.median_cohort; });
-fill('f-bb-med', () => { const r = pick('bb_top'); return r && fmtUsd(r.median); });
-const bbGender = () => dash.params().bbg || 'men';
+const bbGender = () => choice('bbg');
 const bbRows = (report) => {
   const coh = rowsOf('cohorts');
   return coh ? CONF_ORDER.map((c) => coh.find((r) => r.report === report && r.sport === 'Basketball' && r.gender === bbGender()
@@ -1374,41 +1431,86 @@ dash.draw('bb-paid', (el) => {
   const rows = d ? CONF_ORDER.map((c) => d.find((r) => r.gender === bbGender() && r.cohort === c)).filter(Boolean) : null;
   drawShare(el, rows, (r) => r.cohort, [{ name: 'Paid', color: dash.colors[0], get: (r) => r }], 'Share of the basketball roster paid, by conference');
 });
-const bbWindow = (report) => (el) => { const r = (bbRows(report) || [])[0]; el.textContent = r && r.window_label ? r.window_label.replace(' · ', ', ') + '.' : '—'; };
+const bbWindow = (report) => (el) => { const r = (bbRows(report) || [])[0]; el.textContent = r && r.window_label ? windowText(r.window_label) : '—'; };
 dash.draw('bb-rs-window', bbWindow('revenue_share'));
 dash.draw('bb-nil-window', bbWindow('nil_go'));
 
-// ---- controls, tabs, legend swatches
-document.querySelectorAll('.pb-amt').forEach((inp) => {
-  let timer;
+// ---- controls: a button with data-set and data-value makes a choice; a field with data-param holds one
+const typing = new Map();                   // a field waiting to be saved keeps its text while the page redraws
+document.querySelectorAll('[data-param]').forEach((inp) => {
   inp.addEventListener('input', () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      const v = inp.value === '' ? null : Math.max(0, Number(inp.value));
-      dash.setParams({ [inp.dataset.param]: Number.isFinite(v) ? v : null });
-    }, 250);
+    clearTimeout(typing.get(inp));
+    typing.set(inp, setTimeout(() => { typing.delete(inp); dash.setParams({ [inp.dataset.param]: inp.type !== 'number' ? inp.value : inp.value === '' ? '' : Math.max(0, Number(inp.value) || 0) }); }, 200));
   });
 });
-document.querySelectorAll('.pb-cut').forEach((b) => b.addEventListener('click', () => dash.setParams({ cut: b.dataset.cut })));
-document.querySelectorAll('.pb-rep').forEach((b) => b.addEventListener('click', () => dash.setParams({ report: b.dataset.report })));
-document.querySelectorAll('.pb-bbg').forEach((b) => b.addEventListener('click', () => dash.setParams({ bbg: b.dataset.bbg })));
-const showTab = (id) => {
-  document.querySelectorAll('.pb-page').forEach((s) => { s.hidden = s.id !== id; });
-  document.querySelectorAll('.pb-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
-};
-document.querySelectorAll('.pb-tab').forEach((b) => b.addEventListener('click', () => { showTab(b.dataset.tab); dash.setLink(b.dataset.tab); }));
-document.querySelectorAll('.pb-go[data-go]').forEach((b) => b.addEventListener('click', () => { showTab(b.dataset.go); dash.setLink(b.dataset.go); }));
-const named = location.hash.slice(1);
-if ([...document.querySelectorAll('.pb-tab')].some((b) => b.dataset.tab === named)) showTab(named);
+document.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => dash.setParams({ [b.dataset.set]: b.dataset.value })));
 dash.onData(() => {
-  const p = dash.params();
-  document.querySelectorAll('.pb-amt').forEach((inp) => {
-    if (inp !== document.activeElement) inp.value = p[inp.dataset.param] ?? '';
-  });
-  document.querySelectorAll('.pb-cut').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cut === (p.cut || 'A4'))));
-  document.querySelectorAll('.pb-rep').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.report === (p.report || 'revenue_share'))));
-  document.querySelectorAll('.pb-conf').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.conf === (p.conf || 'All'))));
-  document.querySelectorAll('.pb-bbg').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.bbg === (p.bbg || 'men'))));
+  document.querySelectorAll('[data-param]').forEach((inp) => { if (inp !== document.activeElement && !typing.has(inp)) inp.value = choice(inp.dataset.param); });
+  document.querySelectorAll('[data-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === choice(b.dataset.set))));
   document.querySelectorAll('.pb-sw[data-color]').forEach((s) => { s.style.background = dash.colors[Number(s.dataset.color)]; });
 });
+
+// ---- explanations open from the i beside a heading: on hover with a mouse, on tap, click or Enter otherwise
+const closeNotes = (but) => document.querySelectorAll('.pb-i[aria-expanded="true"]').forEach((b) => { if (b !== but) { b.setAttribute('aria-expanded', 'false'); delete b.dataset.held; } });
+document.querySelectorAll('.pb-i').forEach((b) => {
+  const open = () => b.getAttribute('aria-expanded') === 'true';
+  b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { closeNotes(b); b.setAttribute('aria-expanded', 'true'); } });
+  b.parentElement.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !b.dataset.held) closeNotes(); });
+  b.addEventListener('click', () => { if (open() && b.dataset.held) { closeNotes(); return; } closeNotes(b); b.setAttribute('aria-expanded', 'true'); b.dataset.held = '1'; });
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.pb-h')) closeNotes(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNotes(); });
+document.querySelectorAll('.pb-more > summary').forEach((b) => b.parentElement.addEventListener('toggle', () => { b.textContent = b.textContent.replace(/^(Show|Hide)\b/, b.parentElement.open ? 'Hide' : 'Show'); }));
+
+// ---- tabs: the arrow keys, Home and End move between them, and Tab goes on to the view
+const tabs = [...document.querySelectorAll('.pb-tab')], tabNow = () => (tabs.find((b) => b.getAttribute('aria-selected') === 'true') || { dataset: {} }).dataset.tab;
+const showTab = (id, focus) => {
+  document.querySelectorAll('.pb-page').forEach((s) => { s.hidden = s.id !== id; });
+  tabs.forEach((b) => {
+    const on = b.dataset.tab === id;
+    b.setAttribute('aria-selected', String(on));
+    b.tabIndex = on ? 0 : -1;
+    if (on && focus) b.focus({ preventScroll: true });
+  });
+};
+tabs.forEach((b, i) => {
+  const panel = document.getElementById(b.dataset.tab);
+  b.id = 'tab-' + b.dataset.tab;
+  b.setAttribute('aria-controls', b.dataset.tab);
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', b.id);
+  panel.tabIndex = 0;
+  b.addEventListener('click', () => { showTab(b.dataset.tab); reset(); });
+  b.addEventListener('keydown', (e) => {
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1 + tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    showTab(tabs[to % tabs.length].dataset.tab, true);
+    reset();
+  });
+});
+if (tabs.length) {
+  const start = tabNow();
+  let ready = false;
+  const read = () => {
+    const [tab, query] = location.hash.slice(1).split('?');
+    showTab(tabs.some((b) => b.dataset.tab === tab) ? tab : start);
+    const asked = Object.fromEntries([...new URLSearchParams(query)].filter(([k, v]) => {
+      const buttons = [...document.querySelectorAll(`[data-set="${CSS.escape(k)}"]`)];
+      return k in LINKED && (!buttons.length || buttons.some((b) => b.dataset.value === v));      // a choice the page offers
+    }));
+    dash.setParams({ ...LINKED, ...asked });
+    ready = true;
+  };
+  showTab([location.hash.slice(1).split('?')[0]].find((t) => tabs.some((b) => b.dataset.tab === t)) || start);
+  document.addEventListener('DOMContentLoaded', read);          // once the page's own script has added its choices
+  window.addEventListener('hashchange', read);
+  dash.onData(() => {
+    if (!ready) return;
+    const p = dash.params();
+    const q = new URLSearchParams(Object.entries(LINKED).filter(([k, usual]) => String(p[k] ?? '') !== usual).map(([k]) => [k, String(p[k] ?? '')])).toString();
+    const now = tabNow() + (q ? '?' + q : '');
+    if (location.hash ? location.hash.slice(1) !== now : now !== start) dash.setLink(now);
+  });
+}
 </script>

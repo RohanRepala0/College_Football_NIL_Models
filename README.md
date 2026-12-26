@@ -51,10 +51,10 @@ The two reports are never compared or combined.
   `python dashboard/build_html.py OUT.html football.html`
 - [Football Model Review](https://claude.ai/artifact/Qw7RPvegvpVaXS3P9shGEq): which football outputs are ready to draw
   insights from (ready, use with caution, not ready), the stress tests behind each verdict (`nil validate-football`,
-  `reports/football_validation.md`), this week's quality gates, and the production plan.
+  `reports/football_validation.md`), this week's quality gates, and when the numbers update.
   `python dashboard/build_html.py OUT.html football_review.html`
-- [College Athlete Pay Benchmarks](https://claude.ai/artifact/HddyzuWahnocHREU1FsbXD), every sport: findings, an offer
-  check, football and basketball markets, every published cohort, and the method. `python dashboard/build_html.py OUT.html`
+- [College Athlete Pay Benchmarks](https://claude.ai/artifact/HddyzuWahnocHREU1FsbXD), every sport: an overview, an offer
+  check, football and basketball markets, every published group, and the method. `python dashboard/build_html.py OUT.html`
 
 `.github/workflows/football-weekly.yml` (Mondays, and daily January 1 to 20 for the transfer portal) runs the football refresh from an empty database: CSC
 releases from the archive, `nil players`, `nil surplus`, `nil ratings`, `nil portal` and `nil retention` (about 30 CollegeFootballData calls),
@@ -63,6 +63,19 @@ committed when a quality gate fails, and saves the week's outputs under `data/pl
 then rebuilds and deploys the site. It needs the `CFBD_API_KEY` repository secret, and `RATINGS_REPO_TOKEN` for the pre-game
 projections. By hand: the same commands in that order. The hosted dashboard (claude.ai/artifact/QbV3GphFyEs3L5mZNhggdU) is no
 longer updated.
+
+**Switching it on.** Three settings only the repository's owner can change:
+
+1. Add the `CFBD_API_KEY` secret (Settings, Secrets and variables, Actions). The weekly job stops at its first step without it.
+2. Optional: add a `RATINGS_REPO_TOKEN` secret that can read CollegeFootballRatings2026, for the Expectations tab. Without it
+   the job keeps last week's projections.
+3. Turn on GitHub Pages: Settings, Pages, Build and deployment, Source: GitHub Actions. The site is public, like the repository.
+
+GitHub emails the owner when a gate or a capture fails.
+
+**How the pages share parts.** `dashboard/index.html` holds the styles, helpers and drawings every page uses. Markup two pages
+share sits there between `<!-- block:NAME -->` and `<!-- /block -->`, and the other page names it with `<!-- use:NAME -->`. A button
+with `data-set` and `data-value` makes a choice, a field with `data-param` holds one, and every choice is kept in the address.
 
 **Project map:** [NIL Project Map](https://claude.ai/artifact/5YqTJbgYPaGe4WZ8NvwBcm) walks through every step
 of the project, with its results and the decisions behind them.
