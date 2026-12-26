@@ -80,3 +80,24 @@ def test_the_player_list_is_not_in_the_repository():
     tracked = subprocess.run(["git", "ls-files", "data"], cwd=ROOT, capture_output=True, text=True).stdout.split()
     assert not [f for f in tracked if f.startswith("data/private/")
                 or f.rsplit("/", 1)[-1] in {"portal.json", "player_values.json", "player_deals.json", "player_check.json", "deals.csv"}]
+
+
+def test_the_football_page_draws_what_it_shows_and_nothing_else():
+    """Every place the page fills has a drawing for it, and every drawing in its own script has a place."""
+    page, shared = ((ROOT / "dashboard" / f).read_text() for f in ("football.html", "index.html"))
+    drawn = lambda s: set(re.findall(r"(?:dash\.draw|fill|ptSelect|pvSelect)\('([\w-]+)'", s.split("<script>")[1]))      # noqa: E731
+    places = set(re.findall(r'data-draw="([\w-]+)"', page))
+    offer = {f"{k}-{part}" for k in ("rs", "nil") for part in ("window", "state", "result", "chart")} | {"position-select", "cohort-select"}   # names made in a loop
+    assert places <= drawn(page) | drawn(shared) | offer and drawn(page) <= places
+    ids = set(re.findall(r' id="([\w-]+)"', page))
+    assert set(re.findall(r'data-(?:go|open)="([\w-]+)"', page)) <= ids
+
+
+def test_the_football_page_keeps_its_caveats():
+    page = re.sub(r"<script>.*", "", (ROOT / "dashboard" / "football.html").read_text(), flags=re.S)
+    shown = re.sub(r"<details.*?</details>|<div class=\"pb-note\">.*?</div>", "", page, flags=re.S)        # what shows without a click
+    for words in ("Estimates, not what schools pay", "Market estimates, not what schools actually pay", "not contracts", "Could still enter (estimate)",
+                  "Likely range (80%)", "only program totals are shown"):
+        assert words in shown, words
+    for words in ("can't say which player will leave", "not yet signed as of December 22", "never combined", "model isn't tested for single players"):
+        assert words in page, words

@@ -85,7 +85,7 @@ body {
   --pb-line-hover: color-mix(in srgb, var(--color-fg) 22%, var(--pb-inner));
   display: grid; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); color: var(--color-fg);
 }
-.pb-source { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); border-top: 1px solid var(--color-border-line); padding-top: 12px; }
+.pb-source { overflow-wrap: anywhere; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); border-top: 1px solid var(--color-border-line); padding-top: 12px; }
 """
 
 SHIM = """

@@ -46,7 +46,7 @@
 .pb-tab:hover { color: var(--pb-accent); }
 .pb-tab[aria-selected="true"] { color: var(--pb-accent); border-bottom-color: var(--pb-accent); font-weight: 500; }
 .pb-tab:focus-visible, .pb-seg button:focus-visible, .pb-table th button:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 2px; border-radius: 4px; }
-.pb-page { display: grid; gap: var(--cds-gap-md); }
+.pb-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-md); }
 
 .pb-filters { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; }
 .pb-filters label { display: grid; gap: 6px; font-size: var(--cds-font-size-body); font-weight: 500; color: var(--color-fg); }
@@ -62,7 +62,7 @@
 .pb-seg button[aria-pressed="true"] { background: var(--pb-inner); color: var(--color-fg); font-weight: 500; box-shadow: 0 0 0 1px var(--color-border-line), var(--pb-shadow-xs); }
 
 .pb-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
-.pb-card { display: grid; gap: 12px; align-content: start; min-width: 0; background: var(--color-panel); border-radius: calc(var(--cds-radius) + 4px); padding: 16px 16px 12px; }
+.pb-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; min-width: 0; background: var(--color-panel); border-radius: calc(var(--cds-radius) + 4px); padding: 16px 16px 12px; }
 .pb-card h2 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: 500; line-height: 1.4; }
 .pb-card h3 { margin: 8px 0 0; font-size: var(--cds-font-size-body); font-weight: 500; }
 .pb-card p, .pb-foot { margin: 0; max-width: 72ch; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; letter-spacing: 0.01em; }
@@ -115,7 +115,7 @@
 .pb-table th button { all: unset; cursor: pointer; }
 .pb-table th button:hover { color: var(--color-fg); }
 .pb-table th[aria-sort="ascending"] button, .pb-table th[aria-sort="descending"] button { color: var(--color-fg); }
-.pb-steps { margin: 0; padding-left: 1.25rem; display: grid; gap: 6px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; max-width: 72ch; }
+.pb-steps { margin: 0; padding-left: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: 6px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; max-width: 72ch; }
 .pb-steps li::marker { color: var(--pb-accent); font-weight: 500; }
 [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
 [data-dash-source-state=empty] { color: transparent; }
@@ -521,7 +521,7 @@ function drawWindow(el, report) {
   const p = normalized(coh, dash.params());
   const row = coh.find((r) => r.id === keyOf(report, p, BASE[report]));
   el.dataset.where = 'id=' + encodeURIComponent(row ? row.id : '');
-  el.textContent = row ? row.window_label : '—';
+  el.textContent = row ? row.window_label.replace(' · ', ', ') + '.' : '—';
 }
 function drawState(el, report, prefix) {
   el.textContent = '';
@@ -547,7 +547,7 @@ function drawResult(el, report) {
     div.className = 'pb-row';
     const name = document.createElement('span');
     name.className = 'pb-row-name';
-    name.textContent = `${POP_LABEL[pop]} · ${row.n != null ? d3.format(',')(row.n) : row.n_text} athletes`;
+    name.textContent = `${POP_LABEL[pop]} (${row.n != null ? d3.format(',')(row.n) : row.n_text})`;
     const big = document.createElement('span');
     big.className = 'pb-row-pct';
     big.textContent = pct;
@@ -557,7 +557,7 @@ function drawResult(el, report) {
     big.append(est);
     const detail = document.createElement('span');
     detail.className = 'pb-row-detail';
-    detail.textContent = `${publishedText(publishedPoints(coh, report, p, pop, curve), amount)} · ${fmtUsd(amount)}`;
+    detail.textContent = publishedText(publishedPoints(coh, report, p, pop, curve), amount);
     div.append(name, big, detail);
     el.append(div);
   }
@@ -731,7 +731,7 @@ function drawMarket(el, report) {
   const cut = dash.params().cut || 'A4';
   const rows = coh ? POS_ORDER.map((pos) => coh.find((r) => r.report === report && r.sport === 'Football' && r.gender === 'men'
     && r.position === pos && r.cohort === cut && r.population === BASE[report])).filter(Boolean) : null;
-  drawRanges(el, rows, (r) => r.position, (r) => `${r.position} · ${CUT_LABEL[cut] || cut}`, 'Pay range by position');
+  drawRanges(el, rows, (r) => r.position, (r) => `${r.position}, ${CUT_LABEL[cut] || cut}`, 'Pay range by position');
 }
 // Bars of a share (0-1) per row, one bar per series.
 function drawShare(el, rows, labelOf, series, aria) {
@@ -929,6 +929,20 @@ function scatterLabels(svg, rows, xOf, yOf, text, W) {
     if (placed.some((b) => box.x1 < b.x2 + 4 && box.x2 > b.x1 - 4 && box.y1 < b.y2 && box.y2 > b.y1)) el.remove(); else placed.push(box);
   }
 }
+// long lists open short: the button marked data-all="name" shows every row
+const openLists = new Set();
+const listOpen = (name, total, cap) => {
+  const b = document.querySelector(`[data-all="${name}"]`);
+  if (b) { b.style.display = total > cap ? '' : 'none'; b.textContent = openLists.has(name) ? 'Show fewer' : `Show all ${d3.format(',')(total)}`; }
+  return total <= cap || openLists.has(name);
+};
+const capTable = (tb, name, cap) => {
+  const rows = [...tb.rows], open = listOpen(name, rows.length, cap);
+  rows.forEach((r, i) => { r.hidden = !open && i >= cap && !r.classList.contains('pb-row-on'); });
+  tb.closest('.pb-scroll').classList.toggle('pb-long', open && rows.length > 2 * cap);
+};
+document.querySelectorAll('[data-all]').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.all; if (!openLists.delete(k)) openLists.add(k); dash.setParams({}); }));
+const openProgram = (team) => { dash.setParams({ team }); showTab('program'); document.querySelector('.pb-tabs').scrollIntoView(); };
 dash.draw('rosters-scatter', (el) => {
   el.replaceChildren();
   const rows = confRows();
@@ -950,7 +964,7 @@ dash.draw('rosters-scatter', (el) => {
   svg.append('text').attr('class', 'pb-lab').attr('x', W - m).attr('y', H - 2).attr('text-anchor', 'end').text('market value');
   svg.append('text').attr('class', 'pb-lab').attr('x', ml + 4).attr('y', m + 10).text('on-field value');
   svg.append('line').attr('class', 'pb-ref').attr('x1', x(lo)).attr('y1', y(lo)).attr('x2', x(hi)).attr('y2', y(hi));
-  svg.append('text').attr('class', 'pb-lab').attr('x', x(hi) - 4).attr('y', y(hi) + 14).attr('text-anchor', 'end').text('break-even');
+  svg.append('text').attr('class', 'pb-lab').attr('x', x(lo + (hi - lo) * 0.3) - 8).attr('y', y(lo + (hi - lo) * 0.3)).attr('text-anchor', 'end').text('break-even');
   const color = (r) => dash.colors[r.surplus >= 0 ? 0 : 1];
   const sorted = [...rows].sort((a, b) => b.surplus - a.surplus);
   svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.value)).attr('cy', (r) => y(r.on_field_value))
@@ -964,7 +978,7 @@ dash.draw('rosters-scatter', (el) => {
       const [mx, my] = d3.pointer(ev);
       const [px, py, r] = pts[finder.find(mx, my)];
       if (Math.hypot(px - mx, py - my) > 28) { t.hidden = true; return; }
-      tipLines(t, `${r.team} · ${r.conference}`, [[color(r), `Surplus ${fmtSigned(r.surplus)} (${fmtSigned(r.surplus_low)} to ${fmtSigned(r.surplus_high)})`],
+      tipLines(t, `${r.team}, ${r.conference}`, [[color(r), `Surplus ${fmtSigned(r.surplus)} (${fmtSigned(r.surplus_low)} to ${fmtSigned(r.surplus_high)})`],
         [null, `Market value ${fmtM(r.value)}`], [null, `On-field value ${fmtM(r.on_field_value)}`], [null, r.call]]);
       place(el, t, px, py);
     })
@@ -974,7 +988,7 @@ dash.draw('rosters-range', (el) => {
   el.replaceChildren();
   const rows = confRows();
   if (!rows || !rows.length) return;
-  const sorted = [...rows].sort((a, b) => b.value - a.value);
+  const every = [...rows].sort((a, b) => b.value - a.value), sorted = listOpen('market', every.length, 15) ? every : every.slice(0, 15);
   const W = Math.max(260, el.clientWidth), rowH = 18, mt = 18, mb = 26;
   const H = mt + sorted.length * rowH + mb;
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
@@ -989,7 +1003,7 @@ dash.draw('rosters-range', (el) => {
   svg.append('g').attr('class', 'pb-axis').selectAll('text').data(xt).join('text')
     .attr('x', (d) => x(d)).attr('y', H - 8).attr('text-anchor', 'middle').text(fmtM);
   svg.append('line').attr('class', 'pb-ref').attr('x1', x(cap)).attr('x2', x(cap)).attr('y1', mt - 4).attr('y2', H - mb);
-  svg.append('text').attr('class', 'pb-lab').attr('x', x(cap)).attr('y', mt - 7).attr('text-anchor', 'middle').text(`cap ${fmtM(cap)}`);
+  svg.append('text').attr('class', 'pb-lab').attr('x', x(cap)).attr('y', mt - 7).attr('text-anchor', 'middle').text(`Cap ${fmtM(cap)}`);
   const t = tip(el);
   for (const r of sorted) {
     const cy = yb(r.id) + yb.bandwidth() / 2;
@@ -1001,7 +1015,7 @@ dash.draw('rosters-range', (el) => {
     svg.append('text').attr('class', 'pb-lab-strong').attr('x', W - mr + 10).attr('y', cy).attr('dy', '0.32em').text(fmtM(r.value));
     svg.append('rect').attr('x', 0).attr('y', yb(r.id) - 2).attr('width', W).attr('height', yb.bandwidth() + 4).attr('fill', 'transparent')
       .on('pointermove', (ev) => {
-        tipLines(t, `${r.team} · ${r.conference}`, [[null, `Market value ${fmtM(r.value)}`],
+        tipLines(t, `${r.team}, ${r.conference}`, [[null, `Market value ${fmtM(r.value)}`],
           [null, `80% range ${fmtM(r.low)} to ${fmtM(r.high)}`], [null, `${Math.round(100 * r.value / r.cap)}% of the cap`]]);
         place(el, t, x(r.value), d3.pointer(ev)[1]);
       })
@@ -1015,14 +1029,16 @@ dash.draw('rosters-surplus', (el) => {
   const rows = confRows();
   if (!rows || !rows.length) return;
   const sorted = [...rows].sort((a, b) => b.surplus - a.surplus);
+  // short: the ten highest and the ten lowest, with a line for the programs between them
+  const shown = listOpen('surplus', sorted.length, 20) ? sorted : [...sorted.slice(0, 10), null, ...sorted.slice(-10)];
   const W = Math.max(260, el.clientWidth), rowH = 18, mt = 6, mb = 26;
-  const H = mt + sorted.length * rowH + mb;
+  const H = mt + shown.length * rowH + mb;
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('role', 'img').attr('aria-label', 'Surplus by program, median and range across four ratings');
   const ml = measure(svg, sorted.map((r) => r.team)) + 12, mr = measure(svg, sorted.map((r) => fmtSigned(r.surplus))) + 14;
   const ext = Math.max(d3.max(sorted, (r) => Math.abs(r.surplus_low)), d3.max(sorted, (r) => Math.abs(r.surplus_high))) * 1.05;
   const x = d3.scaleLinear([-ext, ext], [ml, W - mr]);
-  const yb = d3.scaleBand(sorted.map((r) => r.id), [mt, mt + sorted.length * rowH]).padding(0.25);
+  const yb = d3.scaleBand(shown.map((r) => (r ? r.id : '')), [mt, mt + shown.length * rowH]).padding(0.25);
   const xt = x.ticks(W < 420 ? 3 : 5);
   svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'pb-gridline')
     .attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', mt).attr('y2', H - mb);
@@ -1030,7 +1046,8 @@ dash.draw('rosters-surplus', (el) => {
     .attr('x', (d) => x(d)).attr('y', H - 8).attr('text-anchor', 'middle').text((d) => (d === 0 ? '$0' : fmtSigned(d)));
   svg.append('line').attr('class', 'pb-axisline').attr('x1', x(0)).attr('x2', x(0)).attr('y1', mt).attr('y2', H - mb);
   const t = tip(el);
-  for (const r of sorted) {
+  for (const r of shown) {
+    if (!r) { svg.append('text').attr('class', 'pb-lab').attr('x', ml - 12).attr('y', yb('') + yb.bandwidth() / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text(`${sorted.length - 20} between`); continue; }
     const cy = yb(r.id) + yb.bandwidth() / 2, c = CALL_COLOR(r);
     svg.append('text').attr('class', 'pb-lab').attr('x', ml - 12).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(r.team);
     svg.append('line').attr('x1', x(r.surplus_low)).attr('x2', x(r.surplus_high)).attr('y1', cy).attr('y2', cy)
@@ -1040,8 +1057,8 @@ dash.draw('rosters-surplus', (el) => {
     svg.append('text').attr('class', 'pb-lab-strong').attr('x', W - mr + 10).attr('y', cy).attr('dy', '0.32em').text(fmtSigned(r.surplus));
     svg.append('rect').attr('x', 0).attr('y', yb(r.id) - 2).attr('width', W).attr('height', yb.bandwidth() + 4).attr('fill', 'transparent')
       .on('pointermove', (ev) => {
-        tipLines(t, `${r.team} · ${r.conference}`, [[c, `Surplus ${fmtSigned(r.surplus)}, median of four ratings`],
-          [null, `SP+ ${fmtSigned(r.sp)} · FPI ${fmtSigned(r.fpi)}`], [null, `SRS ${fmtSigned(r.srs)} · Elo ${fmtSigned(r.elo)}`], [null, r.call]]);
+        tipLines(t, `${r.team}, ${r.conference}`, [[c, `Surplus ${fmtSigned(r.surplus)}, median of four ratings`],
+          [null, `SP+ ${fmtSigned(r.sp)}`], [null, `ESPN FPI ${fmtSigned(r.fpi)}`], [null, `SRS ${fmtSigned(r.srs)}`], [null, `Elo ${fmtSigned(r.elo)}`]]);
         place(el, t, x(r.surplus), d3.pointer(ev)[1]);
       })
       .on('pointerleave', () => { t.hidden = true; });
@@ -1054,12 +1071,15 @@ dash.draw('rosters-rows', (tb) => {
   for (const r of [...rows].sort((a, b) => b.surplus - a.surplus)) {
     const tr = document.createElement('tr');
     tr.dataset.key = r.id;
-    [r.team, r.conference, fmtM(r.value), fmtM(r.on_field_value), fmtSigned(r.surplus), `${fmtSigned(r.surplus_low)} to ${fmtSigned(r.surplus_high)}`,
-      fmtSigned(r.sp), fmtSigned(r.fpi), fmtSigned(r.srs), fmtSigned(r.elo), r.call].forEach((c, i) => {
-      const td = document.createElement('td'); if (i >= 2 && i <= 9) td.className = 'num'; td.textContent = c; tr.append(td);
+    [r.team, fmtSigned(r.surplus), fmtSigned(r.sp), fmtSigned(r.fpi), fmtSigned(r.srs), fmtSigned(r.elo), fmtM(r.value), fmtM(r.on_field_value),
+      r.call.startsWith('Depends') ? 'Yes' : '', r.conference].forEach((c, i) => {
+      const td = document.createElement('td'); if (i >= 1 && i <= 7) td.className = 'num'; td.textContent = c; tr.append(td);
     });
+    tr.style.cursor = 'pointer';
+    tr.addEventListener('click', () => openProgram(r.team));
     tb.append(tr);
   }
+  capTable(tb, 'rosters', 15);
 });
 document.querySelectorAll('.pb-conf').forEach((b) => b.addEventListener('click', () => dash.setParams({ conf: b.dataset.conf })));
 
@@ -1346,7 +1366,7 @@ const bbRows = (report) => {
   return coh ? CONF_ORDER.map((c) => coh.find((r) => r.report === report && r.sport === 'Basketball' && r.gender === bbGender()
     && r.cohort === c && r.population === BASE[report])).filter(Boolean) : null;
 };
-const bbHead = (r) => `${r.cohort} · ${GENDER_LABEL[r.gender] || r.gender} basketball`;
+const bbHead = (r) => `${r.cohort}, ${GENDER_LABEL[r.gender] || r.gender} basketball`;
 dash.draw('bb-rs', (el) => drawRanges(el, bbRows('revenue_share'), (r) => r.cohort, bbHead, 'Revenue share by conference'));
 dash.draw('bb-nil', (el) => drawRanges(el, bbRows('nil_go'), (r) => r.cohort, bbHead, 'NIL Go by conference'));
 dash.draw('bb-paid', (el) => {
@@ -1354,7 +1374,7 @@ dash.draw('bb-paid', (el) => {
   const rows = d ? CONF_ORDER.map((c) => d.find((r) => r.gender === bbGender() && r.cohort === c)).filter(Boolean) : null;
   drawShare(el, rows, (r) => r.cohort, [{ name: 'Paid', color: dash.colors[0], get: (r) => r }], 'Share of the basketball roster paid, by conference');
 });
-const bbWindow = (report) => (el) => { const r = (bbRows(report) || [])[0]; el.textContent = r && r.window_label ? r.window_label + '.' : '—'; };
+const bbWindow = (report) => (el) => { const r = (bbRows(report) || [])[0]; el.textContent = r && r.window_label ? r.window_label.replace(' · ', ', ') + '.' : '—'; };
 dash.draw('bb-rs-window', bbWindow('revenue_share'));
 dash.draw('bb-nil-window', bbWindow('nil_go'));
 

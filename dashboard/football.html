@@ -5,13 +5,11 @@
 .pb-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; font-size: var(--cds-font-size-body); }
 .pb-kv dt { color: var(--color-fg-muted); }
 .pb-kv dd { margin: 0; color: var(--color-fg); }
-.pb-h2 { margin: 8px 0 0; font-size: var(--cds-font-size-heading); font-weight: 500; }
 .pb-select-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; }
 .pb-select-row label { display: grid; gap: 6px; font-size: var(--cds-font-size-body); font-weight: 500; }
 .pb-select-row select { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--pb-inner); border: 1px solid var(--color-border-line); border-radius: calc(var(--cds-radius) - 2px); box-shadow: var(--pb-shadow-xs); height: 36px; padding: 0 10px; max-width: 100%; }
 .pb-select-row select:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 1px; }
 .pb-lede { margin: 0; max-width: 72ch; font-size: var(--cds-font-size-body); line-height: 1.55; color: var(--color-fg); }
-.pb-finds-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 .rk-table td:first-child { white-space: normal; }
 .ld-sw-range { border-radius: 0; width: 12px; height: 2px; background: var(--color-fg); }
 .ld-sw-mid { border-radius: 0; width: 2px; height: 12px; background: var(--color-fg-muted); }
@@ -22,12 +20,70 @@
 .pt-sw-none { background: var(--cds-chart-grid); }
 .pt-line { min-width: 17rem; white-space: normal !important; font-weight: 400 !important; color: var(--color-fg-muted) !important; }
 .pb-table tbody tr.pb-row-on td { background: var(--pb-hover); font-weight: 500; color: var(--color-fg); }
+/* one line under the title, then a quiet row of dates and links */
+.pb-head { position: relative; }
+.pb-head .pb-take, .pb-card p, .pb-foot, .pb-lede, .pb-steps-plain { max-width: none; }
+.pb-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.pb-head .pb-site-nav { position: absolute; top: 8px; right: 0; }
+/* a white panel already stands out on the card, so tables carry row lines and no outline */
+.pb-scroll { max-height: none; box-shadow: none; }
+.pb-scroll.pb-long { max-height: 80vh; }
+.pb-result { box-shadow: none; }
+.pb-table th { background: var(--pb-inner); }
+.pb-pick tbody td:first-child { color: var(--pb-accent); }
+/* the numbers a view opens on: one panel, no boxes inside it */
+.pb-stats { display: grid; gap: 16px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); background: var(--color-panel); border-radius: calc(var(--cds-radius) + 4px); padding: 16px; }
+.pb-stat { display: grid; gap: 2px; align-content: start; min-width: 0; }
+.pb-stat p { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.45; }
+.pb-stat .pb-find-v { margin-block: 2px 4px; }
+/* explanations wait behind the i beside a heading */
+.pb-h { position: relative; display: flex; align-items: center; gap: 4px; }
+.pb-i { all: unset; position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; color: var(--color-fg-muted); cursor: pointer; }
+.pb-i::before { content: ""; width: 15px; height: 15px; background: currentColor; -webkit-mask: var(--pb-icon-i) center / contain no-repeat; mask: var(--pb-icon-i) center / contain no-repeat;
+  --pb-icon-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.6'/%3E%3Cpath d='M8 7.4v3.6M8 5v.1'/%3E%3C/svg%3E"); }
+.pb-i::after { content: ""; position: absolute; inset: -8px; }
+.pb-i:hover, .pb-i[aria-expanded="true"] { color: var(--color-fg); }
+.pb-i:focus-visible, .ov-row:focus-visible, .pb summary:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 2px; border-radius: 6px; }
+.pb-note { display: none; position: absolute; top: 100%; left: 0; z-index: 5; gap: 8px; box-sizing: border-box; max-width: min(100%, 34rem); padding: 12px 14px; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: calc(var(--cds-radius) - 4px); box-shadow: var(--cds-shadow-popover); }
+.pb-i[aria-expanded="true"] + .pb-note { display: grid; }
+.pb .pb-note p { color: var(--color-fg); }
+/* tables and long notes that open on request */
+.pb summary { width: fit-content; color: var(--pb-accent); font-size: var(--cds-font-size-caption); font-weight: 500; cursor: pointer; }
+.pb-more[open] > summary { margin-bottom: 8px; }
+.pb-more p { margin: 8px 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; }
+.md-card { gap: 0; }
+.md-card details { padding-block: 12px; border-top: 1px solid var(--color-border-line); }
+.md-card h2 + details { border-top: 0; }
+.md-card summary { width: auto; color: var(--color-fg); font-size: var(--cds-font-size-body); }
+.md-card details[open] > summary { margin-bottom: 8px; }
+.md-card details > p { font-size: var(--cds-font-size-body); }
+.md-card details > * + p { margin-top: 12px; }
+.pg-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); }
+/* overview: the chart leads, four facts beside it */
+.ov-grid { display: grid; gap: var(--cds-gap-md) 32px; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+.ov-rows { display: grid; }
+.ov-row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 16px; column-gap: 12px; align-content: center; padding: 14px 0; cursor: pointer; }
+.ov-row + .ov-row { border-top: 1px solid var(--color-border-line); }
+.ov-row::after { content: ""; grid-column: 2; grid-row: 1 / span 3; align-self: center; width: 16px; height: 16px; background: var(--color-fg-muted); -webkit-mask: var(--pb-icon-go) center / contain no-repeat; mask: var(--pb-icon-go) center / contain no-repeat;
+  --pb-icon-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5'/%3E%3C/svg%3E"); }
+.ov-row:hover::after { background: var(--pb-accent); }
+.ov-row > span { grid-column: 1; }
+.ov-k { font-size: var(--cds-font-size-body); }
+.ov-v { font-size: var(--cds-font-size-title); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.ov-d { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.45; }
+.ov-name { fill: var(--color-fg); font-size: var(--cds-font-size-body); font-weight: 500; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .ov-grid { grid-template-columns: minmax(0, 1fr); } .ov-name { font-size: 13px; } }
 </style>
 
 <div class="pb">
   <header class="pb-head">
     <h1 class="pb-title">Football roster market</h1>
-    <p class="pb-take">What A4 football players are paid, what each roster would cost at those rates, and what it delivers on the field. Pay comes from the College Sports Commission's release first seen <b data-draw="latest" data-source="summary" data-field="first_seen">—</b>. Rosters, production and final scores come from CollegeFootballData through week <b data-draw="fb-week" data-source="totals" data-field="through_week" data-row="0">—</b> (last game <b data-draw="fb-last" data-source="totals" data-field="last_game" data-row="0">—</b>), and on-field value from four published ratings: SP+, ESPN FPI, SRS and Elo. How far each number can be trusted is in the <a class="pb-link" href="https://claude.ai/artifact/Qw7RPvegvpVaXS3P9shGEq" target="_blank" rel="noopener">model review</a>.</p>
+    <p class="pb-take">What power-conference (A4) football players are paid, what each roster would cost at those rates, and what it returns on the field.</p>
+    <p class="pb-meta">
+      <span>Pay data: <span data-draw="latest" data-source="summary" data-field="first_seen">—</span></span>
+      <span>Games through <span data-draw="fb-last" data-source="totals" data-field="last_game" data-row="0">—</span></span>
+      <a class="pb-link" href="https://claude.ai/artifact/Qw7RPvegvpVaXS3P9shGEq" target="_blank" rel="noopener">How reliable each number is</a>
+    </p>
   </header>
 
   <nav class="pb-tabs" role="tablist" aria-label="Views">
@@ -46,44 +102,34 @@
   </nav>
 
   <section class="pb-page" id="overview">
-    <p class="pb-foot">Six things to know about the A4 football market this season. Every number is worked out from the data, so it updates with each CSC release and each week of games.</p>
-    <div class="pb-finds">
-      <article class="pb-find">
-        <span class="pb-find-k">Who gets paid</span>
-        <span class="pb-find-v" data-draw="f-paid-a4" data-source="paid_share" data-field="share" data-where="key=A4|All positions">—</span>
-        <p>of A4 football players were paid revenue share in calendar 2026, <b data-draw="f-paid-a4-paid" data-source="paid_share" data-field="paid" data-where="key=A4|All positions">—</b> of <b data-draw="f-paid-a4-rostered" data-source="paid_share" data-field="rostered" data-where="key=A4|All positions">—</b>. In the rest of FBS it was <b data-draw="f-paid-non" data-source="paid_share" data-field="share" data-where="key=Non-A4 FBS|All positions">—</b>, and in FCS <b data-draw="f-paid-fcs" data-source="paid_share" data-field="share" data-where="key=Non-A4 FCS|All positions">—</b>. The position paid most often is <b data-draw="f-top-label" data-source="top_paid" data-field="label" data-row="0">—</b>: <b data-draw="f-top-a4" data-source="top_paid" data-field="a4_share" data-row="0">—</b> of them.</p>
-        <button class="pb-go" data-go="market">Position market</button>
+    <div class="ov-grid">
+      <article class="pb-card">
+        <h2>What each roster returned against its cost</h2>
+        <p>On-field value minus market value, one bar per A4 program. Estimates, not what schools pay. The four team ratings agree on the direction for <b data-draw="f-calls-agree" data-source="call_counts" data-field="agree" data-row="0">—</b> of <b data-draw="f-calls-all" data-source="call_counts" data-field="programs" data-row="0">—</b>.</p>
+        <div class="pb-chart" data-draw="ov-chart" data-source="rosters"></div>
       </article>
-      <article class="pb-find">
-        <span class="pb-find-k">What every A4 program pays at least</span>
-        <span class="pb-find-v" data-draw="f-floor" data-source="totals" data-field="floor_per_program" data-row="0">—</span>
-        <p>is the least A4 football revenue share per program in 2026, with no model: each paid player earns at least the published percentile below him. That is <b data-draw="f-floor-share" data-source="totals" data-field="floor_cap_share" data-row="0">—</b> of a <b data-draw="f-cap" data-source="totals" data-field="cap" data-row="0">—</b> cap shared by every sport.</p>
-        <button class="pb-go" data-go="method">Method</button>
-      </article>
-      <article class="pb-find">
-        <span class="pb-find-k">The top of the quarterback market</span>
-        <span class="pb-find-v" data-draw="f-qb-p99" data-source="totals" data-field="qb_p99_calibrated" data-row="0">—</span>
-        <p>is about where the 99th percentile of A4 quarterback revenue share sits. The CSC's table stops at the 90th, <b data-draw="f-qb-p90" data-source="totals" data-field="qb_p90" data-row="0">—</b>. Past it, this is <span data-draw="f-qb-how" data-source="totals" data-field="tail_basis" data-row="0">—</span>, which puts football at <b data-draw="f-qb-share" data-source="totals" data-field="football_share" data-row="0">—</b> of the cap. A lognormal tail with no constraint would have said <b data-draw="f-qb-fit" data-source="totals" data-field="qb_p99_fitted" data-row="0">—</b>.</p>
-        <button class="pb-go" data-go="offer">Offer check</button>
-      </article>
-      <article class="pb-find">
-        <span class="pb-find-k">Best value roster</span>
-        <span class="pb-find-v" data-draw="f-sur-top-v" data-source="surplus_ends" data-field="surplus" data-where="end=top">—</span>
-        <p>of on-field value over its market price for <b data-draw="f-sur-top" data-source="surplus_ends" data-field="team" data-where="end=top">—</b>, the median across SP+, ESPN FPI, SRS and Elo. <b data-draw="f-sur-bot" data-source="surplus_ends" data-field="team" data-where="end=bottom">—</b> has the least, <b data-draw="f-sur-bot-v" data-source="surplus_ends" data-field="surplus" data-where="end=bottom">—</b>.</p>
-        <button class="pb-go" data-go="rosters">Rosters</button>
-      </article>
-      <article class="pb-find">
-        <span class="pb-find-k">Calls that hold under every rating</span>
-        <span class="pb-find-v" data-draw="f-calls-agree" data-source="call_counts" data-field="agree" data-row="0">—</span>
-        <p>of <b data-draw="f-calls-all" data-source="call_counts" data-field="programs" data-row="0">—</b> A4 programs keep the same sign under all four ratings: <b data-draw="f-calls-up" data-source="call_counts" data-field="surplus" data-row="0">—</b> in surplus and <b data-draw="f-calls-down" data-source="call_counts" data-field="deficit" data-row="0">—</b> in deficit. The rest depend on which rating you trust.</p>
-        <button class="pb-go" data-go="rosters">Rosters</button>
-      </article>
-      <article class="pb-find">
-        <span class="pb-find-k">Where projections and results part ways</span>
-        <span class="pb-find-v" data-draw="f-gap-pts" data-source="expect_gap" data-field="gap" data-where="end=over">—</span>
-        <p>rating points: how far pre-game projections for <b data-draw="f-gap-team" data-source="expect_gap" data-field="team" data-where="end=over">—</b> ran ahead of how it has played. <b data-draw="f-gap-low-team" data-source="expect_gap" data-field="team" data-where="end=under">—</b> has outplayed its projections the most, <b data-draw="f-gap-low-pts" data-source="expect_gap" data-field="gap" data-where="end=under">—</b>.</p>
-        <button class="pb-go" data-go="expectations">Expectations</button>
-      </article>
+      <div class="ov-rows">
+        <button class="ov-row" data-go="market">
+          <span class="ov-k">A4 players paid revenue share</span>
+          <span class="ov-v" data-draw="f-paid-a4" data-source="paid_share" data-field="share" data-where="key=A4|All positions">—</span>
+          <span class="ov-d"><span data-draw="f-paid-non" data-source="paid_share" data-field="share" data-where="key=Non-A4 FBS|All positions">—</span> in the rest of FBS, <span data-draw="f-paid-fcs" data-source="paid_share" data-field="share" data-where="key=Non-A4 FCS|All positions">—</span> in FCS</span>
+        </button>
+        <button class="ov-row" data-go="method" data-open="md-floor">
+          <span class="ov-k">Least an average A4 program pays for football</span>
+          <span class="ov-v" data-draw="f-floor" data-source="totals" data-field="floor_per_program" data-row="0">—</span>
+          <span class="ov-d"><span data-draw="f-floor-share" data-source="totals" data-field="floor_cap_share" data-row="0">—</span> of the <span data-draw="f-cap" data-source="totals" data-field="cap" data-row="0">—</span> cap all sports share</span>
+        </button>
+        <button class="ov-row" data-go="offer">
+          <span class="ov-k">Top 1% of A4 quarterbacks (estimate)</span>
+          <span class="ov-v" data-draw="f-qb-p99" data-source="totals" data-field="qb_p99_calibrated" data-row="0">—</span>
+          <span class="ov-d">Published pay stops at the top 10%, <span data-draw="f-qb-p90" data-source="totals" data-field="qb_p90" data-row="0">—</span></span>
+        </button>
+        <button class="ov-row" data-go="expectations">
+          <span class="ov-k">Furthest below projections</span>
+          <span class="ov-v" data-draw="f-gap-team" data-source="expect_gap" data-field="team" data-where="end=over">—</span>
+          <span class="ov-d"><span data-draw="f-gap-pts" data-source="expect_gap" data-field="gap" data-where="end=over">—</span>. Furthest above: <span data-draw="f-gap-low-team" data-source="expect_gap" data-field="team" data-where="end=under">—</span>, <span data-draw="f-gap-low-pts" data-source="expect_gap" data-field="gap" data-where="end=under">—</span></span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -91,115 +137,105 @@
     <div class="pb-select-row">
       <label>Program <select id="pb-team" data-draw="mv-team-select" data-source="season_games"></select></label>
     </div>
-    <p class="pb-lede" data-draw="pg-lede" data-source="program_records">—</p>
-    <div class="pb-finds pb-finds-4" data-draw="pg-tiles" data-source="program_records"></div>
-    <div class="pb-grid">
+    <div class="pb-stats" data-draw="pg-tiles" data-source="program_records"></div>
+    <div class="pb-grid pg-grid">
       <article class="pb-card">
-        <h2>Where the money goes and what it returns</h2>
-        <p>Each position group's market value (what its players would cost in revenue share at A4 rates) against its on-field value (its share of the team's rating, priced the same way, median of the four ratings).</p>
+        <div class="pb-h"><h2>Cost and return by position</h2><button class="pb-i" aria-label="About cost and return by position" aria-expanded="false"></button><div class="pb-note">
+          <p>Market value is what the group would cost in revenue share at A4 rates. On-field value is its share of the team's rating, priced the same way: the dot is the median of four ratings and the band their range.</p>
+          <p>Wide receivers and defensive backs can't be valued. In repeated fits the ratings often give them no value at all, so theirs is unknown, not zero.</p></div></div>
         <div class="pb-legend">
           <span><i class="pb-sw pb-sw-ring"></i>Market value</span>
           <span><i class="pb-sw" data-color="0"></i>On-field value, above cost</span>
           <span><i class="pb-sw" data-color="1"></i>On-field value, below cost</span>
-          <span><i class="pb-sw pb-sw-dash"></i>Can't be valued</span>
         </div>
         <div class="pb-chart" data-draw="pg-groups" data-source="roster_groups"></div>
-        <p>The model review can't value wide receivers or defensive backs: resampled fits often give them no rating value at all, so their on-field value is unknown, not zero. Specialists and players without a listed position are in the table below, as one group.</p>
+        <details class="pb-more"><summary>Show table</summary>
+          <div class="pb-scroll">
+            <table class="pb-table pt-tight" data-source="roster_groups" data-row-key="id">
+              <thead><tr>
+                <th data-field="group">Group</th><th class="num" data-field="players">Players</th>
+                <th class="num" data-field="market">Market value</th><th class="num" data-field="on_field">On-field value</th>
+                <th class="num" data-field="on_field_low">Range</th><th class="num" data-field="surplus">Surplus</th>
+                <th class="num" data-field="surplus">Conference median</th>
+              </tr></thead>
+              <tbody data-draw="pg-group-rows"></tbody>
+            </table>
+          </div>
+        </details>
       </article>
       <article class="pb-card">
-        <h2>The season so far</h2>
-        <p>Every game with a pre-game projection: the projected margin (SP+ and BCF Toys FEI, averaged) and the final margin, from this program's side.</p>
+        <div class="pb-h"><h2>Projected and final margins</h2><button class="pb-i" aria-label="About projected and final margins" aria-expanded="false"></button><div class="pb-note">
+          <p>Each game's projected margin, the average of SP+ and BCF Toys FEI before kickoff, and the final margin. Above zero, this program was favored or won.</p></div></div>
         <div class="pb-legend">
           <span><i class="pb-sw" data-color="0"></i>Final margin</span>
           <span><i class="pb-sw" data-color="3"></i>Projected margin</span>
         </div>
         <div class="pb-chart" data-draw="mv-team-chart" data-source="season_games"></div>
-        <div class="pb-scroll">
-          <table class="pb-table" data-source="season_games" data-row-key="id">
-            <thead><tr>
-              <th data-field="week">Week</th><th data-field="home">Opponent</th>
-              <th class="num" data-field="projected">Projected</th><th class="num" data-field="final">Final</th><th class="num" data-field="final">Beat projection by</th>
-            </tr></thead>
-            <tbody data-draw="mv-team-rows"></tbody>
-          </table>
-        </div>
+        <details class="pb-more"><summary>Show table</summary>
+          <div class="pb-scroll">
+            <table class="pb-table pt-tight" data-source="season_games" data-row-key="id">
+              <thead><tr>
+                <th data-field="week">Week</th><th data-field="home">Opponent</th>
+                <th class="num" data-field="projected">Projected</th><th class="num" data-field="final">Final</th><th class="num" data-field="final">Difference</th>
+              </tr></thead>
+              <tbody data-draw="mv-team-rows"></tbody>
+            </table>
+          </div>
+        </details>
       </article>
-    </div>
-    <div class="pb-grid">
       <article class="pb-card">
-        <h2>Seasons left on this roster</h2>
-        <p>This year's market value, split by how many seasons of eligibility the players have left after <b data-draw="ld-season" data-source="ladder_summary" data-field="season">—</b>.</p>
+        <div class="pb-h"><h2>Seasons left on this roster</h2><button class="pb-i" aria-label="About seasons left" aria-expanded="false"></button><div class="pb-note">
+          <p>This year's market value, split by the seasons of eligibility players have left after <span data-draw="ld-season" data-source="ladder_summary" data-field="season">—</span>. It includes players now in the portal.</p>
+          <p data-draw="ld-a4" data-source="ladder_summary">—</p></div></div>
         <div class="pb-legend">
           <span><i class="pb-sw" data-color="0"></i>This program</span>
-          <span><i class="pb-sw ld-sw-range"></i>Middle 80% of estimates</span>
+          <span><i class="pb-sw ld-sw-range"></i>Likely range (80%)</span>
           <span><i class="pb-sw ld-sw-mid"></i>A4 median</span>
         </div>
         <div class="pb-chart" data-draw="ld-chart" data-source="ladder_steps"></div>
         <p data-draw="ld-note" data-source="ladder_programs">—</p>
+        <details class="pb-more"><summary>Show table</summary>
+          <div class="pb-scroll">
+            <table class="pb-table pt-tight" data-source="ladder_steps" data-row-key="id">
+              <thead><tr>
+                <th data-field="step">Seasons left</th><th class="num" data-field="players">Players</th><th class="num" data-field="transfers">Transfers</th>
+                <th class="num" data-field="share">Market value</th><th class="num" data-field="share">Share</th><th class="num" data-field="share">A4 median</th>
+              </tr></thead>
+              <tbody data-draw="ld-rows"></tbody>
+            </table>
+          </div>
+        </details>
       </article>
       <article class="pb-card">
-        <h2>Who is on each step</h2>
-        <p>Everyone on the roster this season, including players now in the portal. A transfer arrived from another college program.</p>
-        <div class="pb-scroll">
-          <table class="pb-table pt-tight" data-source="ladder_steps" data-row-key="id">
-            <thead><tr>
-              <th data-field="step">Seasons left</th><th class="num" data-field="players">Players</th><th class="num" data-field="transfers">Transfers</th>
-              <th class="num" data-field="share">Market value</th><th class="num" data-field="share">Share</th><th class="num" data-field="share">A4 median</th>
-            </tr></thead>
-            <tbody data-draw="ld-rows"></tbody>
-          </table>
-        </div>
-        <p data-draw="ld-a4" data-source="ladder_summary">—</p>
-      </article>
-    </div>
-    <div class="pb-grid">
-      <article class="pb-card">
-        <h2>Who could still leave</h2>
-        <p>Share of the value of everyone eligible to return in <b data-draw="rk-cycle" data-source="risk_summary" data-field="cycle">—</b>, priced on this season's production.</p>
+        <div class="pb-h"><h2>Who could still leave</h2><button class="pb-i" aria-label="About who could still leave" aria-expanded="false"></button><div class="pb-note">
+          <p>Share of the value of everyone eligible to return in <span data-draw="rk-cycle" data-source="risk_summary" data-field="cycle">—</span>, priced on this season's production. It covers the transfer portal, not the draft, and can't say which player will leave.</p></div></div>
         <div class="pb-legend">
           <span><i class="pb-sw" data-color="3"></i>In the portal now</span>
           <span><i class="pb-sw" data-color="0"></i>Could still enter (estimate)</span>
-          <span><i class="pb-sw ld-sw-range"></i>Middle 80% of outcomes</span>
+          <span><i class="pb-sw ld-sw-range"></i>Likely range (80%)</span>
         </div>
         <div class="pb-chart" data-draw="rk-chart" data-source="risk_programs"></div>
         <p data-draw="rk-note" data-source="risk_programs">—</p>
-      </article>
-      <article class="pb-card">
-        <h2>What moves the estimate</h2>
-        <p>The model's estimate before anyone had left. The chart swaps part of it for who has actually entered.</p>
-        <div class="pb-scroll">
-          <table class="pb-table pt-tight rk-table" data-source="risk_programs" data-row-key="id">
-            <thead><tr><th data-field="full_share">Driver</th><th class="num" data-field="full_share">Share of value</th></tr></thead>
-            <tbody data-draw="rk-rows"></tbody>
-          </table>
-        </div>
-        <p data-draw="rk-test" data-source="risk_summary">—</p>
+        <details class="pb-more"><summary>Show what moves the estimate</summary>
+          <div class="pb-scroll">
+            <table class="pb-table pt-tight rk-table" data-source="risk_programs" data-row-key="id">
+              <thead><tr><th data-field="full_share">Before anyone had left</th><th class="num" data-field="full_share">Share of value</th></tr></thead>
+              <tbody data-draw="rk-rows"></tbody>
+            </table>
+          </div>
+          <p data-draw="rk-test" data-source="risk_summary">—</p>
+        </details>
       </article>
     </div>
     <article class="pb-card">
-      <h2>Position groups</h2>
-      <p>The same numbers as the chart, with the range across the four ratings and the conference median for each group.</p>
+      <div class="pb-h"><h2 data-draw="pg-conf" data-source="program_records">—</h2><button class="pb-i" aria-label="About the conference table" aria-expanded="false"></button><div class="pb-note">
+        <p>Sorted by surplus. Expected wins add up each game's chance of winning from its pre-game projection. Record and expected wins count only games with a projection. Played at is the median of the four ratings, in points on SP+'s scale.</p></div></div>
       <div class="pb-scroll">
-        <table class="pb-table" data-source="roster_groups" data-row-key="id">
+        <table class="pb-table pb-pick" data-source="program_records" data-row-key="id">
           <thead><tr>
-            <th data-field="group">Group</th><th class="num" data-field="players">Players</th>
-            <th class="num" data-field="market">Market value</th><th class="num" data-field="on_field">On-field value</th>
-            <th class="num" data-field="on_field_low">Range</th><th class="num" data-field="surplus">Surplus</th>
-            <th class="num" data-field="surplus">Conference median surplus</th>
-          </tr></thead>
-          <tbody data-draw="pg-group-rows"></tbody>
-        </table>
-      </div>
-    </article>
-    <article class="pb-card">
-      <h2>Against the conference</h2>
-      <p>Every program in the conference, sorted by surplus. Expected wins add up each game's chance of winning from its pre-game projection; record and expected wins count only games with a pre-game projection.</p>
-      <div class="pb-scroll">
-        <table class="pb-table" data-source="program_records" data-row-key="id">
-          <thead><tr>
-            <th data-field="team">Program</th><th class="num" data-field="wins">Record</th><th class="num" data-field="expected_wins">Expected wins</th>
-            <th class="num" data-field="perf_rating">Played at</th><th class="num" data-field="value">Market value</th>
-            <th class="num" data-field="on_field_value">On-field value</th><th class="num" data-field="surplus">Surplus</th><th data-field="call">Call</th>
+            <th data-field="team">Program</th><th class="num" data-field="surplus">Surplus</th><th class="num" data-field="value">Market value</th>
+            <th class="num" data-field="on_field_value">On-field value</th><th class="num" data-field="wins">Record</th><th class="num" data-field="expected_wins">Expected wins</th>
+            <th class="num" data-field="perf_rating">Played at</th><th data-field="call">Ratings disagree</th>
           </tr></thead>
           <tbody data-draw="pg-peers"></tbody>
         </table>
@@ -208,12 +244,12 @@
   </section>
 
   <section class="pb-page" id="portal" hidden>
-    <p class="pb-lede" data-draw="pt-lede" data-source="portal_groups">—</p>
-    <div class="pb-finds pb-finds-4" data-draw="pt-tiles" data-source="portal_groups"></div>
+    <div class="pb-stats" data-draw="pt-tiles" data-source="portal_groups"></div>
     <!-- private:portal -->
     <article class="pb-card">
-      <h2>Players in the portal</h2>
-      <p>Production is a percentile within the position, among FBS players with statistics this season: usage and expected points added on offense; tackles, sacks, tackles for loss, passes defended and interceptions on defense. It is not adjusted for opponents, so a 95th percentile in Conference USA and one in the SEC are not equal. Offensive linemen and specialists have no such statistics.</p>
+      <div class="pb-h"><h2>Players in the portal</h2><button class="pb-i" aria-label="About the player list" aria-expanded="false"></button><div class="pb-note">
+        <p>Production is a percentile within the position, among FBS players with statistics this season: usage and expected points added on offense; tackles, sacks, tackles for loss, passes defended and interceptions on defense. It isn't adjusted for opponents, so a 95th percentile in Conference USA and one in the SEC are not equal. Offensive linemen and specialists have no such statistics.</p>
+        <p>No pay estimate is shown for any player: the figures hold up for whole programs, not for one player.</p></div></div>
       <div class="pb-filters">
         <label>Position <select id="pt-group" data-draw="pt-group-select" data-source="portal"></select></label>
         <label>Leaving <select id="pt-origin" data-draw="pt-origin-select" data-source="portal"></select></label>
@@ -227,12 +263,12 @@
       <div class="pb-scroll">
         <table class="pb-table" data-source="portal" data-row-key="id">
           <thead><tr>
-            <th data-field="name"><button data-pt-sort="name">Player</button></th><th data-field="position">Pos.</th>
+            <th data-field="name"><button data-pt-sort="name">Player</button></th><th data-field="position">Position</th>
             <th data-field="origin"><button data-pt-sort="origin">Leaving</button></th>
             <th class="num" data-field="production" aria-sort="descending"><button data-pt-sort="production">Production</button></th>
             <th data-field="line">This season</th>
             <th class="num" data-field="stars"><button data-pt-sort="stars">Stars</button></th>
-            <th class="num" data-field="class"><button data-pt-sort="class">HS class</button></th>
+            <th class="num" data-field="class"><button data-pt-sort="class">High school class</button></th>
             <th data-field="moved_before">Moved before</th>
             <th data-field="reported"><button data-pt-sort="reported">Reported</button></th><th data-field="destination">Going to</th>
           </tr></thead>
@@ -240,28 +276,27 @@
         </table>
       </div>
       <p class="pt-more"><span data-draw="pt-count" data-source="portal">—</span> <button class="pb-go" id="pt-more" data-draw="pt-more" data-source="portal">Show more</button></p>
-      <p>No pay estimate is shown for any player. The model review found the pay figures hold up for whole programs, not for one player, and no contracts are public to check them against. What each position pays is below.</p>
     </article>
     <!-- /private -->
     <div class="pb-grid">
       <article class="pb-card">
-        <h2>Does production travel?</h2>
-        <p>Of last season's top-third producers still in FBS, the share who were top third again this season: those who stayed put against those who moved up to an A4 program. A player with no statistics this season counts as no.</p>
+        <div class="pb-h"><h2>Production after a transfer</h2><button class="pb-i" aria-label="About production after a transfer" aria-expanded="false"></button><div class="pb-note">
+          <p>Of last season's top-third producers still in FBS, the share who were top third again this season. A player with no statistics this season counts as no. The band around each blue dot is its 80% range. Groups are small, so read the pattern, not one position's exact figure.</p></div></div>
+        <p>Share of top producers who repeated.</p>
         <div class="pb-legend">
-          <span><i class="pb-sw pb-sw-ring"></i>Stayed at his school</span>
+          <span><i class="pb-sw pb-sw-ring"></i>Stayed at their school</span>
           <span><i class="pb-sw" data-color="0"></i>Moved up to the A4</span>
         </div>
         <div class="pb-chart" data-draw="pt-carry" data-source="portal_carry"></div>
-        <p>The line around each blue dot is its 80% range. Groups are small (hover for counts), so read the pattern, not one position's exact figure.</p>
       </article>
       <article class="pb-card">
-        <h2>Supply and price by position</h2>
-        <p>Who is available now, and what A4 players at the position are paid in revenue share: the median and 90th percentile among paid players, calendar 2026, from the CSC. Top third is by production within the position, among FBS players with statistics this season, not adjusted for opponents.</p>
+        <div class="pb-h"><h2>Supply and price by position</h2><button class="pb-i" aria-label="About supply and price" aria-expanded="false"></button><div class="pb-note">
+          <p>Pay is A4 revenue share among paid players in calendar 2026, from the CSC. Top third is by production within the position, among FBS players with statistics this season, not adjusted for opponents.</p></div></div>
         <div class="pb-scroll">
           <table class="pb-table pt-tight" data-source="portal_groups" data-row-key="id">
             <thead><tr>
               <th data-field="group">Position</th><th class="num" data-field="entered">In portal</th><th class="num" data-field="top_third">Top third</th>
-              <th class="num" data-source="cohorts" data-field="p50">Median pay</th><th class="num" data-source="cohorts" data-field="p90">90th pay</th>
+              <th class="num" data-source="cohorts" data-field="p50">Median pay</th><th class="num" data-source="cohorts" data-field="p90">Top 10% pay</th>
             </tr></thead>
             <tbody data-draw="pt-group-rows"></tbody>
           </table>
@@ -269,10 +304,10 @@
       </article>
     </div>
     <article class="pb-card">
-      <h2>Where last cycle's entries went</h2>
-      <p>Players who entered from FBS programs for this season, leaving out those who withdrew or returned. Levels are the A4, the rest of FBS, and below FBS. The figure on the right is the share who moved up.</p>
+      <div class="pb-h"><h2>Where last cycle's entries went</h2><button class="pb-i" aria-label="About last cycle's entries" aria-expanded="false"></button><div class="pb-note">
+        <p>Players who entered from FBS programs for this season, leaving out those who withdrew or returned. The levels are the A4, the rest of FBS, and below FBS.</p></div></div>
       <div class="pb-legend">
-        <span><i class="pb-sw" data-color="0"></i>Moved up</span>
+        <span><i class="pb-sw" data-color="0"></i>Moved up (figure on the right)</span>
         <span><i class="pb-sw" data-color="2"></i>Same level</span>
         <span><i class="pb-sw" data-color="3"></i>Moved down</span>
         <span><i class="pb-sw pt-sw-none"></i>No school listed</span>
@@ -280,8 +315,8 @@
       <div class="pb-chart" data-draw="pt-last" data-source="portal_groups"></div>
     </article>
     <article class="pb-card">
-      <h2>What each program is losing</h2>
-      <p>The share of this season's offense (plays used) and tackles that belongs to players now in the portal. Seniors and early draft entries are not counted.<!-- private:portal --> Click a program to see its players.<!-- /private --></p>
+      <div class="pb-h"><h2>What each program is losing</h2><button class="pb-i" aria-label="About what each program is losing" aria-expanded="false"></button><div class="pb-note">
+        <p>The share of this season's offense (plays used) and tackles that belongs to players now in the portal. Seniors and early draft entries are not counted.</p></div></div>
       <div class="pb-filters">
         <div class="pb-seg" role="group" aria-label="Level">
           <button class="pt-level" data-level="All" aria-pressed="true">All FBS</button>
@@ -292,46 +327,50 @@
       <div class="pb-scroll">
         <table class="pb-table" data-source="portal_programs" data-row-key="id">
           <thead><tr>
-            <th data-field="team"><button data-pp-sort="team">Program</button></th><th data-field="conference">Conference</th>
+            <th data-field="team"><button data-pp-sort="team">Program</button></th>
             <th class="num" data-field="out" aria-sort="descending"><button data-pp-sort="out">In portal</button></th>
             <th class="num" data-field="out_top_third"><button data-pp-sort="out_top_third">Top third</button></th>
             <th class="num" data-field="offense_out"><button data-pp-sort="offense_out">Offense leaving</button></th>
             <th class="num" data-field="tackles_out"><button data-pp-sort="tackles_out">Tackles leaving</button></th>
             <th class="num" data-field="last_out"><button data-pp-sort="last_out">Left last cycle</button></th>
-            <th class="num" data-field="last_in"><button data-pp-sort="last_in">Joined last cycle</button></th>
+            <th class="num" data-field="last_in"><button data-pp-sort="last_in">Joined last cycle</button></th><th data-field="conference">Conference</th>
           </tr></thead>
           <tbody data-draw="pt-program-rows"></tbody>
         </table>
       </div>
+      <button class="pb-go" data-all="portal">Show all</button>
     </article>
-    <p class="pb-foot">Portal entries come from CollegeFootballData, which lists players who have entered or said they will; the 2027 window runs January 4 to 13, 2027. A player has moved before if a cycle since 2024 lists a transfer to the school now being left. That matters because the Protect College Sports Act, passed by Congress on December 20, 2026 and not yet signed as of December 22, allows one transfer without losing eligibility. The NCAA told schools on December 22 that undergraduates will get that one transfer even if they have moved before.</p>
+    <details class="pb-more pb-about"><summary>About the portal data and the transfer rule</summary>
+      <p>Portal entries come from CollegeFootballData, which lists players who have entered or said they will. The 2027 window runs January 4 to 13, 2027. A player has moved before if a cycle since 2024 lists a transfer to the school now being left.</p>
+      <p>That matters because the Protect College Sports Act, passed by Congress on December 20, 2026 and not yet signed as of December 22, allows one transfer without losing eligibility. The NCAA told schools on December 22 that undergraduates will get that one transfer even if they have moved before.</p>
+    </details>
   </section>
 
   <section class="pb-page" id="retention" hidden>
     <div class="pb-select-row">
       <label>Program <select id="kp-team" data-draw="kp-team-select" data-source="retention_programs"></select></label>
     </div>
-    <p class="pb-lede" data-draw="kp-lede" data-source="retention_programs">—</p>
-    <div class="pb-finds pb-finds-4" data-draw="kp-tiles" data-source="retention_programs"></div>
+    <div class="pb-stats" data-draw="kp-tiles" data-source="retention_programs"></div>
+    <p class="pb-foot">Estimates at 2026 revenue-share rates, not contracts.</p>
     <div class="pb-grid">
       <article class="pb-card">
-        <h2>Cost to keep, by position</h2>
-        <p>What the players who can come back would cost in revenue share at this year's A4 rates, ranked on this season's production, against the conference median.</p>
+        <div class="pb-h"><h2>Cost to keep, by position</h2><button class="pb-i" aria-label="About cost to keep" aria-expanded="false"></button><div class="pb-note">
+          <p>What the players who can come back would cost at this year's A4 rates, ranked on this season's production. The band around each blue dot is the likely range (80%).</p>
+          <p>A position has no dollar figure when only one or two players could come back, because the model isn't tested for single players. A second position is then left blank too, so the first can't be worked out from the total.</p></div></div>
         <div class="pb-legend">
           <span><i class="pb-sw" data-color="0"></i>This program</span>
           <span><i class="pb-sw pb-sw-ring"></i>Conference median</span>
         </div>
         <div class="pb-chart" data-draw="kp-groups" data-source="retention_groups"></div>
-        <p>The line around each blue dot is the middle 80% of estimates. A position has no dollar figure when only one or two players could come back, because the model isn't tested for single players; a second position is then left blank too, so the first can't be worked out from the total.</p>
       </article>
       <article class="pb-card">
-        <h2>Who can come back</h2>
-        <p>Players on this season's roster. A fifth-year player enrolled in 2023 and can play in 2027 because the NCAA's new model gives players five seasons from when they enroll, with no redshirts. Done means the five years are up.</p>
+        <div class="pb-h"><h2>Who can come back</h2><button class="pb-i" aria-label="About who can come back" aria-expanded="false"></button><div class="pb-note">
+          <p>A fifth-year player enrolled in 2023 and can play in 2027, because the NCAA's new model gives players five seasons from when they enroll, with no redshirts. Each can also turn pro or finish school, so theirs is the least certain part of the cost.</p></div></div>
         <div class="pb-scroll">
           <table class="pb-table pt-tight" data-source="retention_groups" data-row-key="id">
             <thead><tr>
               <th data-field="group">Position</th><th class="num" data-field="players">Can return</th><th class="num" data-field="fifth_players">Fifth-year</th>
-              <th class="num" data-field="cost">Cost</th><th class="num" data-field="portal">Portal</th><th class="num" data-field="done">Done</th>
+              <th class="num" data-field="cost">Cost</th><th class="num" data-field="portal">In portal</th><th class="num" data-field="done">Five years up</th>
             </tr></thead>
             <tbody data-draw="kp-group-rows"></tbody>
           </table>
@@ -339,14 +378,14 @@
       </article>
     </div>
     <article class="pb-card">
-      <h2>How much of it usually stays</h2>
-      <p>Last cycle, across the A4: of the market value of players with years left, the share that was on the same roster the next fall.</p>
+      <div class="pb-h"><h2>How much stayed last cycle</h2><button class="pb-i" aria-label="About how much stayed last cycle" aria-expanded="false"></button><div class="pb-note">
+        <p>Across the A4: of the market value of players with years left, the share on the same roster the next fall.</p></div></div>
       <div class="pb-chart" data-draw="kp-last" data-source="retention_summary"></div>
       <p data-draw="kp-now" data-source="retention_summary">—</p>
     </article>
     <article class="pb-card">
-      <h2>Every A4 program</h2>
-      <p>Leaving is the market value of players in the portal and players whose five years are up. Click a program to see it above.</p>
+      <div class="pb-h"><h2>Every A4 program</h2><button class="pb-i" aria-label="About this table" aria-expanded="false"></button><div class="pb-note">
+        <p>Leaving is the market value of players in the portal and players whose five years are up.</p></div></div>
       <div class="pb-filters">
         <div class="pb-seg" role="group" aria-label="Conference">
           <button class="kp-conf" data-conf="All" aria-pressed="true">All A4</button>
@@ -357,31 +396,36 @@
         </div>
       </div>
       <div class="pb-scroll">
-        <table class="pb-table" data-source="retention_programs" data-row-key="id">
+        <table class="pb-table pb-pick" data-source="retention_programs" data-row-key="id">
           <thead><tr>
-            <th data-field="team"><button data-kp-sort="team">Program</button></th><th data-field="conference">Conference</th>
+            <th data-field="team"><button data-kp-sort="team">Program</button></th>
             <th class="num" data-field="cost" aria-sort="descending"><button data-kp-sort="cost">Cost to keep</button></th>
-            <th class="num" data-field="low">Range</th>
+            <th class="num" data-field="low">Likely range</th>
             <th class="num" data-field="kept_share"><button data-kp-sort="kept_share">Share of roster</button></th>
             <th class="num" data-field="fifth_cost"><button data-kp-sort="fifth_cost">Fifth-year part</button></th>
             <th class="num" data-field="leaving_value"><button data-kp-sort="leaving_value">Leaving</button></th>
             <th class="num" data-field="portal"><button data-kp-sort="portal">In portal</button></th>
-            <th class="num" data-field="done"><button data-kp-sort="done">Five years up</button></th>
+            <th class="num" data-field="done"><button data-kp-sort="done">Five years up</button></th><th data-field="conference">Conference</th>
           </tr></thead>
           <tbody data-draw="kp-program-rows"></tbody>
         </table>
       </div>
+      <button class="pb-go" data-all="retention">Show all</button>
     </article>
-    <p class="pb-foot">Estimates, not contracts. They cover revenue share only, at calendar-2026 rates, and don't match the Rosters tab, which ranks players on last season's production. Players who will declare for the draft or stop playing are still counted until they leave the roster. Enrollment year comes from recruiting records for <b data-draw="kp-record" data-source="retention_summary" data-field="from_record">—</b> of players and from the first season on a roster for the rest, so a few junior college transfers may be counted as having a season they don't. Portal counts are players matched to a roster. The retention allowance is in the Protect College Sports Act, which Congress passed on December 20, 2026 and which was not yet signed as of December 22: up to $22.5 million a year above the revenue-share cap, across all sports, for athletes who have spent at least one full season at the school.</p>
+    <details class="pb-more pb-about"><summary>About these estimates and the retention allowance</summary>
+      <p>They cover revenue share only, at calendar-2026 rates, and don't match the Rosters tab, which ranks players on last season's production. Players who will declare for the draft or stop playing are still counted until they leave the roster. Portal counts are players matched to a roster.</p>
+      <p>Enrollment year comes from recruiting records for <span data-draw="kp-record" data-source="retention_summary" data-field="from_record">—</span> of players and from the first season on a roster for the rest, so a few junior college transfers may be counted as having a season they don't.</p>
+      <p>The retention allowance is in the Protect College Sports Act, which Congress passed on December 20, 2026 and which was not yet signed as of December 22: up to $22.5 million a year above the revenue-share cap, across all sports, for athletes who have spent at least one full season at the school.</p>
+    </details>
   </section>
 
   <!-- private:player_values -->
   <section class="pb-page" id="players" hidden>
     <p class="pb-lede" data-draw="pv-lede" data-source="player_check">—</p>
-    <div class="pb-finds pb-finds-4" data-draw="pv-tiles" data-source="player_check"></div>
+    <div class="pb-stats" data-draw="pv-tiles" data-source="player_check"></div>
     <article class="pb-card">
-      <h2>Against reported deals</h2>
-      <p>Press reports for the 2026 season beside our estimate. Only deals described as revenue share can be compared in dollars. The rest mix in outside NIL money or don't say what they cover, so they should run higher than our figure.</p>
+      <div class="pb-h"><h2>Against reported deals</h2><button class="pb-i" aria-label="About the reported deals" aria-expanded="false"></button><div class="pb-note">
+        <p>Press reports for the 2026 season beside our estimate. Only deals described as revenue share can be compared in dollars. The rest mix in outside NIL money or don't say what they cover, so they should run higher than our figure.</p></div></div>
       <div class="pb-scroll">
         <table class="pb-table" data-source="player_deals" data-row-key="id">
           <thead><tr>
@@ -395,8 +439,8 @@
       <p data-draw="pv-records" data-source="player_check">—</p>
     </article>
     <article class="pb-card">
-      <h2>Every A4 player we can estimate</h2>
-      <p>One year of revenue share at 2026 A4 rates. The range holds the middle 80% of estimates. The rank is within the position, across the A4. Players with no rating and no 2025 statistics are left out, and so are specialists.</p>
+      <div class="pb-h"><h2>Every A4 player we can estimate</h2><button class="pb-i" aria-label="About the player estimates" aria-expanded="false"></button><div class="pb-note">
+        <p>One year of revenue share at 2026 A4 rates, with the likely range (80%). The rank is within the position, across the A4. Players with no rating and no 2025 statistics are left out, and so are specialists.</p></div></div>
       <div class="pb-filters">
         <label>Position <select id="pv-group" data-draw="pv-group-select" data-source="player_values"></select></label>
         <label>Program <select id="pv-team" data-draw="pv-team-select" data-source="player_values"></select></label>
@@ -408,7 +452,7 @@
             <th data-field="name"><button data-pv-sort="name">Player</button></th><th data-field="group">Position</th>
             <th data-field="team"><button data-pv-sort="team">Program</button></th>
             <th class="num" data-field="mid" aria-sort="descending"><button data-pv-sort="mid">Middle</button></th>
-            <th class="num" data-field="low">Range</th>
+            <th class="num" data-field="low">Likely range</th>
             <th class="num" data-field="rank">Rank</th><th data-field="basis">Based on</th>
           </tr></thead>
           <tbody data-draw="pv-rows"></tbody>
@@ -416,7 +460,9 @@
       </div>
       <p class="pt-more"><span data-draw="pv-count" data-source="player_values">—</span> <button class="pb-go" id="pv-more" data-draw="pv-more" data-source="player_values">Show more</button></p>
     </article>
-    <p class="pb-foot">A private prototype. These are market estimates, not contracts, and they leave out NIL deals from collectives and brands. They don't add up to the program totals on the other tabs, which rank players a little differently. Linemen have no blocking statistics, so they are ranked on ratings alone, which overrates highly recruited linemen who haven't played.</p>
+    <details class="pb-more pb-about"><summary>About this private prototype</summary>
+      <p>These are market estimates, not contracts, and they leave out NIL deals from collectives and brands. They don't add up to the program totals on the other tabs, which rank players a little differently. Linemen have no blocking statistics, so they are ranked on ratings alone, which overrates highly recruited linemen who haven't played.</p>
+    </details>
   </section>
   <!-- /private -->
 
@@ -429,8 +475,8 @@
     </div>
     <div class="pb-grid">
       <article class="pb-card" id="offer-rs">
-        <h2>Revenue share</h2>
-        <p>Payments from the school, reported to CAPS. <span data-draw="rs-window" data-source="cohorts" data-field="window_label">—</span></p>
+        <div class="pb-h"><h2>Revenue share</h2><button class="pb-i" aria-label="About the revenue-share report" aria-expanded="false"></button><div class="pb-note">
+          <p>Payments from the school, reported to CAPS. <span data-draw="rs-window" data-source="cohorts" data-field="window_label">—</span></p></div></div>
         <p data-when="rs-none" hidden>The revenue-share report publishes no table for this group.</p>
         <p data-when="rs-bracket" hidden>Too few published percentiles for a curve, so only the published bracket is shown.</p>
         <span data-draw="rs-state"></span>
@@ -438,25 +484,29 @@
         <div class="pb-legend">
           <span><i class="pb-sw" data-color="0"></i>Paid athletes</span>
           <span><i class="pb-sw" data-color="1"></i>Everyone rostered</span>
-          <span><i class="pb-sw pb-sw-dash"></i>Past the published 10th–90th</span>
+          <span><i class="pb-sw pb-sw-dash"></i>Estimate, past the published 10th to 90th</span>
         </div>
         <div class="pb-chart" data-draw="rs-chart" data-source="curves cohorts"></div>
       </article>
       <article class="pb-card" id="offer-nil">
-        <h2>NIL Go</h2>
-        <p>Third-party deals cleared through NIL Go, at full contract value, not per year. <span data-draw="nil-window" data-source="cohorts" data-field="window_label">—</span></p>
+        <div class="pb-h"><h2>NIL Go</h2><button class="pb-i" aria-label="About the NIL Go report" aria-expanded="false"></button><div class="pb-note">
+          <p>Third-party deals cleared through NIL Go, at full contract value, not per year. <span data-draw="nil-window" data-source="cohorts" data-field="window_label">—</span></p></div></div>
         <p data-when="nil-none" hidden>The NIL Go report publishes no table for this group.</p>
         <p data-when="nil-bracket" hidden>Too few published percentiles for a curve, so only the published bracket is shown.</p>
         <span data-draw="nil-state"></span>
         <div class="pb-result" data-draw="nil-result" data-source="curves cohorts"></div>
         <div class="pb-legend">
           <span><i class="pb-sw" data-color="0"></i>Athletes with a deal</span>
-          <span><i class="pb-sw pb-sw-dash"></i>Past the published 10th–90th</span>
+          <span><i class="pb-sw pb-sw-dash"></i>Estimate, past the published 10th to 90th</span>
         </div>
         <div class="pb-chart" data-draw="nil-chart" data-source="curves cohorts"></div>
       </article>
     </div>
-    <p class="pb-foot">The large number is the curve's estimate. Under it, "published" names the percentiles the CSC printed on either side of the amount, which hold with no model at all. A range such as "10th to 50th" means many athletes got exactly that amount. Past the 90th, the A4 tail is the higher of two: what an assumed 75% of the revenue-share cap leaves room for, and the lowest that fits press reports of revenue-share deals. The reports are few and all of stars, so treat the top as uncertain. The non-A4 tail is held to what CAPS recorded schools paying in year one. Revenue share and NIL Go are separate reports and are never combined.</p>
+    <details class="pb-more pb-about"><summary>How to read these percentiles</summary>
+      <p>The large number is the curve's estimate. Under it, "published" names the percentiles the CSC printed on either side of the amount, which hold with no model at all. A range such as "10th to 50th" means many athletes got exactly that amount.</p>
+      <p>Past the 90th, the A4 curve is the higher of two: what an assumed 75% of the revenue-share cap leaves room for, and the lowest that fits press reports of revenue-share deals. The reports are few and all of stars, so treat the top as uncertain. Outside the A4, it is held to what CAPS recorded schools paying in year one.</p>
+      <p>Revenue share and NIL Go are separate reports and are never combined.</p>
+    </details>
   </section>
 
   <section class="pb-page" id="market" hidden>
@@ -467,32 +517,29 @@
         <button class="pb-cut" data-cut="Non-A4 FCS" aria-pressed="false">FCS</button>
       </div>
     </div>
-    <div class="pb-grid">
-      <article class="pb-card">
-        <h2>Revenue share by position</h2>
-        <p>Paid athletes, calendar 2026. The line runs from the 10th to the 90th percentile, the bar spans the middle half, and the dot is the median. Log scale.</p>
-        <div class="pb-chart" data-draw="market-rs" data-source="cohorts"></div>
-      </article>
-      <article class="pb-card">
-        <h2>Share of the roster paid</h2>
-        <p>Revenue share: rostered players with any payment in calendar 2026. FCS covers only the eight positions with both counts published.</p>
-        <div class="pb-legend">
-          <span><i class="pb-sw" data-color="0"></i>A4 conferences</span>
-          <span><i class="pb-sw" data-color="2"></i>Rest of FBS</span>
-          <span><i class="pb-sw" data-color="4"></i>FCS</span>
-        </div>
-        <div class="pb-chart" data-draw="paid-share" data-source="paid_share"></div>
-      </article>
-    </div>
+    <article class="pb-card">
+      <h2>Revenue share by position</h2>
+      <p>Paid athletes, calendar 2026. Dot: median. Bar: middle half. Line: 10th to 90th percentile. Log scale.</p>
+      <div class="pb-chart" data-draw="market-rs" data-source="cohorts"></div>
+    </article>
+    <article class="pb-card">
+      <div class="pb-h"><h2>Share of the roster paid</h2><button class="pb-i" aria-label="About the share of the roster paid" aria-expanded="false"></button><div class="pb-note">
+        <p>Rostered players with any revenue-share payment in calendar 2026. FCS covers only the eight positions with both counts published.</p></div></div>
+      <div class="pb-legend">
+        <span><i class="pb-sw" data-color="0"></i>A4 conferences</span>
+        <span><i class="pb-sw" data-color="2"></i>Rest of FBS</span>
+        <span><i class="pb-sw" data-color="4"></i>FCS</span>
+      </div>
+      <div class="pb-chart" data-draw="paid-share" data-source="paid_share"></div>
+    </article>
     <article class="pb-card">
       <h2>NIL Go by position</h2>
-      <p>Athletes with at least one cleared deal, <b data-draw="nil-window" data-source="cohorts" data-field="window_label">—</b>, at full contract value. Same marks as above, on this report's own log scale.</p>
+      <p>Athletes with a cleared deal, <span data-draw="nil-window" data-source="cohorts" data-field="window_label">—</span>, at full contract value. Its own log scale.</p>
       <div class="pb-chart" data-draw="market-nil" data-source="cohorts"></div>
     </article>
   </section>
 
   <section class="pb-page" id="rosters" hidden>
-    <p class="pb-foot">Market value is what a roster would cost in revenue share at the CSC's A4 rates, with players ranked on public data from before the season. On-field value is how much of the team's rating its players explain, priced at the same market rate per rating point. It is worked out four times, against SP+, ESPN FPI, SRS and Elo; surplus is the median of the four, and the range shows how far the ratings disagree. These are market prices, not what schools actually pay.</p>
     <div class="pb-filters">
       <div class="pb-seg" role="group" aria-label="Conference">
         <button class="pb-conf" data-conf="All" aria-pressed="true">All A4</button>
@@ -502,10 +549,11 @@
         <button class="pb-conf" data-conf="ACC" aria-pressed="false">ACC</button>
       </div>
     </div>
+    <p class="pb-foot">Market estimates, not what schools actually pay.</p>
     <div class="pb-grid">
       <article class="pb-card">
-        <h2>What rosters deliver against what they cost</h2>
-        <p>Each dot is a program, at its median on-field value. Above the diagonal, the roster delivers more than it would cost at market rates.</p>
+        <div class="pb-h"><h2>On-field value against market value</h2><button class="pb-i" aria-label="About on-field value and market value" aria-expanded="false"></button><div class="pb-note">
+          <p>Market value is what a roster would cost in revenue share at the CSC's A4 rates, with players ranked on public data from before the season. On-field value is how much of the team's rating its players explain, priced at the same market rate per rating point: the median across SP+, ESPN FPI, SRS and Elo.</p></div></div>
         <div class="pb-legend">
           <span><i class="pb-sw" data-color="0"></i>Surplus</span>
           <span><i class="pb-sw" data-color="1"></i>Deficit</span>
@@ -513,133 +561,208 @@
         <div class="pb-chart" data-draw="rosters-scatter" data-source="rosters"></div>
       </article>
       <article class="pb-card">
-        <h2>Surplus by program</h2>
-        <p>The dot is the median across the four ratings and the bar their range. Grey means the ratings disagree on the sign.</p>
+        <div class="pb-h"><h2>Surplus by program</h2><button class="pb-i" aria-label="About surplus by program" aria-expanded="false"></button><div class="pb-note">
+          <p>On-field value minus market value. The dot is the median across the four ratings and the bar their range.</p></div></div>
         <div class="pb-legend">
           <span><i class="pb-sw" data-color="0"></i>Surplus under all four</span>
           <span><i class="pb-sw" data-color="1"></i>Deficit under all four</span>
-          <span><i class="pb-sw"></i>Depends on the rating</span>
+          <span><i class="pb-sw"></i>Ratings disagree</span>
         </div>
         <div class="pb-chart" data-draw="rosters-surplus" data-source="rosters"></div>
+        <button class="pb-go" data-all="surplus">Show all</button>
       </article>
     </div>
     <article class="pb-card">
-      <h2>Every A4 program</h2>
-      <p>Sorted by surplus. Each rating's column is the surplus that rating gives.</p>
+      <div class="pb-h"><h2>Market value by program</h2><button class="pb-i" aria-label="About market value by program" aria-expanded="false"></button><div class="pb-note">
+        <p>The dot is the estimate and the line its likely range (80%), from uncertainty in how players rank. The dashed line is the calendar-2026 revenue-share cap, shared by every sport.</p></div></div>
+      <div class="pb-chart" data-draw="rosters-range" data-source="rosters"></div>
+      <button class="pb-go" data-all="market">Show all</button>
+    </article>
+    <article class="pb-card">
+      <div class="pb-h"><h2>Surplus under each rating</h2><button class="pb-i" aria-label="About this table" aria-expanded="false"></button><div class="pb-note">
+        <p>Sorted by surplus, the median of the four. Each rating's column is the surplus that rating gives.</p></div></div>
       <div class="pb-scroll">
-        <table class="pb-table" data-source="rosters" data-row-key="id">
+        <table class="pb-table pb-pick" data-source="rosters" data-row-key="id">
           <thead><tr>
-            <th data-field="team">Program</th><th data-field="conference">Conference</th>
-            <th class="num" data-field="value">Market value</th><th class="num" data-field="on_field_value">On-field value</th>
-            <th class="num" data-field="surplus">Surplus</th><th class="num" data-field="surplus_low">Range</th>
+            <th data-field="team">Program</th><th class="num" data-field="surplus">Surplus</th>
             <th class="num" data-field="sp">SP+</th><th class="num" data-field="fpi">ESPN FPI</th>
-            <th class="num" data-field="srs">SRS</th><th class="num" data-field="elo">Elo</th><th data-field="call">Call</th>
+            <th class="num" data-field="srs">SRS</th><th class="num" data-field="elo">Elo</th>
+            <th class="num" data-field="value">Market value</th><th class="num" data-field="on_field_value">On-field value</th>
+            <th data-field="call">Ratings disagree</th><th data-field="conference">Conference</th>
           </tr></thead>
           <tbody data-draw="rosters-rows"></tbody>
         </table>
       </div>
-    </article>
-    <article class="pb-card">
-      <h2>Market value by program</h2>
-      <p>The dot is the estimate, the line its 80% range from uncertainty in how players rank. The dashed line is the calendar-2026 revenue-share cap, shared by every sport.</p>
-      <div class="pb-chart" data-draw="rosters-range" data-source="rosters"></div>
+      <button class="pb-go" data-all="rosters">Show all</button>
     </article>
   </section>
 
   <section class="pb-page" id="expectations" hidden>
-    <p class="pb-foot">How teams were expected to play against how they have played. Expectations are the pre-game projections of SP+ and BCF Toys FEI, the two rating systems the CollegeFootballRatings2026 model is built on, averaged for every game they have projected this season. A team's expected rating is fit from those projections and set beside the four published ratings, which say how teams have actually played.</p>
     <div class="pb-grid">
       <article class="pb-card">
-        <h2>Expected against actual</h2>
-        <p>Each dot is an A4 program, both ratings in points per game on SP+'s scale. Above the diagonal, the team was projected to be better than it has played.</p>
+        <div class="pb-h"><h2>Projected against actual play</h2><button class="pb-i" aria-label="About projected against actual play" aria-expanded="false"></button><div class="pb-note">
+          <p>The projection is fit from every pre-game projection of SP+ and BCF Toys FEI this season, averaged. Actual play is the median of SP+, ESPN FPI, SRS and Elo. Both are in points per game on SP+'s scale.</p></div></div>
+        <div class="pb-legend">
+          <span><i class="pb-sw" data-color="3"></i>Below projections</span>
+          <span><i class="pb-sw" data-color="0"></i>Above projections</span>
+        </div>
         <div class="pb-chart" data-draw="mv-scatter" data-source="rosters"></div>
       </article>
       <article class="pb-card">
-        <h2>Roster value, projected against results</h2>
-        <p>Surplus priced from the projected ratings beside the median of the four published ratings, for the programs where they differ most.</p>
+        <div class="pb-h"><h2>Surplus, projected and actual</h2><button class="pb-i" aria-label="About projected and actual surplus" aria-expanded="false"></button><div class="pb-note">
+          <p>Surplus priced from the projected ratings beside the median of the four published ratings, for the programs where they differ most.</p></div></div>
         <div class="pb-legend">
           <span><i class="pb-sw" data-color="3"></i>Projected</span>
-          <span><i class="pb-sw" data-color="0"></i>Published ratings</span>
+          <span><i class="pb-sw" data-color="0"></i>Actual</span>
         </div>
         <div class="pb-chart" data-draw="mv-gaps" data-source="rosters"></div>
       </article>
     </div>
-
-    <h2 class="pb-h2">The season so far</h2>
-    <div class="pb-grid">
-      <article class="pb-card">
-        <h2>Week by week</h2>
-        <p>How often the team projected to win did win, and by how many points the projections missed the final margin on average.</p>
-        <div class="pb-chart" data-draw="mv-weeks-chart" data-source="season_weeks"></div>
+    <article class="pb-card">
+      <h2>How often the projected winner won</h2>
+      <div class="pb-chart" data-draw="mv-weeks-chart" data-source="season_weeks"></div>
+      <details class="pb-more"><summary>Show table</summary>
         <div class="pb-scroll">
           <table class="pb-table" data-source="season_weeks" data-row-key="week">
             <thead><tr>
               <th data-field="week">Week</th><th class="num" data-field="games">Games</th>
-              <th class="num" data-field="winners">Projected winner won</th><th class="num" data-field="miss">Average miss</th>
+              <th class="num" data-field="winners">Projected winner won</th><th class="num" data-field="miss">Average miss on the margin</th>
             </tr></thead>
             <tbody data-draw="mv-week-rows"></tbody>
           </table>
         </div>
-      </article>
-    </div>
+      </details>
+    </article>
   </section>
 
   <section class="pb-page" id="method" hidden>
-    <div class="pb-grid">
-      <article class="pb-card">
-        <h2>How on-field value works</h2>
+    <article class="pb-card">
+      <h2>Limits</h2>
+      <ul class="pb-steps-plain">
+        <li>Individual contracts are private. Player values are ranks placed on the CSC's published pay tables, so only program totals are shown.</li>
+        <li>Public data ranks players only moderately well. That uncertainty is the market-value range.</li>
+        <li>Defense is explained less well than offense, and kickers and punters barely move any rating.</li>
+        <li>Coaching, scheme and luck that the ratings capture but player scores can't explain are not credited to anyone.</li>
+        <li>Projections run through week <span data-draw="mv-last-week" data-source="season_games" data-field="week">—</span>, where the CollegeFootballRatings2026 weekly files stop. Bowls and playoff games are not included.</li>
+      </ul>
+    </article>
+    <article class="pb-card md-card">
+      <h2>How each number is made</h2>
+      <details open><summary>On-field value and surplus</summary>
         <ol class="pb-steps-plain">
           <li><b>Score every player</b> on this season's production (usage, expected points added, tackles, sacks and the like), recruiting or transfer-portal rating, and class year. This season class year is left out: CollegeFootballData lists nearly every A4 player as first-year.</li>
-          <li><b>Turn players into position-group strength.</b> Each group has starter slots (1 QB, 1 RB, 3 WR, 1 TE, 5 OL, 4 DL, 3 LB, 4 DB, 1 K, 1 P); the next players count 30%, and only the part of a score above a national replacement level counts.</li>
+          <li><b>Turn players into position-group strength.</b> Each group has starter slots (1 QB, 1 RB, 3 WR, 1 TE, 5 OL, 4 DL, 3 LB, 4 DB, 1 K, 1 P). The next players count 30%, and only the part of a score above a national replacement level counts.</li>
           <li><b>Regress each team rating on those strengths</b> across all 138 FBS teams, with weights that can't go negative. That says how many rating points each group is worth. The player-score weights are one set, chosen by cross-validation across this season and last (each scored on its own rosters), and each rating's position values are fit on both seasons.</li>
           <li><b>Price the points</b> at the A4 market: total A4 market value divided by total A4 points, so a rating point costs about half a million dollars. One point is about 0.3 wins over a 12-game season.</li>
           <li><b>Surplus</b> is on-field value minus market value. It averages zero across the 68 programs by construction, so it ranks programs against each other.</li>
-          <li><b>One program's position groups</b> (Program tab): a group's market value adds up its players' estimates, and its on-field value is its rating points at the same price, the median of the four ratings. Both are scaled by a few percent so the groups add up to the program's totals.</li>
-          <li><b>Cost to keep</b> (Retention tab) prices players who can come back at the same A4 rates, but ranks them on this season's production. Someone can come back if they enrolled in the last four classes and haven't entered the portal. Run on last cycle's rosters, that rule held: <b data-draw="kp-kept" data-source="retention_summary" data-field="last_kept_value">—</b> of the value it said could stay, outside the portal, was on the same roster the next fall.</li>
-          <li><b>Seasons left</b> (Program tab) puts each player on a step by the eligibility he has after this season: five seasons from when he enrolled, with no redshirts. The steps add up to the program's market value. A transfer is a player the portal lists as moving to the school in the last three cycles, or whose recruiting record names another school. It counts eligibility, not contracts, whose lengths aren't public.</li>
-          <li><b>Who could still leave</b> (Program tab) comes from a model of who entered the portal in the last two cycles. It uses seasons left, an earlier transfer, a new head coach, the team's record before the bowls, a player's place at his position, his recruiting rating and whether he plays quarterback. Players already in the portal count as gone, and the rest keep what is left of their chance if this cycle ends as big as the last one. It covers the portal, not the draft, and it describes a program: it can't say which player will leave.</li>
-          <li><b>Expected wins</b> add up each game's chance of winning: the normal probability of the pre-game projected margin, given how far projections have missed final margins this season (a standard deviation of <b data-draw="pg-sigma" data-source="program_records">—</b> points).</li>
         </ol>
-      </article>
-      <article class="pb-card">
-        <h2>Ratings used</h2>
+      </details>
+      <details><summary>Position groups</summary>
+        <p>A group's market value adds up its players' estimates, and its on-field value is its rating points at the same price, the median of the four ratings. Both are scaled by a few percent so the groups add up to the program's totals. Specialists and players without a listed position are one group in the table.</p>
+      </details>
+      <details id="md-floor"><summary>Least an average program pays</summary>
+        <p>This uses no model. Each paid player earns at least the published percentile below them, so adding those up gives the least A4 programs can have paid in football revenue share, per program.</p>
+      </details>
+      <details><summary>Pay above the 90th percentile</summary>
+        <p>The CSC's table stops at the 90th percentile. Past it, the A4 quarterback figure is <span data-draw="f-qb-how" data-source="totals" data-field="tail_basis" data-row="0">—</span>, which puts football at <span data-draw="f-qb-share" data-source="totals" data-field="football_share" data-row="0">—</span> of the cap. A standard lognormal curve with no limit would have put the 99th percentile at <span data-draw="f-qb-fit" data-source="totals" data-field="qb_p99_fitted" data-row="0">—</span>.</p>
+      </details>
+      <details><summary>Cost to keep</summary>
+        <p>Prices players who can come back at the same A4 rates, but ranks them on this season's production. Someone can come back if they enrolled in the last four classes and haven't entered the portal. Run on last cycle's rosters, that rule held: <span data-draw="kp-kept" data-source="retention_summary" data-field="last_kept_value">—</span> of the value it said could stay, outside the portal, was on the same roster the next fall.</p>
+      </details>
+      <details><summary>Seasons left</summary>
+        <p>Puts each player on a step by the eligibility left after this season: five seasons from enrolling, with no redshirts. The steps add up to the program's market value. A transfer is a player the portal lists as moving to the school in the last three cycles, or whose recruiting record names another school. It counts eligibility, not contracts, whose lengths aren't public.</p>
+      </details>
+      <details><summary>Who could still leave</summary>
+        <p>Comes from a model of who entered the portal in the last two cycles. It uses seasons left, an earlier transfer, a new head coach, the team's record before the bowls, a player's place at the position, recruiting rating and whether they play quarterback. Players already in the portal count as gone, and the rest keep what is left of their chance if this cycle ends as big as the last one. It covers the portal, not the draft, and it describes a program: it can't say which player will leave.</p>
+      </details>
+      <details><summary>Expected wins</summary>
+        <p>Add up each game's chance of winning: the normal probability of the pre-game projected margin, given how far projections have missed final margins this season (a standard deviation of <span data-draw="pg-sigma" data-source="program_records">—</span> points).</p>
+      </details>
+      <details><summary>The four ratings</summary>
         <dl class="pb-kv">
-          <dt>SP+</dt><dd>Bill Connelly's efficiency rating; early in the season it leans on a preseason projection that fades as games are played.</dd>
-          <dt>ESPN FPI</dt><dd>ESPN's predictive rating, also with a preseason prior.</dd>
-          <dt>SRS</dt><dd>Opponent-adjusted scoring margin, no prior.</dd>
+          <dt>SP+</dt><dd>Bill Connelly's efficiency rating. Early in the season it leans on a preseason projection that fades as games are played.</dd>
+          <dt>ESPN FPI</dt><dd>ESPN's predictive rating, also with a preseason starting point.</dd>
+          <dt>SRS</dt><dd>Opponent-adjusted scoring margin, with no preseason starting point.</dd>
           <dt>Elo</dt><dd>Results-based, carried over from last season.</dd>
         </dl>
-        <p>A check fit only on 2026 final scores, with no prior, was explained as well as SP+ and gave class year the same weight, so SP+'s preseason prior is not what drives the player weights. The full test is in the repository's reports/ratings_2026.md.</p>
-        <h3>What NIL Go leaves out</h3>
-        <p>Athletes report third-party deals worth <b data-draw="rule-min">—</b> or more to NIL Go, so smaller deals are not in its tables. The CSC has also raised the size of deal that skips its check on whether pay is in a reasonable range, reported in the trade press at up to <b data-draw="rule-review">—</b> unless an athlete passes <b data-draw="rule-season">—</b> in deals in an academic year.</p>
-      </article>
-    </div>
-    <article class="pb-card">
-      <h2>Limits</h2>
-      <ol class="pb-steps-plain">
-        <li>Individual contracts are private. Player values are ranks placed on the CSC's published distributions, so only program totals are shown.</li>
-        <li>Public data ranks players only moderately well; that uncertainty is the market-value range.</li>
-        <li>Defense is explained less well than offense, and kickers and punters barely move any rating.</li>
-        <li>Coaching, scheme and luck that the ratings capture but player scores can't explain are not credited to anyone.</li>
-        <li>Projections run through week <b data-draw="mv-last-week" data-source="season_games" data-field="week">—</b>, where the CollegeFootballRatings2026 weekly files stop; bowls and playoff games are not included.</li>
-      </ol>
-      <h3>Releases on file</h3>
-      <div class="pb-scroll">
-        <table class="pb-table" data-source="releases" data-row-key="id">
-          <thead><tr>
-            <th data-field="report">Report</th><th data-field="release">Release</th>
-            <th data-field="first_seen">First seen</th><th class="num" data-field="cohorts">Cohorts</th>
-          </tr></thead>
-          <tbody data-draw="release-rows"></tbody>
-        </table>
-      </div>
+        <p>A check fit only on 2026 final scores was explained as well as SP+ and gave class year the same weight, so SP+'s preseason projection is not what drives the player weights. The full test is in the repository's reports/ratings_2026.md.</p>
+      </details>
+      <details><summary>What NIL Go leaves out</summary>
+        <p>Athletes report third-party deals worth <span data-draw="rule-min">—</span> or more to NIL Go, so smaller deals are not in its tables. The CSC has also raised the size of deal that skips its check on whether pay is in a reasonable range, reported in the trade press at up to <span data-draw="rule-review">—</span> unless an athlete passes <span data-draw="rule-season">—</span> in deals in an academic year.</p>
+      </details>
+      <details><summary>CSC releases on file</summary>
+        <div class="pb-scroll">
+          <table class="pb-table" data-source="releases" data-row-key="id">
+            <thead><tr>
+              <th data-field="report">Report</th>
+              <th data-field="first_seen">First seen</th><th class="num" data-field="cohorts">Groups</th>
+            </tr></thead>
+            <tbody data-draw="release-rows"></tbody>
+          </table>
+        </div>
+      </details>
     </article>
   </section>
 </div>
 
 <script>
 // ---- football page: the shared page script runs first and provides the helpers used here.
-fill('fb-week', () => { const r = pick('totals'); return r && r.through_week != null ? String(r.through_week) : null; });
+// an explanation opens from the i beside its heading: on hover with a mouse, on tap or click otherwise
+const closeNotes = (but) => document.querySelectorAll('.pb-i[aria-expanded="true"]').forEach((b) => { if (b !== but) { b.setAttribute('aria-expanded', 'false'); delete b.dataset.held; } });
+document.querySelectorAll('.pb-i').forEach((b) => {
+  const open = () => b.getAttribute('aria-expanded') === 'true';
+  b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { closeNotes(b); b.setAttribute('aria-expanded', 'true'); } });
+  b.parentElement.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !b.dataset.held) closeNotes(); });
+  b.addEventListener('click', () => { if (open() && b.dataset.held) { closeNotes(); return; } closeNotes(b); b.setAttribute('aria-expanded', 'true'); b.dataset.held = '1'; });
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.pb-h')) closeNotes(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNotes(); });
+document.querySelectorAll('.pb-more > summary').forEach((b) => b.parentElement.addEventListener('toggle', () => { b.textContent = b.textContent.replace(/^(Show|Hide)\b/, b.parentElement.open ? 'Hide' : 'Show'); }));
+document.querySelectorAll('.ov-row').forEach((b) => b.addEventListener('click', () => {
+  showTab(b.dataset.go);
+  const more = b.dataset.open && document.getElementById(b.dataset.open);
+  if (more) { more.open = true; more.scrollIntoView({ block: 'center' }); }
+}));
+
+// ---- overview: every roster, from the most returned over its cost to the least
+dash.draw('ov-chart', (el) => {
+  el.replaceChildren();
+  const rows = [...(rowsOf('rosters') || [])].sort((a, b) => b.surplus - a.surplus);
+  if (!rows.length) return;
+  const W = Math.max(260, el.clientWidth), small = W < 520, H = small ? 300 : 370, n = small ? 3 : 5, step = small ? 22 : 26;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', `On-field value minus market value for ${rows.length} programs, from ${rows[0].team} at ${fmtSigned(rows[0].surplus)} to ${rows[rows.length - 1].team} at ${fmtSigned(rows[rows.length - 1].surplus)}`);
+  const ext = d3.max(rows, (r) => Math.abs(r.surplus)), y = d3.scaleLinear([-ext, ext], [H - 4, 4]);
+  const x = d3.scaleBand(rows.map((r) => r.id), [0, W]).paddingInner(0.2), color = (r) => dash.colors[r.surplus >= 0 ? 0 : 1];
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.id)).attr('width', x.bandwidth()).attr('rx', 1.5)
+    .attr('y', (r) => Math.min(y(0), y(r.surplus))).attr('height', (r) => Math.max(1, Math.abs(y(r.surplus) - y(0)))).attr('fill', color);
+  svg.append('line').attr('class', 'pb-axisline').attr('x1', 0).attr('x2', W).attr('y1', y(0)).attr('y2', y(0));
+  const list = (some, left, right, top, title, c) => {
+    svg.append('circle').attr('cx', left + 5).attr('cy', top - 4).attr('r', 4).attr('fill', c);
+    svg.append('text').attr('class', 'pb-lab').attr('x', left + 16).attr('y', top).text(title);
+    some.forEach((r, i) => {
+      svg.append('text').attr('class', 'ov-name').attr('x', left).attr('y', top + (i + 1) * step).text(r.team);
+      svg.append('text').attr('class', 'ov-name').attr('x', right).attr('y', top + (i + 1) * step).attr('text-anchor', 'end').text(fmtSigned(r.surplus));
+    });
+  };
+  const wide = Math.min(small ? W * 0.46 : 230, W * 0.46);
+  list(rows.slice(0, n), 0, wide, y(0) + (small ? 34 : 44), 'Returned more', dash.colors[0]);
+  list(rows.slice(-n).reverse(), W - wide, W, small ? 16 : 20, 'Returned less', dash.colors[1]);
+  const t = tip(el);
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.id)).attr('width', x.step()).attr('y', 0).attr('height', H).attr('fill', 'transparent').style('cursor', 'pointer')
+    .on('pointermove', (ev, r) => {
+      tipLines(t, `${r.team}, ${r.conference}`, [[color(r), `${fmtSigned(r.surplus)} (${fmtSigned(r.surplus_low)} to ${fmtSigned(r.surplus_high)})`],
+        [null, `Market value ${fmtM(r.value)}`], [null, `On-field value ${fmtM(r.on_field_value)}`]]);
+      place(el, t, x(r.id), d3.pointer(ev)[1]);
+    })
+    .on('pointerleave', () => { t.hidden = true; })
+    .on('click', (ev, r) => { if (ev.pointerType !== 'touch') openProgram(r.team); });
+});
+dash.draw('release-rows', (tb) => {
+  tb.replaceChildren();
+  const names = { nil_go: 'NIL Go', revenue_share: 'Revenue share' };
+  for (const r of rowsOf('releases') || []) ptCells(tb, r.id, [[names[r.report] || r.report], [d3.utcFormat('%B %-d, %Y')(new Date(r.first_seen + 'T00:00:00Z'))], [r.cohorts, 'num']]);
+});
 fill('fb-last', () => { const r = pick('totals'); return r && r.last_game ? d3.utcFormat('%b %-d')(new Date(r.last_game + 'T00:00:00Z')) : null; });
 
 dash.calc('call_counts', {
@@ -653,8 +776,6 @@ dash.calc('call_counts', {
 });
 fill('f-calls-agree', () => { const r = pick('call_counts'); return r && String(r.agree); });
 fill('f-calls-all', () => { const r = pick('call_counts'); return r && String(r.programs); });
-fill('f-calls-up', () => { const r = pick('call_counts'); return r && String(r.surplus); });
-fill('f-calls-down', () => { const r = pick('call_counts'); return r && String(r.deficit); });
 
 dash.calc('expect_gap', {
   inputs: ['rosters'],
@@ -667,10 +788,10 @@ dash.calc('expect_gap', {
   },
 });
 const fmtPts = (v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1);
-fill('f-gap-pts', () => { const r = pick('expect_gap', (x) => x.end === 'over'); return r && fmtPts(r.gap); });
+fill('f-gap-pts', () => { const r = pick('expect_gap', (x) => x.end === 'over'); return r && Math.abs(r.gap).toFixed(1) + ' points'; });
 fill('f-gap-team', () => { const r = pick('expect_gap', (x) => x.end === 'over'); return r && r.team; });
 fill('f-gap-low-team', () => { const r = pick('expect_gap', (x) => x.end === 'under'); return r && r.team; });
-fill('f-gap-low-pts', () => { const r = pick('expect_gap', (x) => x.end === 'under'); return r && fmtPts(r.gap) + ' points'; });
+fill('f-gap-low-pts', () => { const r = pick('expect_gap', (x) => x.end === 'under'); return r && Math.abs(r.gap).toFixed(1) + ' points'; });
 
 // ---- expectations: projected against actual
 dash.draw('mv-scatter', (el) => {
@@ -708,7 +829,7 @@ dash.draw('mv-scatter', (el) => {
       const [mx, my] = d3.pointer(ev);
       const [px, py, r] = pts[finder.find(mx, my)];
       if (Math.hypot(px - mx, py - my) > 28) { t.hidden = true; return; }
-      tipLines(t, `${r.team} · ${r.conference}`, [[color(r), `Projected ${r.expected_rating.toFixed(1)}, played ${r.perf_rating.toFixed(1)} (${fmtPts(gap(r))})`]]);
+      tipLines(t, `${r.team}, ${r.conference}`, [[color(r), `Projected ${r.expected_rating.toFixed(1)}, played ${r.perf_rating.toFixed(1)} (${fmtPts(gap(r))})`]]);
       place(el, t, px, py);
     })
     .on('pointerleave', () => { t.hidden = true; });
@@ -746,7 +867,7 @@ dash.draw('mv-gaps', (el) => {
     svg.append('circle').attr('cx', x(r.expected_surplus)).attr('cy', cy).attr('r', 4.5).attr('fill', dash.colors[3]).attr('stroke', 'var(--color-panel)').attr('stroke-width', 2);
     svg.append('rect').attr('x', 0).attr('y', cy - rowH / 2).attr('width', W).attr('height', rowH).attr('fill', 'transparent')
       .on('pointermove', (ev) => {
-        tipLines(t, `${r.team} · ${r.conference}`, [[dash.colors[3], `Projected ${fmtSigned(r.expected_surplus)}`],
+        tipLines(t, `${r.team}, ${r.conference}`, [[dash.colors[3], `Projected ${fmtSigned(r.expected_surplus)}`],
           [dash.colors[0], `Published ratings ${fmtSigned(r.surplus)}`]]);
         place(el, t, x(r.expected_surplus), d3.pointer(ev)[1]);
       })
@@ -837,11 +958,11 @@ dash.draw('mv-team-chart', (el) => {
   const ext = Math.max(10, d3.max(vals, Math.abs)) * 1.1;
   const y = d3.scaleLinear([-ext, ext], [H - mb, mt]);
   const yt = y.ticks(5);
-  const ml = measure(svg, yt.map((v) => (v > 0 ? '+' : '') + v)) + 10;
+  const signed = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v), ml = measure(svg, yt.map(signed)) + 10;
   const x = d3.scaleBand(rows.map((r) => r.id), [ml, W - 8]).padding(0.3);
   svg.append('g').selectAll('line').data(yt).join('line').attr('class', 'pb-gridline').attr('x1', ml).attr('x2', W - 8).attr('y1', (v) => y(v)).attr('y2', (v) => y(v));
   svg.append('g').attr('class', 'pb-axis').selectAll('text').data(yt).join('text').attr('x', ml - 8).attr('y', (v) => y(v)).attr('dy', '0.32em')
-    .attr('text-anchor', 'end').text((v) => (v > 0 ? '+' : '') + v);
+    .attr('text-anchor', 'end').text(signed);
   svg.append('line').attr('class', 'pb-axisline').attr('x1', ml).attr('x2', W - 8).attr('y1', y(0)).attr('y2', y(0));
   const short = x.step() < 44;
   svg.append('g').attr('class', 'pb-axis').selectAll('text').data(rows).join('text').attr('x', (r) => x(r.id) + x.bandwidth() / 2).attr('y', H - 8)
@@ -857,7 +978,7 @@ dash.draw('mv-team-chart', (el) => {
   svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.id) - 4).attr('width', x.bandwidth() + 8).attr('y', mt)
     .attr('height', H - mb - mt).attr('fill', 'transparent')
     .on('pointermove', (ev, r) => {
-      tipLines(t, `Week ${r.week} · ${r.site === 'away' ? 'at ' : 'vs '}${r.opp}`, [
+      tipLines(t, `Week ${r.week}, ${r.site === 'away' ? 'at ' : 'vs '}${r.opp}`, [
         [dash.colors[0], `Final ${fmtPts(r.final)}`], [dash.colors[3], `Projected ${fmtPts(r.projected)}`],
         [null, `Beat projection by ${fmtPts(r.final - r.projected)}`]]);
       place(el, t, cx(r), d3.pointer(ev)[1]);
@@ -910,49 +1031,25 @@ const pgConfOf = (r) => (rowsOf('program_records') || []).filter((x) => x.confer
 const pgRankIn = (rows, r, k) => [...rows].sort((a, b) => (b[k] ?? -Infinity) - (a[k] ?? -Infinity)).findIndex((x) => x.id === r.id) + 1;
 fill('pg-sigma', () => { const r = pick('program_records'); return r && r.sigma.toFixed(1); });
 
-dash.draw('pg-lede', (el) => {
-  const r = pgProgramOf();
-  if (!r) { el.textContent = '—'; return; }
-  const conf = pgConfOf(r), n = conf.length, on = pgRankIn(conf, r, 'on_field_value');
-  const where = on === 1 ? `the most in the ${r.conference}` : `${pgNth(on)} of ${n} in the ${r.conference}`;
-  const call = r.call.startsWith('Depends') ? ', though the ratings disagree on the sign' : ` under all four ratings`;
-  let text = `${r.team}'s roster would cost ${fmtM(r.value)} in revenue share at A4 market rates and has returned ${fmtM(r.on_field_value)} of on-field value, ${where}: a ${r.surplus >= 0 ? 'surplus' : 'deficit'} of ${fmtM(Math.abs(r.surplus))}${call}.`;
-  if (r.games) {
-    const d = r.wins - r.expected_wins, rec = `${r.wins}–${r.losses}`;
-    const played = r.perf_rating != null && r.expected_rating != null
-      ? (Math.abs(r.perf_rating - r.expected_rating) < 0.5 ? `playing about as projected (rated ${r.perf_rating.toFixed(1)}, against ${r.expected_rating.toFixed(1)} projected)`
-        : r.perf_rating > r.expected_rating ? `playing better than projected (rated ${r.perf_rating.toFixed(1)}, against ${r.expected_rating.toFixed(1)} projected)`
-        : `playing below its projections (rated ${r.perf_rating.toFixed(1)}, against ${r.expected_rating.toFixed(1)} projected)`) : null;
-    if (d <= -0.75) {
-      text += ` At ${rec} it has won ${Math.abs(d).toFixed(1)} fewer games than its projections expected${played ? (r.perf_rating > r.expected_rating - 0.5 ? ', while ' : ', and is ') + played : ''}`;
-      text += r.close_losses ? `; ${r.close_losses} of its ${r.losses} losses were by 8 points or fewer.` : '.';
-    } else if (d >= 0.75) {
-      text += ` At ${rec} it has won ${d.toFixed(1)} more games than its projections expected${played ? ', ' + played : ''}.`;
-    } else {
-      text += ` At ${rec} its record is in line with its projections (${r.expected_wins.toFixed(1)} expected wins).`;
-    }
-  }
-  el.textContent = text;
-});
-
+// the numbers a view opens on: [name, value, line, line]
+const stats = (el, items) => el.replaceChildren(...items.map(([k, v, ...lines]) => {
+  const box = document.createElement('div'), part = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; box.append(e); };
+  box.className = 'pb-stat';
+  part('span', 'pb-find-k', k); part('span', 'pb-find-v', v);
+  for (const line of lines.filter(Boolean)) part('p', '', line);
+  return box;
+}));
 dash.draw('pg-tiles', (el) => {
-  el.replaceChildren();
   const r = pgProgramOf();
-  if (!r) return;
-  const conf = pgConfOf(r), n = conf.length, all = rowsOf('program_records');
-  const tile = (k, v, p) => {
-    const a = document.createElement('article'); a.className = 'pb-find';
-    const kk = document.createElement('span'); kk.className = 'pb-find-k'; kk.textContent = k;
-    const vv = document.createElement('span'); vv.className = 'pb-find-v'; vv.textContent = v;
-    const pp = document.createElement('p'); pp.textContent = p;
-    a.append(kk, vv, pp); el.append(a);
-  };
-  tile('Market value', fmtM(r.value), `${fmtM(r.low)} to ${fmtM(r.high)}. ${pgNth(pgRankIn(conf, r, 'value'))} of ${n} in the ${r.conference}.`);
-  tile('On-field value', fmtM(r.on_field_value), `${pgNth(pgRankIn(conf, r, 'on_field_value'))} of ${n} in the ${r.conference}.` +
-    (r.perf_rating != null ? ` The four ratings put its play at ${r.perf_rating.toFixed(1)}, ${pgNth(pgRankIn(conf, r, 'perf_rating'))} in the conference.` : ''));
-  tile('Surplus', fmtSigned(r.surplus), `${fmtSigned(r.surplus_low)} to ${fmtSigned(r.surplus_high)} across the four ratings: ${r.call.toLowerCase()}. ${pgNth(pgRankIn(all, r, 'surplus'))} of ${all.length} A4 programs.`);
-  if (r.games) tile('Record', `${r.wins}–${r.losses}`, `against ${r.expected_wins.toFixed(1)} expected wins from pre-game projections.` +
-    (r.losses ? ` ${r.close_losses} of ${r.losses} losses by 8 points or fewer.` : ''));
+  if (!r) { el.replaceChildren(); return; }
+  const conf = pgConfOf(r), all = rowsOf('program_records');
+  const rank = (k) => (conf.length > 1 ? `${pgNth(pgRankIn(conf, r, k))} of ${conf.length} in the ${r.conference}` : `${pgNth(pgRankIn(all, r, k))} of ${all.length} in the A4`);
+  stats(el, [
+    ['Market value', fmtM(r.value), `Likely ${fmtM(r.low)} to ${fmtM(r.high)}`, rank('value')],
+    ['On-field value', fmtM(r.on_field_value), rank('on_field_value')],
+    ['Surplus', fmtSigned(r.surplus), `${fmtSigned(r.surplus_low)} to ${fmtSigned(r.surplus_high)} across four ratings`, `${pgNth(pgRankIn(all, r, 'surplus'))} of ${all.length} in the A4`],
+    ...(r.games ? [['Record', `${r.wins}–${r.losses}`, `${r.expected_wins.toFixed(1)} wins expected`, !r.losses ? '' : r.losses === 1 ? `Lost once, by ${r.close_losses ? '8 points or fewer' : 'more than 8 points'}` : `${r.close_losses} of ${r.losses} losses by 8 points or fewer`]] : []),
+  ]);
 });
 
 const pgGroupRows = () => (rowsOf('roster_groups') || []).filter((g) => g.team === teamOf()).sort((a, b) => b.market - a.market);
@@ -990,10 +1087,10 @@ dash.draw('pg-groups', (el) => {
       .attr('stroke', 'var(--color-fg-muted)').attr('stroke-width', 1.5);
     svg.append('rect').attr('x', 0).attr('y', cy - rowH / 2).attr('width', W).attr('height', rowH).attr('fill', 'transparent')
       .on('pointermove', (ev) => {
-        const lines = [[null, `${r.players} players · market value ${pgMoney(r.market)}`]];
+        const lines = [[null, `${r.players} players`], [null, `Market value ${pgMoney(r.market)}`]];
         if (open) lines.push([null, "On-field value can't be valued"]);
         else lines.push([c, `On-field ${pgMoney(r.on_field)} (${pgMoney(r.on_field_low)} to ${pgMoney(r.on_field_high)})`], [null, `Surplus ${pgSigned(r.surplus)}`]);
-        tipLines(t, `${teamOf()} · ${r.group}`, lines);
+        tipLines(t, r.group, lines);
         place(el, t, open ? x(r.market) : x(r.on_field), d3.pointer(ev)[1]);
       })
       .on('pointerleave', () => { t.hidden = true; });
@@ -1017,6 +1114,12 @@ dash.draw('pg-group-rows', (tb) => {
     tb.append(tr);
   }
 });
+// a conference of one (Notre Dame) has no table to show
+dash.draw('pg-conf', (el) => {
+  const r = pgProgramOf();
+  el.closest('.pb-card').style.display = r && pgConfOf(r).length < 2 ? 'none' : '';
+  el.textContent = r ? `${r.conference} programs by surplus` : '—';
+});
 dash.draw('pg-peers', (tb) => {
   tb.replaceChildren();
   const r = pgProgramOf();
@@ -1025,8 +1128,8 @@ dash.draw('pg-peers', (tb) => {
     const tr = document.createElement('tr');
     tr.dataset.key = x.id;
     if (x.id === r.id) tr.className = 'pb-row-on';
-    [x.team, x.games ? `${x.wins}–${x.losses}` : '', x.games ? x.expected_wins.toFixed(1) : '', x.perf_rating == null ? '' : x.perf_rating.toFixed(1),
-      fmtM(x.value), fmtM(x.on_field_value), fmtSigned(x.surplus), x.call].forEach((c, i) => {
+    [x.team, fmtSigned(x.surplus), fmtM(x.value), fmtM(x.on_field_value), x.games ? `${x.wins}–${x.losses}` : '', x.games ? x.expected_wins.toFixed(1) : '',
+      x.perf_rating == null ? '' : x.perf_rating.toFixed(1).replace('-', '−'), x.call.startsWith('Depends') ? 'Yes' : ''].forEach((c, i) => {
       const td = document.createElement('td'); if (i >= 1 && i <= 6) td.className = 'num'; td.textContent = c; tr.append(td);
     });
     tr.addEventListener('click', () => dash.setParams({ team: x.team }));
@@ -1049,7 +1152,7 @@ dash.draw('ld-chart', (el) => {
   const W = Math.max(260, el.clientWidth), rowH = 40, mt = 4, mb = 26, H = mt + rows.length * rowH + mb;
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
     .attr('aria-label', `${teamOf()}, share of roster value by seasons left: ` + rows.map((s) => `${s.step.toLowerCase()} ${ptPct(s.share)}, A4 median ${ptPct(s.mid)}`).join('; '));
-  const ml = measure(svg, rows.map((s) => s.step)) + 14, mr = 92;
+  const ml = measure(svg, rows.map((s) => s.step)) + 14, mr = 104;
   const x = d3.scaleLinear([0, d3.max(rows, (s) => Math.max(s.high || 0, s.mid || 0)) * 1.04], [ml, W - mr]).nice(), xt = x.ticks(W < 420 ? 3 : 5);
   svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'pb-gridline')
     .attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', mt).attr('y2', H - mb);
@@ -1063,12 +1166,12 @@ dash.draw('ld-chart', (el) => {
       svg.append('rect').attr('x', x(0)).attr('y', cy - 9).attr('width', Math.max(1, x(s.share) - x(0))).attr('height', 18).attr('rx', 3).attr('fill', c);
       svg.append('line').attr('x1', x(s.low)).attr('x2', x(s.high)).attr('y1', cy).attr('y2', cy).attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.5);
     }
-    svg.append('text').attr('class', 'pb-lab-strong').attr('x', W).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end')
-      .text(s.share == null ? 'not shown' : `${pct0(s.share)} · ${pgMoney(s.usd)}`);
+    svg.append('text').attr('class', 'pb-lab-strong').attr('x', s.share == null ? W : W - 54).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(s.share == null ? 'not shown' : pct0(s.share));
+    if (s.share != null) svg.append('text').attr('class', 'pb-lab').attr('x', W).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(pgMoney(s.usd));
     if (s.mid != null) svg.append('line').attr('x1', x(s.mid)).attr('x2', x(s.mid)).attr('y1', cy - 14).attr('y2', cy + 14).attr('stroke', 'var(--color-fg-muted)').attr('stroke-width', 2);
     svg.append('rect').attr('x', 0).attr('y', cy - rowH / 2).attr('width', W).attr('height', rowH).attr('fill', 'transparent')
       .on('pointermove', (ev) => {
-        tipLines(t, `${teamOf()} · seasons left: ${s.step.toLowerCase()}`, [
+        tipLines(t, `Seasons left: ${s.step.toLowerCase()}`, [
           [c, s.share == null ? 'Share not shown: too few players' : `${pct0(s.share)} of roster value (${pct0(s.low)} to ${pct0(s.high)})`],
           [null, `${s.players} players, ${s.transfers} of them transfers`], [null, `A4 median: ${ptPct(s.mid)}`]]);
         place(el, t, x(s.share ?? 0), d3.pointer(ev)[1]);
@@ -1211,30 +1314,15 @@ ptSortable('pt-sort', () => [ptSort, ptDir], (k, d) => { ptSort = k; ptDir = d; 
 ptSortable('pp-sort', () => [ppSort, ppDir], (k, d) => { ppSort = k; ppDir = d; });
 
 const ptAll = () => pick('portal_groups', (r) => r.group === 'All positions');
-const ptCarryOf = (move, group = 'All positions') => pick('portal_carry', (r) => r.move === move && r.group === group);
-dash.draw('pt-lede', (el) => {
-  const a = ptAll();
-  if (!a || !a.latest) { el.textContent = '—'; return; }
-  const asOf = d3.utcFormat('%B %-d')(new Date(a.latest + 'T00:00:00Z'));
-  const n = d3.format(',');
-  el.textContent = `${n(a.entered)} players at FBS programs have entered the transfer portal for 2027 or said they will, ${n(a.from_a4)} of them from the A4, as of ${asOf}. ${n(a.top_third)} were top-third producers at their position this season, and ${n(a.moved_before)} would be moving for at least the second time since 2024.`;
-});
 dash.draw('pt-tiles', (el) => {
-  el.replaceChildren();
-  const a = ptAll(), up = ptCarryOf('up'), stay = ptCarryOf('stayed'), wr = ptCarryOf('up', 'Wide Receiver'), wrS = ptCarryOf('stayed', 'Wide Receiver');
-  if (!a || !up || !stay) return;
-  const n = d3.format(',');
-  const tile = (k, v, p) => {
-    const box = document.createElement('article'); box.className = 'pb-find';
-    const kk = document.createElement('span'); kk.className = 'pb-find-k'; kk.textContent = k;
-    const vv = document.createElement('span'); vv.className = 'pb-find-v'; vv.textContent = v;
-    const pp = document.createElement('p'); pp.textContent = p;
-    box.append(kk, vv, pp); el.append(box);
-  };
-  tile('In the portal', n(a.entered), `from FBS programs, ${n(a.from_a4)} from the A4. ${n(a.entered - a.open)} ${a.entered - a.open === 1 ? 'has' : 'have'} a new school listed.`);
-  tile('Moved up, still produced', ptPct(up.share), `of top-third producers who moved up to the A4 last cycle were top third again (${up.again} of ${up.players}). Of those who stayed put, ${ptPct(stay.share)} were.`);
-  if (wr && wr.share != null && wrS) tile('Receivers moving up', ptPct(wr.share), `repeated as top-third producers (${wr.again} of ${wr.players}), against ${ptPct(wrS.share)} of receivers who stayed.`);
-  tile('No school listed', ptPct(a.last_none), `of last cycle's ${n(a.last_entered)} entries from FBS programs still have no new school in the data. ${ptPct(a.last_up)} moved up a level.`);
+  const a = ptAll(), n = d3.format(',');
+  if (!a || !a.latest) { el.replaceChildren(); return; }
+  stats(el, [
+    ['In the portal', n(a.entered), `From FBS programs, as of ${d3.utcFormat('%B %-d')(new Date(a.latest + 'T00:00:00Z'))}`],
+    ['From the A4', n(a.from_a4)],
+    ['Top-third producers', n(a.top_third), 'At their position this season'],
+    ['Moved before', n(a.moved_before), 'At least once since 2024'],
+  ]);
 });
 dash.draw('pt-rows', (tb) => {
   tb.replaceChildren();
@@ -1264,13 +1352,15 @@ dash.draw('pt-program-rows', (tb) => {
   if (!rows) return;
   const lv = ptParam('ptl', 'All'), on = ptParam('pto', 'All');
   for (const r of rows.filter((x) => lv === 'All' || x.level === lv).sort((a, b) => ptCompare(ppSort, ppDir)(a, b) || ptCompare('out_top_third', -1)(a, b) || a.team.localeCompare(b.team))) {
-    const tr = ptCells(tb, r.id, [[r.team], [r.conference], [r.out, 'num'], [r.out_top_third, 'num'], [ptPct(r.offense_out), 'num'], [ptPct(r.tackles_out), 'num'], [r.last_out, 'num'], [r.last_in, 'num']]);
+    const tr = ptCells(tb, r.id, [[r.team], [r.out, 'num'], [r.out_top_third, 'num'], [ptPct(r.offense_out), 'num'], [ptPct(r.tackles_out), 'num'], [r.last_out, 'num'], [r.last_in, 'num'], [r.conference]]);
     if (r.team === on) tr.className = 'pb-row-on';
     if (r.out && document.getElementById('pt-group')) {
       tr.style.cursor = 'pointer';
       tr.addEventListener('click', () => { ptSet({ pto: r.team, ptg: 'All', ptl: 'All' }); document.getElementById('pt-group').scrollIntoView({ block: 'center' }); });
     }
   }
+  tb.closest('table').classList.toggle('pb-pick', !!document.getElementById('pt-group'));
+  capTable(tb, 'portal', 15);
 });
 dash.draw('pt-last', (el) => {
   el.replaceChildren();
@@ -1294,7 +1384,7 @@ dash.draw('pt-last', (el) => {
     svg.append('text').attr('class', 'pb-lab-strong').attr('x', x(1) + 8).attr('y', cy).attr('dy', '0.32em').text(ptPct(r.last_up));
     svg.append('rect').attr('x', 0).attr('y', y).attr('width', W).attr('height', rowH).attr('fill', 'transparent')
       .on('pointermove', (ev) => {
-        tipLines(t, `${r.group} · ${d3.format(',')(r.last_entered)} entries`, parts.map(([k, name, c]) => [c, `${name}: ${ptPct(r[k])}`]));
+        tipLines(t, `${r.group}, ${d3.format(',')(r.last_entered)} entries`, parts.map(([k, name, c]) => [c, `${name}: ${ptPct(r[k])}`]));
         place(el, t, d3.pointer(ev)[0], d3.pointer(ev)[1]);
       })
       .on('pointerleave', () => { t.hidden = true; });
@@ -1369,21 +1459,14 @@ dash.draw('pv-lede', (el) => {
     : `Not ready to price a player. The model finds the players who get paid, but its dollar figures miss: ${c.inside} of ${c.revenue_share} reported revenue-share deals landed inside our range, and the other ${c.above + c.below} were ${c.below ? 'outside' : 'above'} it. Use the ranks as a guide and don't quote the dollars.`;
 });
 dash.draw('pv-tiles', (el) => {
-  el.replaceChildren();
-  const c = pvCheck();
-  if (!c) return;
-  const tile = (k, v, p) => {
-    const box = document.createElement('article'); box.className = 'pb-find';
-    const kk = document.createElement('span'); kk.className = 'pb-find-k'; kk.textContent = k;
-    const vv = document.createElement('span'); vv.className = 'pb-find-v'; vv.textContent = v;
-    const tx = document.createElement('p'); tx.textContent = p;
-    box.append(kk, vv, tx); el.append(box);
-  };
-  tile('Finds the right players', `${c.top_tenth} of ${c.found}`, 'players with a reported deal rank in the top tenth of their position.');
-  if (c.median_miss != null) tile('Typical miss in dollars', pct0(c.median_miss), `between our middle figure and the reported one, on ${c.revenue_share} revenue-share deals. That is too few to be sure of the size.`);
-  if (c.order != null) tile('Puts deals in order', c.order.toFixed(2), `rank correlation with the reported amounts, where 1 is perfect. Giving every player his position's average scores ${c.order_average.toFixed(2)}, ${c.order_average > c.order ? 'which is better' : 'which is worse'}.`);
-  const t = c.top_end;
-  if (t && t.qb_p99_needed) tile('Top of the market', pvUsd(t.qb_p99_needed), `is the lowest 99th percentile for quarterbacks that fits the reported deals. The other tabs now use it. The estimates here don't, so that the deals stay a fair test.`);
+  const c = pvCheck(), t = c && c.top_end;
+  if (!c) { el.replaceChildren(); return; }
+  stats(el, [
+    ['Finds the right players', `${c.top_tenth} of ${c.found}`, 'Players with a reported deal who rank in the top tenth of their position'],
+    ...(c.median_miss != null ? [['Typical miss in dollars', pct0(c.median_miss), `On only ${c.revenue_share} revenue-share deals`]] : []),
+    ...(c.order != null ? [['Puts deals in order', c.order.toFixed(2), `1 is perfect. Position averages alone score ${c.order_average.toFixed(2)}`]] : []),
+    ...(t && t.qb_p99_needed ? [['Top of the market', pvUsd(t.qb_p99_needed), "Lowest 99th percentile for quarterbacks that fits the deals. The other tabs use it; these estimates don't"]] : []),
+  ]);
 });
 dash.draw('pv-deals', (tb) => {
   tb.replaceChildren();
@@ -1429,29 +1512,16 @@ dash.draw('kp-team-select', (sel) => {
   sel.value = teamOf();
   sel.onchange = () => dash.setParams({ team: sel.value });
 });
-dash.draw('kp-lede', (el) => {
-  const r = kpOf(), s = kpSum();
-  if (!r || !s) { el.textContent = '—'; return; }
-  const [peers, where] = kpPeers(r);
-  el.textContent = `Keeping everyone who can come back would cost ${r.team} about ${fmtM(r.cost)} in revenue share at this year's A4 rates, ${kpRank(peers, r)} of ${peers.length} ${where}. That is ${r.players} players with a season left who weren't in the portal as of ${kpDay(s.as_of)}.` +
-    (r.fifth_cost != null ? ` ${fmtM(r.fifth_cost)} of it is for ${r.fifth_players} players who can use a fifth season in ${s.cycle}.` : '');
-});
 dash.draw('kp-tiles', (el) => {
-  el.replaceChildren();
   const r = kpOf(), s = kpSum();
-  if (!r || !s) return;
-  const tile = (k, v, p) => {
-    const a = document.createElement('article'); a.className = 'pb-find';
-    const kk = document.createElement('span'); kk.className = 'pb-find-k'; kk.textContent = k;
-    const vv = document.createElement('span'); vv.className = 'pb-find-v'; vv.textContent = v;
-    const pp = document.createElement('p'); pp.textContent = p;
-    a.append(kk, vv, pp); el.append(a);
-  };
-  const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
-  tile('Cost to keep', fmtM(r.cost), `${fmtM(r.low)} to ${fmtM(r.high)}. The A4 median is ${fmtM(s.median_cost)}.`);
-  tile('Fifth-year players', r.fifth_cost == null ? '—' : fmtM(r.fifth_cost), `for ${n(r.fifth_players, 'player', 'players')} who enrolled in ${s.cycle - 4}. Each can also turn pro or finish school, so this is the least certain part.`);
-  tile('Leaving', r.leaving_value == null ? '—' : fmtM(r.leaving_value), `of market value: ${n(r.portal, 'player', 'players')} in the portal and ${r.done} whose five years are up.`);
-  tile('Against the new allowance', pct0(r.cost / s.fund), `of the ${fmtM(s.fund)} a year the bill would let a school spend above the cap to keep players. That allowance covers every sport.`);
+  if (!r || !s) { el.replaceChildren(); return; }
+  const [peers, where] = kpPeers(r), rank = kpRank(peers, r), n = (k) => `${k} ${k === 1 ? 'player' : 'players'}`;
+  stats(el, [
+    ['Cost to keep everyone', fmtM(r.cost), `Likely ${fmtM(r.low)} to ${fmtM(r.high)}`, `${n(r.players)}, ${rank} of ${peers.length} ${where}`],
+    ['Fifth-year players', r.fifth_cost == null ? '—' : fmtM(r.fifth_cost), `${n(r.fifth_players)} who enrolled in ${s.cycle - 4}`],
+    ['Leaving', r.leaving_value == null ? '—' : fmtM(r.leaving_value), `${r.portal} in the portal, ${r.done} with five years up`],
+    ['Share of the new allowance', pct0(r.cost / s.fund), `Of the ${fmtM(s.fund)} a year in the bill, for all sports`],
+  ]);
 });
 const kpGroupRows = () => (rowsOf('retention_groups') || []).filter((g) => g.team === teamOf()).sort((a, b) => orderBy([...POS_ORDER, 'Specialists and other'])(a.group, b.group));
 dash.draw('kp-groups', (el) => {
@@ -1478,7 +1548,7 @@ dash.draw('kp-groups', (el) => {
     if (r.cost != null) svg.append('circle').attr('cx', x(r.cost)).attr('cy', cy).attr('r', 5).attr('fill', c).attr('stroke', 'var(--color-panel)').attr('stroke-width', 2);
     svg.append('rect').attr('x', 0).attr('y', cy - rowH / 2).attr('width', W).attr('height', rowH).attr('fill', 'transparent')
       .on('pointermove', (ev) => {
-        tipLines(t, `${teamOf()} · ${r.group}`, [
+        tipLines(t, r.group, [
           [c, r.cost == null ? `${r.players} could come back, cost not shown` : `${pgMoney(r.cost)} for ${r.players} players (${pgMoney(r.low)} to ${pgMoney(r.high)})`],
           [null, `Median: ${r.mid == null ? '—' : pgMoney(r.mid)}`]]);
         place(el, t, x(r.cost ?? r.mid ?? 0), d3.pointer(ev)[1]);
@@ -1526,11 +1596,29 @@ dash.draw('kp-program-rows', (tb) => {
   tb.replaceChildren();
   const cf = ptParam('kpc', 'All');
   for (const r of kpRows().filter((x) => cf === 'All' || x.conference === cf).sort((a, b) => ptCompare(kpSort, kpDir)(a, b) || a.team.localeCompare(b.team))) {
-    const tr = ptCells(tb, r.id, [[r.team], [r.conference], [fmtM(r.cost), 'num'], [`${fmtM(r.low)} to ${fmtM(r.high)}`, 'num'], [ptPct(r.kept_share), 'num'],
-      [r.fifth_cost == null ? '—' : fmtM(r.fifth_cost), 'num'], [r.leaving_value == null ? '—' : fmtM(r.leaving_value), 'num'], [r.portal, 'num'], [r.done, 'num']]);
+    const tr = ptCells(tb, r.id, [[r.team], [fmtM(r.cost), 'num'], [`${fmtM(r.low)} to ${fmtM(r.high)}`, 'num'], [ptPct(r.kept_share), 'num'],
+      [r.fifth_cost == null ? '—' : fmtM(r.fifth_cost), 'num'], [r.leaving_value == null ? '—' : fmtM(r.leaving_value), 'num'], [r.portal, 'num'], [r.done, 'num'], [r.conference]]);
     if (r.team === teamOf()) tr.className = 'pb-row-on';
     tr.style.cursor = 'pointer';
     tr.addEventListener('click', () => { dash.setParams({ team: r.team }); document.getElementById('kp-team').scrollIntoView({ block: 'center' }); });
   }
+  capTable(tb, 'retention', 15);
+});
+
+// ---- the address keeps the view, so a link such as #program?team=Ole+Miss opens it
+const LINKED = { team: 'LSU', conf: 'All', kpc: 'All', ptl: 'All', cut: 'A4', position: 'Linebacker', cohort: 'A4' };
+{
+  const [tab, query] = location.hash.slice(1).split('?');
+  if (query && [...document.querySelectorAll('.pb-tab')].some((b) => b.dataset.tab === tab)) {
+    const asked = Object.fromEntries([...new URLSearchParams(query)].filter(([k]) => k in LINKED));
+    if (asked.team && !(rowsOf('rosters') || []).some((r) => r.team === asked.team)) delete asked.team;
+    showTab(tab);
+    dash.setParams(asked);
+  }
+}
+dash.onData(() => {
+  const p = dash.params(), tab = document.querySelector('.pb-tab[aria-selected="true"]').dataset.tab;
+  const q = new URLSearchParams(Object.entries(LINKED).filter(([k, usual]) => p[k] && p[k] !== usual).map(([k]) => [k, p[k]])).toString();
+  if (location.hash || q || tab !== 'overview') dash.setLink(tab + (q ? '?' + q : ''));
 });
 </script>

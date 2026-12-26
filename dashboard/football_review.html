@@ -15,7 +15,7 @@
 .fv-verdict b { font-weight: 500; }
 .fv-verdict span:last-child { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); line-height: 1.5; }
 @media (max-width: 720px) { .fv-verdict { grid-template-columns: minmax(0, 1fr) auto; } .fv-verdict span:last-child { grid-column: 1 / -1; } }
-.fv-list { margin: 0; padding-left: 1.25rem; display: grid; gap: 8px; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); line-height: 1.5; max-width: 80ch; }
+.fv-list { overflow-wrap: anywhere; grid-template-columns: minmax(0, 1fr); margin: 0; padding-left: 1.25rem; display: grid; gap: 8px; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); line-height: 1.5; max-width: 80ch; }
 .pb .fv-list b { color: var(--color-fg); font-weight: 500; }
 .fv-flow { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); counter-reset: step; }
 .fv-step { background: var(--pb-inner); border-radius: calc(var(--cds-radius) - 2px); box-shadow: 0 0 0 1px var(--color-border-line), var(--pb-shadow-xs); padding: 12px; display: grid; gap: 4px; align-content: start; }
