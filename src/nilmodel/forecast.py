@@ -135,8 +135,9 @@ def tables(con: duckdb.DuckDBPyConnection, f: dict, today: dt.date | None = None
     cycle, rules, today = f["cycle"], f["rules"], (today or dt.datetime.now(dt.timezone.utc).date()).isoformat()
     status = "open" if today <= rules["window_closes"] else "early" if today <= rules["counts_through"] else "final"
     p = kp.players(con, cycle)
-    done = p[p.status == "done"].groupby("team").size()
-    p = p[p.enrolled >= cycle - kp.YEARS + 1].reset_index(drop=True)           # everyone eligible to return, as in `risk`
+    can = p.enrolled >= cycle - kp.YEARS + 1
+    others = p[(p.status != "back") & ~can].groupby("team").size()             # leaving, but not eligible to return
+    p = p[can].reset_index(drop=True)                                         # everyone eligible to return, as in `risk`
     on_list = kp._left(con, "cfbd_portal_next", f"WHERE transferDate IS NULL OR left(CAST(transferDate AS VARCHAR), 10) <= '{rules['counts_through']}'")
     known = set(f["entries"])
     who = list(zip(p.key, p.team))
@@ -152,7 +153,7 @@ def tables(con: duckdb.DuckDBPyConnection, f: dict, today: dt.date | None = None
     scored = status != "open"
     programs = []
     for i, r in enumerate(rows):
-        few = some(n[r["id"]]) or some(was[r["id"]]) or some(done.get(r["id"], 0))     # the portal and retention views give the rest
+        few = some(n[r["id"]]) or some(was[r["id"]]) or some(others.get(r["id"], 0))     # the portal and retention views give the rest
         programs.append({"id": r["id"], "team": r["id"], "conference": r["conference"], "forecast": r["share"], "low": r["low"], "high": r["high"],
                          "rank": r["rank"], "forecast_players": r["players"], "players": int(n[r["id"]]), "actual": None if few else round(float(a[i]), 2) + 0.0,
                          "inside": bool(s["inside"][i]) if scored else None})

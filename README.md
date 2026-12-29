@@ -41,10 +41,10 @@ The two reports are never compared or combined.
 
 - [Football Roster Market](https://claude.ai/artifact/9v4QgdKc6xqCNpqV6FuWuB), for NIL analysts and roster managers: an
   overview of the A4 football market, one program's season, how many seasons its roster has left and how much of it could still leave (`nil retention`), the transfer portal (who has entered, what each produced,
-  what the position pays, and how last cycle's moves turned out; `nil portal`; the public site shows it by position and
+  what the position pays, how last cycle's moves turned out, and what each program lost and gained; `nil portal`; the public site shows it by position and
   program only, without the list of players), what each program would pay at market rates to keep the players who can come
   back (`nil retention`), an offer check, pay by position, each A4 roster's market value against its
-  on-field value under SP+, ESPN FPI, SRS and Elo (median and range; `nil ratings`), and expectations: SP+ and
+  on-field value under SP+, ESPN FPI, SRS and Elo (median and range; `nil ratings`), a report card on our own portal forecast, and expectations: SP+ and
   BCF Toys FEI pre-game projections (from CollegeFootballRatings2026's weekly files) against results, with a
   week-by-week walk through the season. The page has no betting content (no lines, picks or units), so it suits
   athletic department staff.
@@ -106,6 +106,9 @@ nil portal --fresh               # transfer portal entries, production and last 
                                  # named players go to data/private/, which git ignores
 nil retention                    # cost of keeping each A4 program's returning players, and each roster's value by seasons of
                                  # eligibility left, and how much could still enter the portal (after `nil ratings` and `nil portal`)
+                                 # also grades our December 25 forecast of who would leave (data/forecasts/) and prices what each
+                                 # program lost and gained in the portal
+nil portal-moves --check         # once a year: how far to discount players moving up, and whether a net gain meant a better team
 nil risk-fit                     # once a year: refit the risk-of-leaving model on the last two portal cycles (7 CFBD calls); add each
                                  # winter's new head coaches to data/players/coach_changes.csv first
 nil player-values                # prototype: a revenue-share range per A4 player, tested on data/private/deals.csv

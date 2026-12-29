@@ -1013,7 +1013,7 @@ dash.draw('release-rows', (tb) => {
 
 // ---- rosters: market value against on-field value
 const fmtM = (v) => (v < 0 ? '-' : '') + '$' + (Math.abs(v) / 1e6).toFixed(1) + 'M';
-const fmtSigned = (v) => (v >= 0 ? '+' : '−') + fmtM(Math.abs(v));
+const fmtSigned = (v) => (v === 0 ? '$0' : (v > 0 ? '+' : '−') + fmtM(Math.abs(v)));
 const confRows = () => {
   const rows = rowsOf('rosters');
   if (!rows) return null;

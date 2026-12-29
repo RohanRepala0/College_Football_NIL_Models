@@ -91,10 +91,22 @@ def _left(con: duckdb.DuckDBPyConnection, table: str, where: str = "") -> set[tu
     return set(zip(e.key, e.origin))
 
 
-def _pay(con: duckdb.DuckDBPyConnection, p: pd.DataFrame) -> np.ndarray:
+_transports: dict[str, dict] = {}      # fitting the pay curves takes seconds, and one run prices many rosters on the same release
+
+
+def transports(con: duckdb.DuckDBPyConnection) -> dict:
+    """The A4 football pay curves of the latest CSC releases, fit once per release."""
     from . import simulate as sim
 
-    return pl.pay_draws(p, sim.football_transports(con.execute("SELECT * FROM csc_latest").df()))
+    df = con.execute("SELECT * FROM csc_latest").df()
+    key = "|".join(sorted(set(df.payload_sha256)))
+    if key not in _transports:
+        _transports[key] = sim.football_transports(df)
+    return _transports[key]
+
+
+def _pay(con: duckdb.DuckDBPyConnection, p: pd.DataFrame) -> np.ndarray:
+    return pl.pay_draws(p, transports(con))
 
 
 def players(con: duckdb.DuckDBPyConnection, cycle: int = 2027) -> pd.DataFrame:

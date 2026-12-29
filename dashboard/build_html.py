@@ -27,7 +27,8 @@ PRIVATE_MARKS = re.compile(r"[ \t]*<!-- private:(\w+) -->\n?(.*?)<!-- /private -
 DATASETS = ["cohorts", "curves", "releases", "validation", "rosters", "roster_groups", "totals", "season_games", "nil_flow",
             "football_validation", "portal", "portal_groups", "portal_programs", "portal_carry",
             "retention_programs", "retention_groups", "retention_summary", "ladder_steps", "ladder_programs", "ladder_summary",
-            "risk_programs", "risk_summary", "player_values", "player_deals", "player_check"]
+            "risk_programs", "risk_summary", "forecast_programs", "forecast_tests", "forecast_summary",
+            "moves_programs", "moves_groups", "moves_summary", "player_values", "player_deals", "player_check"]
 DEFAULT_PARAMS = {"cohort": "A4", "cut": "A4", "gender": "men", "nil": 40000, "position": "Linebacker",
                   "report": "revenue_share", "rs": 150000, "sport": "Football"}
 

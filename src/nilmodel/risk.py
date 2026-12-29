@@ -216,13 +216,13 @@ def tables(con: duckdb.DuckDBPyConnection, season: int = 2026, fitted: dict | No
     full, base = _by_team(team, v, p0), float(roster.mean())
     rank = lambda a, i: int((a > a[i]).sum()) + 1                                                          # noqa: E731
 
-    rec, done = records(con, season, season), kp.players(con, season + 1)
-    done = done[done.status == "done"].groupby("team").size()
+    rec, others = records(con, season, season), kp.players(con, season + 1)
+    others = others[(others.status != "back") & (others.enrolled < season + 2 - kp.YEARS)].groupby("team").size()      # leaving, but not eligible to return
     programs = []
     for i, t in enumerate(names):
         m = team == i
         n = int(gone[m].sum())
-        few = 0 < n < pl.MIN_PLAYERS or 0 < int(done.get(t, 0)) < pl.MIN_PLAYERS    # the retention view gives the two together
+        few = 0 < n < pl.MIN_PLAYERS or 0 < int(others.get(t, 0)) < pl.MIN_PLAYERS    # the retention view gives the two together
         moved = {"full_share": r2(full[i]), "from_coach": r2(full[i] - kept[i]), "from_record": r2(kept[i] - roster[i])}
         programs.append({
             "id": t, "team": t, "conference": p.conference[m].iloc[0], "players": int(m.sum()), "portal_players": n,

@@ -252,7 +252,7 @@ def portal_cmd(cycle: int = typer.Option(2027, help="The portal cycle: the seaso
 @app.command("retention")
 def retention_cmd(cycle: int = typer.Option(2027, help="The season players would come back for.")):
     """What each A4 program's returning players would cost, how many seasons its roster has left and how much could still leave (after `nil ratings` and `nil portal`)."""
-    from . import ladder, risk
+    from . import forecast, ladder, moves, risk
     from . import retention as kp
     from .fetch import Fetcher
 
@@ -261,7 +261,18 @@ def retention_cmd(cycle: int = typer.Option(2027, help="The season players would
     paths = kp.export(con, cycle) + ladder.export(con, cycle - 1)
     if risk.ready(con, cycle - 1):
         paths += risk.export(con, cycle - 1)
+    paths += forecast.export(con, cycle) + moves.export(con)
     for path in paths:
+        typer.echo(f"wrote {path} ({path.stat().st_size:,} bytes)")
+
+
+@app.command("portal-moves")
+def portal_moves_cmd(check: bool = typer.Option(False, help="Also rerun last cycle's checks (reports/portal_moves.md; needs `nil ratings`).")):
+    """What each A4 roster lost and gained in the portal, this cycle and last (`nil retention` runs it too)."""
+    from . import moves
+
+    con = _con()
+    for path in ([moves.report(con)] if check else []) + moves.export(con):          # the export quotes the check
         typer.echo(f"wrote {path} ({path.stat().st_size:,} bytes)")
 
 

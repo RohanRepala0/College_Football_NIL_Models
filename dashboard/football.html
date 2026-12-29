@@ -4,6 +4,11 @@
 .ld-sw-range { border-radius: 0; width: 12px; height: 2px; background: var(--color-fg); }
 .ld-sw-mid { border-radius: 0; width: 2px; height: 12px; background: var(--color-fg-muted); }
 .pb-sw-ring { background: none; border: 1.5px solid var(--color-fg-muted); box-sizing: border-box; }
+.gl-sw-net { width: 8px; height: 8px; border-radius: 50%; background: var(--color-fg); }
+.gr-tests td { white-space: normal; vertical-align: top; }
+.gr-tests td:first-child { min-width: 11rem; }
+.gr-tests td:nth-child(2) { min-width: 13rem; color: var(--color-fg-muted); }
+.gr-tests td:nth-child(n+3) { min-width: 8rem; }
 .pt-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; color: var(--color-fg-muted); }
 .pt-tight th, .pt-tight td { padding-inline: 10px; }
 .pt-sw-none { background: var(--cds-chart-grid); }
@@ -55,6 +60,10 @@
     <button role="tab" data-tab="rosters" aria-selected="false">Rosters</button>
     <button role="tab" data-tab="portal" aria-selected="false">Portal</button>
     <button role="tab" data-tab="expectations" aria-selected="false">Expectations</button>
+  </nav>
+  <nav class="pb-views" role="tablist" aria-label="Method views" hidden>
+    <button role="tab" data-tab="method" aria-selected="false">How it works</button>
+    <button role="tab" data-tab="grades" aria-selected="false">Forecast grades</button>
   </nav>
 
   <section class="pb-page" id="view-overview">
@@ -181,6 +190,7 @@
           </div>
           <p data-draw="rk-test" data-source="risk_summary">—</p>
         </details>
+        <button class="pb-go" data-go="grades">See how this forecast is graded</button>
       </article>
     </div>
     <article class="pb-card">
@@ -201,6 +211,41 @@
 
   <section class="pb-page" id="view-portal" hidden>
     <div class="pb-stats" data-draw="pt-tiles" data-source="portal_groups"></div>
+    <article class="pb-card">
+      <div class="pb-h"><h2>Portal gains and losses</h2><button class="pb-i" aria-label="About portal gains and losses" aria-expanded="false"></button><div class="pb-note">
+        <p>What the players leaving and joining each A4 program would be paid in revenue share, at this year's A4 rates and on the season they just played. A player counts as joining once his new school is listed, so early in a cycle nearly everything is a loss.</p>
+        <p>Players moving up from the rest of FBS are marked down for the step in competition. High school signees and the draft aren't counted, and neither side is shown when it covers one or two players.</p></div></div>
+      <div class="pb-filters">
+        <div class="pb-seg" role="group" aria-label="Portal cycle">
+          <button data-set="glc" data-value="2027" aria-pressed="true">2027 so far</button>
+          <button data-set="glc" data-value="2026" aria-pressed="false">2026</button>
+        </div>
+      </div>
+      <p data-draw="gl-note" data-source="moves_summary">—</p>
+      <div class="pb-legend">
+        <span><i class="pb-sw" data-color="3"></i>Left</span>
+        <span><i class="pb-sw" data-color="0"></i>Joined</span>
+        <span><i class="pb-sw gl-sw-net"></i>Net (figure on the right)</span>
+      </div>
+      <div class="pb-chart" data-draw="gl-chart" data-source="moves_programs"></div>
+      <button class="pb-go" data-all="moves">Show all</button>
+      <details class="pb-more"><summary>Show table</summary>
+        <div class="pb-scroll">
+          <table class="pb-table pb-pick" data-source="moves_programs" data-row-key="id">
+            <thead><tr>
+              <th data-field="team"><button data-gl-sort="team">Program</button></th>
+              <th class="num" data-field="out"><button data-gl-sort="out">Left</button></th>
+              <th class="num" data-field="out_value"><button data-gl-sort="out_value">Value left</button></th>
+              <th class="num" data-field="in"><button data-gl-sort="in">Joined</button></th>
+              <th class="num" data-field="in_value"><button data-gl-sort="in_value">Value joined</button></th>
+              <th class="num" data-field="net"><button data-gl-sort="net">Net</button></th>
+              <th class="num" data-field="low">Likely range</th><th data-field="conference">Conference</th>
+            </tr></thead>
+            <tbody data-draw="gl-rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </article>
     <!-- private:portal -->
     <article class="pb-card">
       <div class="pb-h"><h2>Players in the portal</h2><button class="pb-i" aria-label="About the player list" aria-expanded="false"></button><div class="pb-note">
@@ -307,7 +352,7 @@
       <label>Program <select id="kp-team" data-draw="kp-team-select" data-source="retention_programs"></select></label>
     </div>
     <div class="pb-stats" data-draw="kp-tiles" data-source="retention_programs"></div>
-    <p class="pb-foot">Estimates at 2026 revenue-share rates, not contracts.</p>
+    <p class="pb-foot">Estimates at 2026 revenue-share rates, not contracts. <span data-draw="kp-in" data-source="moves_programs">—</span></p>
     <div class="pb-grid">
       <article class="pb-card">
         <div class="pb-h"><h2>Cost to keep, by position</h2><button class="pb-i" aria-label="About cost to keep" aria-expanded="false"></button><div class="pb-note">
@@ -327,6 +372,7 @@
             <thead><tr>
               <th data-field="group">Position</th><th class="num" data-field="players">Can return</th><th class="num" data-field="fifth_players">Fifth-year</th>
               <th class="num" data-field="cost">Cost</th><th class="num" data-field="portal">In portal</th><th class="num" data-field="done">Five years up</th>
+              <th class="num" data-source="moves_groups" data-field="in">Joining</th>
             </tr></thead>
             <tbody data-draw="kp-group-rows"></tbody>
           </table>
@@ -577,6 +623,9 @@
       <details><summary>Who could still leave</summary>
         <p>Comes from a model of who entered the portal in the last two cycles. It uses seasons left, an earlier transfer, a new head coach, the team's record before the bowls, a player's place at the position, recruiting rating and whether they play quarterback. Players already in the portal count as gone, and the rest keep what is left of their chance if this cycle ends as big as the last one. It covers the portal, not the draft, and it describes a program: it can't say which player will leave.</p>
       </details>
+      <details><summary>Portal gains and losses</summary>
+        <p>Prices everyone who leaves or joins at the same A4 rates, on the season they just played, so a move between two A4 programs adds up to zero. Players moving up from the rest of FBS have their production lowered by 29 percentile points first: that is how much less they produced than A4 transfers with the same numbers before the move (80% range 25 to 33). Players from below FBS are priced on their recruiting or portal rating alone.</p>
+      </details>
       <details><summary>Expected wins</summary>
         <p>Add up each game's chance of winning: the normal probability of the pre-game projected margin, given how far projections have missed final margins this season (a standard deviation of <span data-draw="pg-sigma" data-source="program_records">—</span> points).</p>
       </details>
@@ -597,12 +646,59 @@
       </details>
     </article>
   </section>
+
+  <section class="pb-page" id="view-grades" hidden>
+    <div class="pb-stats" data-draw="gr-tiles" data-source="forecast_summary"></div>
+    <article class="pb-card">
+      <div class="pb-h"><h2>Four tests, set before the window opened</h2><button class="pb-i" aria-label="About the four tests" aria-expanded="false"></button><div class="pb-note">
+        <p>The forecast is the share of each program's returning value that would enter the portal after December 25. The earlier columns show how the same model would have done, forecasting each cycle from the other one.</p>
+        <p>A flat guess gives every program the same share. A miss is how far the forecast was from the result, in percentage points.</p></div></div>
+      <div class="pb-scroll">
+        <table class="pb-table pt-tight gr-tests" data-source="forecast_tests" data-row-key="id">
+          <thead><tr>
+            <th data-field="id">Test</th><th data-field="need">Passes if</th><th data-field="past">2025 cycle</th><th data-field="past">2026 cycle</th><th data-field="value">This cycle</th>
+          </tr></thead>
+          <tbody data-draw="gr-tests"></tbody>
+        </table>
+      </div>
+    </article>
+    <article class="pb-card">
+      <div class="pb-h"><h2>Forecast and result by program</h2><button class="pb-i" aria-label="About forecast and result by program" aria-expanded="false"></button><div class="pb-note">
+        <p>Sorted by the forecast, highest first. A program has no result dot when it, or the players already in the portal on December 25, comes to one or two players. It is still graded, and the table gives its player counts.</p></div></div>
+      <div class="pb-legend">
+        <span><i class="pb-sw ld-sw-mid"></i>Forecast</span>
+        <span><i class="pb-sw ld-sw-range"></i>Likely range (80%)</span>
+        <span><i class="pb-sw" data-color="0"></i><span data-draw="gr-dot" data-source="forecast_summary">—</span></span>
+      </div>
+      <div class="pb-chart" data-draw="gr-chart" data-source="forecast_programs"></div>
+      <button class="pb-go" data-all="grades">Show all</button>
+      <details class="pb-more"><summary>Show table</summary>
+        <div class="pb-scroll">
+          <table class="pb-table" data-source="forecast_programs" data-row-key="id">
+            <thead><tr>
+              <th data-field="team"><button data-gr-sort="team">Program</button></th>
+              <th class="num" data-field="forecast"><button data-gr-sort="forecast">Forecast</button></th><th class="num" data-field="low">Likely range</th>
+              <th class="num" data-field="actual"><button data-gr-sort="actual">Entered since</button></th>
+              <th class="num" data-field="forecast_players"><button data-gr-sort="forecast_players">Players forecast</button></th>
+              <th class="num" data-field="players"><button data-gr-sort="players">Players since</button></th><th data-field="inside">Result</th>
+            </tr></thead>
+            <tbody data-draw="gr-rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </article>
+    <details class="pb-more pb-about"><summary>About the forecast and how it is graded</summary>
+      <p data-draw="gr-about" data-source="forecast_summary">—</p>
+      <p>A player counts once the portal lists him and didn't on December 25. One who withdraws or goes back counts as staying. Last cycle 95% of A4 entries were in within 15 days of the window closing, which is why entries count through January 31.</p>
+      <p>The "Who could still leave" card shows today's estimate, which moves as players enter. The forecast here never changes.</p>
+    </details>
+  </section>
 </div>
 
 <script>
 // ---- football page: the shared page script runs first and provides the helpers used here.
-Object.assign(LINKED, { team: 'LSU', ptl: 'All', ptg: 'All', pto: 'All', ptq: '', pvg: 'All', pvt: 'All', pvq: '' });
-document.querySelectorAll('.ov-row').forEach((b) => b.addEventListener('click', () => {
+Object.assign(LINKED, { team: 'LSU', ptl: 'All', ptg: 'All', pto: 'All', ptq: '', pvg: 'All', pvt: 'All', pvq: '', glc: '2027' });
+document.querySelectorAll('.ov-row, .pb-go[data-go]').forEach((b) => b.addEventListener('click', () => {
   showTab(b.dataset.go, true);
   reset();
   const more = b.dataset.open && document.getElementById(b.dataset.open);
@@ -1389,7 +1485,141 @@ dash.draw('kp-groups', (el) => {
 });
 dash.draw('kp-group-rows', (tb) => {
   tb.replaceChildren();
-  for (const r of kpGroupRows()) addRow(tb, r.id, [[r.group], [r.players, 'num'], [r.fifth_players, 'num'], [r.cost == null ? '—' : pgMoney(r.cost), 'num'], [r.portal, 'num'], [r.done, 'num']]);
+  const now = String((kpSum() || {}).cycle), joining = new Map((rowsOf('moves_groups') || []).filter((g) => String(g.cycle) === now && g.team === teamOf()).map((g) => [g.group, g.in]));
+  for (const r of kpGroupRows()) addRow(tb, r.id, [[r.group], [r.players, 'num'], [r.fifth_players, 'num'], [r.cost == null ? '—' : pgMoney(r.cost), 'num'], [r.portal, 'num'], [r.done, 'num'], [joining.get(r.group) || 0, 'num']]);
+});
+dash.draw('kp-in', (el) => {
+  const r = kpOf(), s = kpSum(), m = r && s && (rowsOf('moves_programs') || []).find((x) => x.cycle === s.cycle && x.team === r.team);
+  el.textContent = !m ? '' : m.in === 0 ? `No portal player has picked ${r.team} yet.`
+    : m.in_value == null ? `${rkCount(m.in)} from the portal ${m.in === 1 ? 'has' : 'have'} picked ${r.team}, too few to put a value on.`
+      : `${rkCount(m.in)} from the portal have picked ${r.team}, worth ${fmtM(m.in_value)}. With them, this roster would cost about ${fmtM(r.cost + m.in_value)}.`;
+});
+
+// ---- portal gains and losses, at one set of rates
+const glCycle = () => Number(choice('glc'));
+const glRows = () => (rowsOf('moves_programs') || []).filter((r) => r.cycle === glCycle());
+dash.draw('gl-note', (el) => {
+  const all = rowsOf('moves_summary') || [], s = all.find((r) => r.cycle === glCycle());
+  if (!s) { el.textContent = '—'; return; }
+  const n = d3.format(','), hidden = s.programs - s.shown;
+  const left = `${n(s.out)} players${s.cycle === all[0].cycle ? ' who could have returned' : ''} left A4 programs${s.out_value == null ? '' : `, worth ${fmtM(s.out_value)}`}`;
+  const joined = s.in === 0 ? 'none has picked an A4 school' : `${n(s.in)} ${s.in === 1 ? 'has' : 'have'} joined one${s.in_value == null ? '' : `, worth ${fmtM(s.in_value)}`}`;
+  el.textContent = s.cycle === all[0].cycle ? `As of ${kpDay(s.as_of)}, ${left}, and ${joined}.${hidden ? ` ${hidden} programs with one or two players on a side aren't shown.` : ''}`
+    : `Last cycle ${left}, and ${joined.replace('have joined', 'joined')}.${s.corr_change == null ? '' : ` A net gain didn't mean a better team: it had almost no link to how much a team's SP+ rating changed (correlation ${s.corr_change.toFixed(2)}).`}`;
+});
+dash.draw('gl-chart', (el) => {
+  el.replaceChildren();
+  const sorted = glRows().filter((r) => r.net != null).sort((a, b) => b.net - a.net || a.team.localeCompare(b.team));
+  if (!sorted.length) return;
+  const shown = listOpen('moves', sorted.length, 20) ? sorted : [...sorted.slice(0, 10), null, ...sorted.slice(-10)];
+  const W = Math.max(260, el.clientWidth), rowH = 20, mt = 6, mb = 26, H = mt + shown.length * rowH + mb;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('role', 'img').attr('aria-label', `Value left and joined through the portal by program, ${glCycle()} cycle, from ${sorted[0].team} at ${fmtSigned(sorted[0].net)} net to ${sorted[sorted.length - 1].team} at ${fmtSigned(sorted[sorted.length - 1].net)}`);
+  const ml = measure(svg, sorted.map((r) => r.team)) + 12, mr = measure(svg, sorted.map((r) => fmtSigned(r.net))) + 14;
+  const x = d3.scaleLinear([-d3.max(sorted, (r) => r.out_value) * 1.03, d3.max(sorted, (r) => r.in_value) * 1.03], [ml, W - mr]), xt = x.ticks(W < 420 ? 3 : 6), t = tip(el);
+  svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'pb-gridline')
+    .attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', mt).attr('y2', H - mb);
+  svg.append('g').attr('class', 'pb-axis').selectAll('text').data(xt).join('text')
+    .attr('x', (v) => x(v)).attr('y', H - 8).attr('text-anchor', 'middle').text((v) => (v === 0 ? '$0' : fmtM(Math.abs(v))));
+  shown.forEach((r, i) => {
+    const cy = mt + i * rowH + rowH / 2;
+    if (!r) { svg.append('text').attr('class', 'pb-lab').attr('x', ml - 12).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(`${sorted.length - 20} between`); return; }
+    const bar = (a, b, c) => b > a && svg.append('rect').attr('x', x(a)).attr('y', cy - 6).attr('width', Math.max(1, x(b) - x(a))).attr('height', 12).attr('rx', 2).attr('fill', c);
+    svg.append('text').attr('class', 'pb-lab').attr('x', ml - 12).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(r.team);
+    bar(-r.out_value, 0, dash.colors[3]);
+    bar(0, r.in_value, dash.colors[0]);
+    svg.append('circle').attr('cx', x(r.net)).attr('cy', cy).attr('r', 4).attr('fill', 'var(--color-fg)').attr('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    svg.append('text').attr('class', 'pb-lab-strong').attr('x', W - mr + 10).attr('y', cy).attr('dy', '0.32em').text(fmtSigned(r.net));
+    svg.append('rect').attr('x', 0).attr('y', cy - rowH / 2).attr('width', W).attr('height', rowH).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        tipLines(t, `${r.team}, ${r.conference}`, [[dash.colors[3], `Left: ${rkCount(r.out)}, ${fmtM(r.out_value)}`], [dash.colors[0], `Joined: ${rkCount(r.in)}, ${fmtM(r.in_value)}`],
+          [null, `Net ${fmtSigned(r.net)} (${fmtSigned(r.low)} to ${fmtSigned(r.high)})`]]);
+        place(el, t, x(r.net), d3.pointer(ev)[1]);
+      })
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+  svg.append('line').attr('class', 'pb-axisline').attr('x1', x(0)).attr('x2', x(0)).attr('y1', mt).attr('y2', H - mb).lower();
+});
+sortable('gl-sort', 'net', -1);
+dash.draw('gl-rows', (tb) => {
+  tb.replaceChildren();
+  const m = (v) => (v == null ? '—' : v === 0 ? '$0' : fmtM(v));
+  for (const r of glRows().sort((a, b) => compare(...sortOf('gl-sort'))(a, b) || a.team.localeCompare(b.team))) {
+    const tr = addRow(tb, r.id, [[r.team], [r.out, 'num'], [m(r.out_value), 'num'], [r.in, 'num'], [m(r.in_value), 'num'], [r.net == null ? '—' : fmtSigned(r.net), 'num'],
+      [r.net == null ? '—' : `${fmtSigned(r.low)} to ${fmtSigned(r.high)}`, 'num'], [r.conference]]);
+    pickRow(tr, `Open cost to keep for ${r.team}`, () => { dash.setParams({ team: r.team }); showTab('retention', true); reset(); document.querySelector('.pb-tabs').scrollIntoView(); });
+  }
+});
+
+// ---- the forecast report card
+const grSum = () => pick('forecast_summary');
+const grPts = (v) => (v * 100).toFixed(1);
+dash.draw('gr-tiles', (el) => {
+  const s = grSum(), n = d3.format(',');
+  if (!s) { el.replaceChildren(); return; }
+  const after = kpDay(d3.utcDay.offset(new Date(s.counts_through + 'T00:00:00Z'), 1).toISOString().slice(0, 10));
+  stats(el, [
+    s.status === 'open' ? ['Graded on', after, `Entries count through ${kpDay(s.counts_through)}`] : [s.status === 'early' ? 'Early grade' : 'Final grade', `${s.passed} of ${s.tests}`, s.status === 'early' ? `Tests passed so far. Final on ${after}` : 'Tests passed'],
+    ['Forecast', pct0(s.forecast), 'Of returning value would still enter, on average', `Likely ${pct0(s.low)} to ${pct0(s.high)}, made ${kpDay(s.made)}`],
+    [s.status === 'final' ? 'What happened' : 'So far', pct0(s.so_far), `${n(s.players)} players since, as of ${kpDay(s.as_of)}`, `Forecast: about ${n(s.forecast_players)}`],
+  ]);
+});
+dash.draw('gr-dot', (el) => { const s = grSum(); el.textContent = s && s.status === 'final' ? 'What happened' : 'Entered so far'; });
+dash.draw('gr-tests', (tb) => {
+  tb.replaceChildren();
+  const s = grSum(), mark = (text, ok) => (ok == null ? text : `${ok ? 'Passed' : 'Missed'}: ${text}`), range = ([a, b]) => `${pct0(a)} to ${pct0(b)}`;
+  for (const t of rowsOf('forecast_tests') || []) {
+    const [name, need, show] = {
+      ranges: ['Programs inside their range', `At least ${t.need} of ${t.of}. The ranges are built to hold 80% of the time`, (r) => `${r.value} of ${t.of}`],
+      order: ['Hardest-hit programs named ahead of time', `At least ${t.need} of the top ${t.of}. Luck gives about ${Math.round(t.of * t.of / s.programs)}`, (r) => `${r.value} of ${t.of}`],
+      miss: ['Average miss', 'Smaller than a flat guess', (r) => `${grPts(r.value)} points against ${grPts(r.need)}`],
+      average: ['A4 average', t.id === 'average' && `Between ${t.need.map(pct0).join(' and ')}`, (r) => `${pct0(r.value)}, range ${range(r.need)}`],
+    }[t.id];
+    addRow(tb, t.id, [[name], [need], ...t.past.map((p) => [mark(show(p), p.passed)]), [t.value == null ? 'Not graded yet' : mark(show(t), t.passed)]]);
+  }
+});
+dash.draw('gr-chart', (el) => {
+  el.replaceChildren();
+  const s = grSum(), sorted = [...(rowsOf('forecast_programs') || [])].sort((a, b) => a.rank - b.rank || a.team.localeCompare(b.team));
+  if (!s || !sorted.length) return;
+  const rows = listOpen('grades', sorted.length, 15) ? sorted : sorted.slice(0, 15), scored = s.status !== 'open';
+  const W = Math.max(260, el.clientWidth), rowH = 20, mt = 6, mb = 26, H = mt + rows.length * rowH + mb;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('role', 'img').attr('aria-label', `Forecast share of value to enter the portal and what has entered since, ${rows.length} programs`);
+  const ml = measure(svg, sorted.map((r) => r.team)) + 12, mr = 44, x = d3.scaleLinear([0, d3.max(sorted, (r) => Math.max(r.high, r.actual || 0))], [ml, W - mr]).nice(), xt = x.ticks(W < 420 ? 3 : 6), t = tip(el);
+  svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'pb-gridline')
+    .attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', mt).attr('y2', H - mb);
+  svg.append('g').attr('class', 'pb-axis').selectAll('text').data(xt).join('text')
+    .attr('x', (v) => x(v)).attr('y', H - 8).attr('text-anchor', 'middle').text((v) => pct0(v));
+  rows.forEach((r, i) => {
+    const cy = mt + i * rowH + rowH / 2, c = dash.colors[0];
+    svg.append('text').attr('class', 'pb-lab').attr('x', ml - 12).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(r.team);
+    svg.append('line').attr('x1', x(r.low)).attr('x2', x(r.high)).attr('y1', cy).attr('y2', cy).attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.5);
+    svg.append('line').attr('x1', x(r.forecast)).attr('x2', x(r.forecast)).attr('y1', cy - 6).attr('y2', cy + 6).attr('stroke', 'var(--color-fg-muted)').attr('stroke-width', 2);
+    if (r.actual != null) svg.append('circle').attr('cx', x(r.actual)).attr('cy', cy).attr('r', 5).attr('fill', c).attr('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    svg.append('text').attr('class', 'pb-lab-strong').attr('x', W).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(scored ? ptPct(r.actual) : pct0(r.forecast));
+    svg.append('rect').attr('x', 0).attr('y', cy - rowH / 2).attr('width', W).attr('height', rowH).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        tipLines(t, `${r.team}, ${r.conference}`, [[null, `Forecast ${pct0(r.forecast)} (${pct0(r.low)} to ${pct0(r.high)}), about ${rkCount(r.forecast_players)}`],
+          [c, r.actual == null ? `Entered since: ${rkCount(r.players)}, share not shown` : `Entered since: ${pct0(r.actual)}, ${rkCount(r.players)}`], ...(r.inside == null ? [] : [[null, r.inside ? 'Inside the range' : 'Outside the range']])]);
+        place(el, t, x(r.forecast), d3.pointer(ev)[1]);
+      })
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+});
+sortable('gr-sort', 'forecast', -1);
+dash.draw('gr-rows', (tb) => {
+  tb.replaceChildren();
+  for (const r of [...(rowsOf('forecast_programs') || [])].sort((a, b) => compare(...sortOf('gr-sort'))(a, b) || a.team.localeCompare(b.team)))
+    addRow(tb, r.id, [[r.team], [pct0(r.forecast), 'num'], [`${pct0(r.low)} to ${pct0(r.high)}`, 'num'], [ptPct(r.actual), 'num'], [r.forecast_players, 'num'], [r.players, 'num'], [r.inside == null ? '' : r.inside ? 'Inside' : 'Outside']]);
+});
+dash.draw('gr-about', (el) => {
+  const s = grSum();
+  if (!s) { el.textContent = '—'; return; }
+  const a = document.createElement('a');
+  a.className = 'pb-link'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'its first public version';
+  a.href = `https://github.com/RohanRepala0/College_Football_NIL_Models/commit/${s.commit}`;
+  el.replaceChildren(`The forecast was made on ${kpDay(s.made)} from entries through ${kpDay(s.entries_through)} and saved in the project's code (`, a, `). The tests and pass marks were set on ${kpDay(s.rules_set)}, from the two earlier cycles only.`);
 });
 dash.draw('kp-last', (el) => {
   el.replaceChildren();

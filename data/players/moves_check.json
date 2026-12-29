@@ -1,0 +1,35 @@
+{
+ "level_gap": {
+  "up": 384,
+  "within": 595,
+  "gap": 28.84793873934867,
+  "low": 24.70878707784018,
+  "high": 32.930328305509974
+ },
+ "levels": {
+  "A4": {
+   "players": 876,
+   "on_roster": 0.978,
+   "then": 155.0,
+   "now": 172.2
+  },
+  "Below FBS": {
+   "players": 246,
+   "on_roster": 0.984,
+   "then": 20.5,
+   "now": 25.6
+  },
+  "Non-A4 FBS": {
+   "players": 510,
+   "on_roster": 0.971,
+   "then": 59.3,
+   "now": 69.8
+  }
+ },
+ "programs": 68,
+ "corr_change": 0.07443172617090255,
+ "points_per_million": 0.3659668642758172,
+ "points_se": 0.72777492548183,
+ "net_low": -4042333.2277041837,
+ "net_high": 2621163.850964116
+}

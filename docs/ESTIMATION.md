@@ -61,6 +61,8 @@ flowchart LR
 | `simulate.py` | Synthetic A4 football markets and the comparison of methods |
 | `ladder.py` | Each A4 roster's market value by seasons of eligibility left, and how much of it is transfers |
 | `risk.py` | How much of each A4 roster's returning value could still enter the portal: a logistic model of the last two cycles, tested on each from the other, less the entries already in |
+| `forecast.py` | The December 25 forecast from `risk.py`, frozen in `data/forecasts/` with four tests and their pass marks, and graded after the portal closes |
+| `moves.py` | What each A4 roster lost and gained through the portal at one set of rates, with players moving up marked down for the step in competition ([`reports/portal_moves.md`](../reports/portal_moves.md)) |
 
 ## Results on the 2026-10-30 release
 
