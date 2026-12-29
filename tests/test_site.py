@@ -108,6 +108,18 @@ def test_every_page_draws_what_it_shows_and_nothing_else():
     assert set(DRAWN.findall(pages["index.html"][2])) <= set().union(*places.values())
 
 
+def test_no_page_carries_data_it_never_shows():
+    """A new data file goes to every page unless the skip lists name it."""
+    b = _builder()
+    for page in b.PAGES:
+        _, markup, script = b.source(page)
+        named = set(re.findall(r'data-source="(\w+)"', markup)) | set(re.findall(r"(?:rowsOf|pick|fill|rows)\('(\w+)'", script + (b.source("index.html")[2] if page != "home.html" else "")))
+        sent = set() if page == "home.html" else set(b.DATASETS) - b.PAGE_SKIP.get(page, set())
+        assert sent - named == set(), page
+        if page != "football.html":
+            assert not {d for d in sent if d.startswith(("moves_", "forecast_"))}, page
+
+
 def test_a_page_whose_chart_library_fails_says_so(tmp_path):
     b = _builder()
     b.build_site(tmp_path)

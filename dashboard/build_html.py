@@ -194,7 +194,8 @@ SEARCH = {
     "home.html": "Home page linking the college football pay and roster value pages."}
 # Data each page leaves out (the review page carries only what it shows).
 PORTAL = {"portal", "portal_groups", "portal_programs", "portal_carry", "retention_programs", "retention_groups", "retention_summary",
-          "ladder_steps", "ladder_programs", "ladder_summary", "risk_programs", "risk_summary", "player_values", "player_deals", "player_check"}
+          "ladder_steps", "ladder_programs", "ladder_summary", "risk_programs", "risk_summary", "player_values", "player_deals", "player_check",
+          "forecast_programs", "forecast_tests", "forecast_summary", "moves_programs", "moves_groups", "moves_summary"}
 PAGE_SKIP = {"index.html": {"season_games", "football_validation", "roster_groups"} | PORTAL,
              "football.html": {"football_validation", "nil_flow"},
              "football_review.html": {"cohorts", "curves", "releases", "validation", "rosters", "roster_groups", "season_games",
