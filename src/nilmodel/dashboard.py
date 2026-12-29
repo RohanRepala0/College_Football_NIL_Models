@@ -126,7 +126,7 @@ def build(con: duckdb.DuckDBPyConnection) -> dict[str, list[dict]]:
     if con.execute("SELECT count(*) FROM information_schema.tables WHERE table_name = 'cfbd_games_2026'").fetchone()[0]:
         from . import season
 
-        g = season.games(con)
+        g = season.games(con) if season.complete() else []      # an older copy of the weekly files: keep last run's
         if g:
             out["season_games"] = g
         done = con.execute("""SELECT max(CAST(week AS INT)), max(left(startDate, 10)) FROM cfbd_games_2026

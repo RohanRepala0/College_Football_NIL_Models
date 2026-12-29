@@ -45,3 +45,27 @@ def test_learned_weights_follow_what_drives_team_results():
         su.UNITS = saved
     best = grid[~grid.prior].sort_values("cv_r2", ascending=False).iloc[0]
     assert best.production >= 0.8
+
+
+def test_this_seasons_pull_leaves_bowls_out(con, monkeypatch):
+    import json
+    from datetime import datetime, timezone
+    from types import SimpleNamespace
+
+    from nilmodel import players as pl
+
+    stat = lambda n: {"playerId": "1", "category": "rushing", "statType": "CAR", "stat": n}      # noqa: E731
+    replies = {"/ratings/sp": [{"team": "Georgia", "rating": 30.0}], "/player/usage": [{"id": "1", "usage": {"overall": 0.2}}],
+               "/ppa/players/season": [{"id": "1", "totalPPA": {"all": 50.0}, "averagePPA": {"all": 0.5}}],
+               "/ppa/players/games": [{"id": "1", "averagePPA": {"all": 1.0}}],
+               ("/stats/player/season", "regular"): [stat("80")], ("/stats/player/season", "postseason"): [stat("20")]}
+
+    def snap(self, path, fresh=False, **params):
+        assert params["year"] == 2026
+        found = replies.get(path) or replies[path, params["seasonType"]]
+        return SimpleNamespace(body=json.dumps(found).encode(), fetched_at=datetime(2027, 1, 5, tzinfo=timezone.utc))
+
+    monkeypatch.setattr(pl.CFBD, "snap", snap)
+    su.pull_season(con, None, 2026)
+    assert con.execute("SELECT stat FROM cfbd_stats_2026").fetchall() == [("80",)]
+    assert con.execute('SELECT "totalPPA.all" FROM cfbd_ppa_2026').fetchall()[0][0] == pytest.approx(50 - 20 * 1.0)

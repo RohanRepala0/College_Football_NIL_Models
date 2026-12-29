@@ -10,9 +10,9 @@ Written by `nil portal-moves --check`. Values are estimates at the CSC's A4 reve
 
 | Came from | Players | On this season's roster | Priced at, on arrival | Priced at now | Now / then |
 |---|---:|---:|---:|---:|---:|
-| Another A4 program | 876 | 98% | $155.0M | $172.2M | 1.11 |
+| Another A4 program | 876 | 98% | $155.0M | $172.4M | 1.11 |
 | Below FBS | 246 | 98% | $20.5M | $25.6M | 1.25 |
-| The rest of FBS | 510 | 97% | $59.3M | $69.8M | 1.18 |
+| The rest of FBS | 510 | 97% | $59.3M | $70.0M | 1.18 |
 
 The three ratios should be close to each other: a level that stood out would be priced too low or too high. Players from below FBS have no production to price, so theirs is the highest. The discount was measured on the same moves, so this is a consistency check, not an independent test.
 

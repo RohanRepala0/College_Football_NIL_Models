@@ -1,3 +1,7 @@
+import json
+from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -35,6 +39,68 @@ def test_features_join_recruits_portal_and_defense(con):
     assert f.loc["1", "rating"] == 0.95 and f.loc["4", "rating"] == pl.STAR_RATING[4] and bool(f.loc["4", "transfer"])
     assert f.loc["1", "defense"] == 60 + 3 * 4 and f.loc["2", "defense"] == 10   # no interception row counts as 0
     assert f.loc["1", "score"] > f.loc["2", "score"]
+
+
+
+def _season(pid, plays, average, usage, touches, bowl=None):
+    """One player's responses: his season, and a bowl as (plays' average, touches)."""
+    row = {"id": pid, "team": "Georgia"}
+    stat = lambda n: {"playerId": pid, "category": "rushing", "statType": "CAR", "stat": str(n)}       # noqa: E731
+    return ([{**row, "usage": {"overall": usage}}], [{**row, "totalPPA": {"all": plays * average}, "averagePPA": {"all": average}}],
+            [{**row, "averagePPA": {"all": bowl[0]}}] if bowl else [], [stat(touches)] if touches else [], [stat(bowl[1])] if bowl else [])
+
+
+def _without(*players):
+    usage, ppa = pl.without_bowls(*(sum(part, []) for part in zip(*players)))
+    return usage.set_index("id")["usage.overall"], ppa.set_index("id")["totalPPA.all"]
+
+
+def test_bowls_come_out_of_usage_and_points_added():
+    # a back with 120 plays for 60 points in the 12 games of a regular season, then 30 plays for 45 points in a bowl
+    team = 12 * pl.GAME_PLAYS
+    back = _season("bowl", 150, 105 / 150, 150 / (team + pl.GAME_PLAYS), 120, (1.5, 30))
+    same = _season("home", 120, 0.5, 120 / team, 120)
+    usage, ppa = _without(back, same)
+    assert ppa["bowl"] == pytest.approx(60) and ppa["home"] == pytest.approx(60)      # the same regular season counts the same
+    assert usage["bowl"] == pytest.approx(120 / team) and usage["home"] == pytest.approx(120 / team)
+
+
+def test_a_season_without_bowls_yet_is_left_alone():
+    usage, ppa = _without(_season("a", 100, 0.4, 0.2, 90), _season("b", 10, 0.01, 0.02, 8))
+    assert usage.to_dict() == {"a": 0.2, "b": 0.02} and ppa["a"] == pytest.approx(40) and ppa["b"] == pytest.approx(0.1)
+
+
+def test_a_player_who_only_played_in_a_bowl_has_no_production():
+    usage, ppa = _without(_season("regular", 100, 0.4, 0.2, 90), _season("bowl only", 12, 0.9, 0.18, 0, (0.9, 10)))
+    assert list(usage.index) == list(ppa.index) == ["regular"]
+
+
+def test_a_bowl_missing_from_the_game_log_costs_his_season_average():
+    usage, ppa, _, regular, bowls = _season("a", 100, 0.4, 0.1, 80, (9.9, 20))
+    _, out = pl.without_bowls(usage, ppa, [], regular, bowls)
+    assert out["totalPPA.all"].tolist() == pytest.approx([40 * 0.8])
+
+
+def test_production_never_mixes_copies_pulled_apart():
+    """A December total less January's bowls would take out games it never held."""
+    now, parts, calls = datetime(2027, 1, 5, tzinfo=timezone.utc), _season("a", 100, 0.4, 0.2, 90), []
+
+    class Api:
+        def __init__(self, ages):
+            self.ages = ages
+
+        def snap(self, path, fresh=False, **params):
+            calls.append((path, params.get("seasonType"), fresh))
+            k = ["/player/usage", "/ppa/players/season", "/ppa/players/games", "/stats/player/season"].index(path) + (params.get("seasonType") == "postseason" and path.startswith("/stats"))
+            return SimpleNamespace(body=json.dumps(parts[k]).encode(), fetched_at=now if fresh else now - self.ages[k])
+
+    day = timedelta(days=1)
+    pl.production(Api([day] * 5), 2026)
+    assert len(calls) == 5 and not any(fresh for *_, fresh in calls)                  # one pull's copies are reused
+    calls.clear()
+    usage, ppa, stats = pl.production(Api([13 * day, 13 * day, timedelta(0), timedelta(0), timedelta(0)]), 2026)
+    assert len(calls) == 10 and all(fresh for *_, fresh in calls[5:])
+    assert ("/stats/player/season", "regular", True) in calls and len(usage) == len(ppa) == len(stats) == 1
 
 
 REAL = sorted(csc.ARCHIVE_DIR.glob("*_2026-10-30_*.json.gz"))

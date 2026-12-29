@@ -9,6 +9,7 @@ reports; the football page doesn't use it.
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 
@@ -31,6 +32,16 @@ def _finals(con: duckdb.DuckDBPyConnection, season: int) -> pd.DataFrame:
     g = g[g.completed.astype(str) == "True"]
     return pd.DataFrame({"game_id": pd.to_numeric(g.id).astype("int64"), "home_points": pd.to_numeric(g.homePoints),
                          "away_points": pd.to_numeric(g.awayPoints)}).dropna().set_index("game_id")
+
+
+def complete(weeks_dir: Path | None = None, exported: Path | None = None) -> bool:
+    """Whether the weekly files reach at least the last week already on the page. An older copy of
+    CollegeFootballRatings2026 stops sooner, and exporting from it would take the later weeks off."""
+    weeks_dir = weeks_dir or RATINGS_SEASON_DIR
+    exported = exported or config.DATA_DIR / "dashboard" / "season_games.json"
+    have = max((int(f.parent.name.removeprefix("week-")) for f in weeks_dir.glob("week-*/ratings.csv")), default=0)
+    shown = max((g["week"] for g in json.loads(exported.read_text())), default=0) if exported.exists() else 0
+    return have > 0 and have >= shown
 
 
 def games(con: duckdb.DuckDBPyConnection, weeks_dir: Path = RATINGS_SEASON_DIR, season: int = 2026) -> list[dict]:

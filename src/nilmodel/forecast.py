@@ -22,7 +22,7 @@ this cycle's programs were doing. The pass marks:
 Last cycle 95% of A4 entries were in 15 days after the window closed, so entries through January 31 count and the
 grade is final from February 1. From January 14 it shows as an early grade. The forecast is for the whole cycle, so
 the few percent that enter later make the actual shares slightly low. Values are worked out again at each run by the
-same method, so the bowls' statistics can move a program's shares a little.
+same method. They rank players on the regular season, so bowls played after the forecast don't move a program's shares.
 
 Shares follow the rule on small groups: none is shown when it, or what it could be subtracted from, covers one or two
 players. Those programs are still scored, and their player counts are shown.

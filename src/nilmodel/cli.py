@@ -188,10 +188,12 @@ def ratings_cmd(season: int = typer.Option(2026), fresh: bool = typer.Option(Fal
         from .football_validation import pull_prior
 
         typer.echo(pull_prior(con, Fetcher(con, min_interval=0.5), season))
-    from .season import RATINGS_SEASON_DIR
+    from .season import RATINGS_SEASON_DIR, complete
 
     weeks_dir = weeks_dir or RATINGS_SEASON_DIR
-    result = rt.run(con, weeks_dir if weeks_dir.exists() else None, season)
+    if not (use := complete(weeks_dir)):
+        typer.echo(f"no projections used: {weeks_dir} is missing, or stops before the last week already on the page")
+    result = rt.run(con, weeks_dir if use else None, season)
     out = config.DATA_DIR / "players" / f"surplus_by_rating_{season}.csv"
     s = result["surplus"]
     money = [c for c in s.columns if c not in ("conference", "agree", "perf_rating", "expected_rating")]

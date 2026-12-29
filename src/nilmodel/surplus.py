@@ -40,14 +40,11 @@ GRID_STEP = 0.1
 
 
 def pull_season(con: duckdb.DuckDBPyConnection, fetcher: Fetcher, season: int = 2026, fresh: bool = False) -> dict:
-    """SP+ team ratings and this season's usage, PPA and stats (4 calls)."""
+    """SP+ team ratings and this season's regular-season usage, PPA and stats (6 calls)."""
     api = pl.CFBD(fetcher, config.secret("CFBD_API_KEY") or "")
-    frames = {
-        "cfbd_sp": pd.json_normalize(api.get("/ratings/sp", fresh, year=season)),
-        f"cfbd_usage_{season}": pd.json_normalize(api.get("/player/usage", fresh, year=season)),
-        f"cfbd_ppa_{season}": pd.json_normalize(api.get("/ppa/players/season", fresh, year=season)),
-        f"cfbd_stats_{season}": pd.DataFrame(api.get("/stats/player/season", fresh, year=season)),
-    }
+    usage, ppa, stats = pl.production(api, season, fresh)
+    frames = {"cfbd_sp": pd.json_normalize(api.get("/ratings/sp", fresh, year=season)),
+              f"cfbd_usage_{season}": usage, f"cfbd_ppa_{season}": ppa, f"cfbd_stats_{season}": stats}
     return {t: pl._store(con, t, df.astype({c: str for c in df.columns if df[c].dtype == object}))
             for t, df in frames.items()}
 

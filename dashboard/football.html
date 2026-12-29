@@ -249,7 +249,7 @@
     <!-- private:portal -->
     <article class="pb-card">
       <div class="pb-h"><h2>Players in the portal</h2><button class="pb-i" aria-label="About the player list" aria-expanded="false"></button><div class="pb-note">
-        <p>Production is a percentile within the position, among FBS players with statistics this season: usage and expected points added on offense; tackles, sacks, tackles for loss, passes defended and interceptions on defense. It isn't adjusted for opponents, so a 95th percentile in Conference USA and one in the SEC are not equal. Offensive linemen and specialists have no such statistics.</p>
+        <p>Production is a percentile within the position, among FBS players with statistics this regular season: usage and expected points added on offense; tackles, sacks, tackles for loss, passes defended and interceptions on defense. Bowls and the playoff don't count, because only some teams play them. It isn't adjusted for opponents, so a 95th percentile in Conference USA and one in the SEC are not equal. Offensive linemen and specialists have no such statistics.</p>
         <p>No pay estimate is shown for any player: the figures hold up for whole programs, not for one player.</p></div></div>
       <div class="pb-filters">
         <label>Position <select id="pt-group" data-draw="pt-group-select" data-source="portal"></select></label>
@@ -598,7 +598,7 @@
       <h2>How each number is made</h2>
       <details open><summary>On-field value and surplus</summary>
         <ol class="pb-list">
-          <li><b>Score every player</b> on this season's production (usage, expected points added, tackles, sacks and the like), recruiting or transfer-portal rating, and class year. This season class year is left out: CollegeFootballData lists nearly every A4 player as first-year.</li>
+          <li><b>Score every player</b> on this regular season's production (usage, expected points added, tackles, sacks and the like; bowls and the playoff don't count), recruiting or transfer-portal rating, and class year. This season class year is left out: CollegeFootballData lists nearly every A4 player as first-year.</li>
           <li><b>Turn players into position-group strength.</b> Each group has starter slots (1 QB, 1 RB, 3 WR, 1 TE, 5 OL, 4 DL, 3 LB, 4 DB, 1 K, 1 P). The next players count 30%, and only the part of a score above a national replacement level counts.</li>
           <li><b>Regress each team rating on those strengths</b> across all 138 FBS teams, with weights that can't go negative. That says how many rating points each group is worth. The player-score weights are one set, chosen by cross-validation across this season and last (each scored on its own rosters), and each rating's position values are fit on both seasons.</li>
           <li><b>Price the points</b> at the A4 market: total A4 market value divided by total A4 points, so a rating point costs about half a million dollars. One point is about 0.3 wins over a 12-game season.</li>
@@ -615,7 +615,7 @@
         <p>The CSC's table stops at the 90th percentile. Past it, the A4 quarterback figure is <span data-draw="f-qb-how" data-source="totals" data-field="tail_basis" data-row="0">—</span>, which puts football at <span data-draw="f-qb-share" data-source="totals" data-field="football_share" data-row="0">—</span> of the cap. A standard lognormal curve with no limit would have put the 99th percentile at <span data-draw="f-qb-fit" data-source="totals" data-field="qb_p99_fitted" data-row="0">—</span>.</p>
       </details>
       <details><summary>Cost to keep</summary>
-        <p>Prices players who can come back at the same A4 rates, but ranks them on this season's production. Someone can come back if they enrolled in the last four classes and haven't entered the portal. Run on last cycle's rosters, that rule held: <span data-draw="kp-kept" data-source="retention_summary" data-field="last_kept_value">—</span> of the value it said could stay, outside the portal, was on the same roster the next fall.</p>
+        <p>Prices players who can come back at the same A4 rates, but ranks them on this regular season's production. Someone can come back if they enrolled in the last four classes and haven't entered the portal. Run on last cycle's rosters, that rule held: <span data-draw="kp-kept" data-source="retention_summary" data-field="last_kept_value">—</span> of the value it said could stay, outside the portal, was on the same roster the next fall.</p>
       </details>
       <details><summary>Seasons left</summary>
         <p>Puts each player on a step by the eligibility left after this season: five seasons from enrolling, with no redshirts. The steps add up to the program's market value. A transfer is a player the portal lists as moving to the school in the last three cycles, or whose recruiting record names another school. It counts eligibility, not contracts, whose lengths aren't public.</p>

@@ -15,6 +15,7 @@ not what a school spends. Individual estimates stay in the local database; only 
 from __future__ import annotations
 
 import json
+from datetime import timedelta
 
 import duckdb
 import numpy as np
@@ -22,7 +23,7 @@ import pandas as pd
 
 from . import config
 from . import extend as ex
-from .fetch import Fetcher
+from .fetch import Fetcher, Snapshot
 
 BASE = "https://api.collegefootballdata.com"
 A4_CONFERENCES = {"ACC", "Big Ten", "Big 12", "SEC"}
@@ -45,6 +46,9 @@ MIN_PLAYERS = 3     # no published dollar figure may cover fewer players than th
 OTHER = "Specialists and other"      # small groups published as one
 POOLED = {"Kicker": OTHER, "Punter": OTHER, "Long Snapper": OTHER, "Position Unspecified": OTHER}
 SAME_CLASS = 0.9     # when more of a season's rosters than this share one class year, CFBD's `year` is a default, not a fact
+TOUCHES = {("passing", "ATT"), ("rushing", "CAR"), ("receiving", "REC")}
+GAME_PLAYS = 67      # a team's plays in a game, as CFBD counts them for `usage` (middle half of players: 64 to 70)
+SAME_PULL = timedelta(hours=1)
 RANK_CORR = 0.5      # how well the features are assumed to rank pay; the simulation's weak-to-strong range is 0.43-0.66
 
 
@@ -52,9 +56,66 @@ class CFBD:
     def __init__(self, fetcher: Fetcher, key: str):
         self.fetcher, self.headers = fetcher, {"Authorization": f"Bearer {key}", "Accept": "application/json"}
 
+    def snap(self, path: str, fresh: bool = False, **params) -> Snapshot:
+        return self.fetcher.fetch("cfbd", BASE + path, fresh=fresh, ext="json", params=params, headers=self.headers)
+
     def get(self, path: str, fresh: bool = False, **params) -> list[dict]:
-        snap = self.fetcher.fetch("cfbd", BASE + path, fresh=fresh, ext="json", params=params, headers=self.headers)
-        return json.loads(snap.body)
+        return json.loads(self.snap(path, fresh, **params).body)
+
+
+def production(api: CFBD, year: int, fresh: bool = False) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """(usage, points added, statistics) of one regular season, conference title games included (5 calls).
+
+    Bowls and the playoff are left out: only some teams play them, up to four more games, and counts of tackles or
+    points added would rank their players higher for it. The statistics can be asked for by season type. Usage and
+    points added can't, so `without_bowls` takes the bowls out. That only works on totals pulled at the same time
+    as the bowls, so copies pulled apart are pulled again.
+
+    For the season being played. Last season's production, which prices this season's rosters, keeps its bowls: the
+    market set those prices after them."""
+    calls = [("/player/usage", {}), ("/ppa/players/season", {}), ("/ppa/players/games", {"seasonType": "postseason", "week": 1}),
+             ("/stats/player/season", {"seasonType": "regular"}), ("/stats/player/season", {"seasonType": "postseason"})]
+    snaps = [api.snap(path, fresh, year=year, **params) for path, params in calls]
+    times = [s.fetched_at for s in snaps]
+    if max(times) - min(times) > SAME_PULL:
+        snaps = [api.snap(path, True, year=year, **params) for path, params in calls]
+    usage, ppa, log, regular, bowls = (json.loads(s.body) for s in snaps)
+    return (*without_bowls(usage, ppa, log, regular, bowls), pd.DataFrame(regular))
+
+
+def _touches(stats: list[dict]) -> pd.Series:
+    out: dict[str, float] = {}
+    for r in stats:
+        if (r["category"], r["statType"]) in TOUCHES:
+            out[str(r["playerId"])] = out.get(str(r["playerId"]), 0.0) + float(r["stat"])
+    return pd.Series(out, dtype=float)
+
+
+def without_bowls(usage: list[dict], ppa: list[dict], log: list[dict], regular: list[dict], bowls: list[dict]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Season usage and points added with the bowls taken out: (id, usage.overall) and (id, totalPPA.all).
+
+    A player's plays are his total over his average. The share of them in bowls is taken from his throws, runs and
+    catches; the points they added are that many plays at his average in the bowl game log. Usage is his share of the
+    team's plays in the games he played, so those games' plays come out of both sides. Someone who only touched the
+    ball in a bowl is dropped. Against exact box scores this ranks the top third of bowl players within about a
+    percentile point; see docs/ESTIMATION.md."""
+    u = pd.DataFrame({"id": [str(r["id"]) for r in usage], "usage": [r["usage"]["overall"] for r in usage]}).drop_duplicates("id")
+    p = pd.DataFrame({"id": [str(r["id"]) for r in ppa], "total": [r["totalPPA"]["all"] for r in ppa],
+                      "average": [r["averagePPA"]["all"] for r in ppa]}).drop_duplicates("id")
+    d = u.merge(p, on="id", how="outer").set_index("id").astype(float)
+    games = pd.DataFrame({"id": [str(r["id"]) for r in log], "average": [r["averagePPA"]["all"] for r in log]}).groupby("id").average
+    d["bowl_games"], d["bowl_average"] = games.size().reindex(d.index).fillna(0), games.mean().reindex(d.index)
+    reg, post = _touches(regular).reindex(d.index).fillna(0), _touches(bowls).reindex(d.index).fillna(0)
+    played = (d.bowl_games > 0) | (post > 0)
+    share = (post / (reg + post).where(reg + post > 0)).fillna(0)
+    plays = (d.total / d.average).where(d.average.abs() > 0.05).fillna(reg + post)      # a tiny average is too rounded to divide by
+    d["total"] = d.total.where(~played, d.total - plays * share * d.bowl_average.fillna(d.average))
+    team = plays / d.usage.where(d.usage > 0)                    # the team's plays in the games he played
+    left = team - GAME_PLAYS * d.bowl_games.clip(lower=1)
+    d["usage"] = d.usage.where(~played | (left < GAME_PLAYS / 2), (plays * (1 - share) / left).clip(0, 1))
+    d = d[~(played & (reg == 0))].reset_index()
+    return (d.loc[d.usage.notna(), ["id", "usage"]].rename(columns={"usage": "usage.overall"}).reset_index(drop=True),
+            d.loc[d.total.notna(), ["id", "total"]].rename(columns={"total": "totalPPA.all"}).reset_index(drop=True))
 
 
 def _store(con: duckdb.DuckDBPyConnection, table: str, df: pd.DataFrame) -> int:

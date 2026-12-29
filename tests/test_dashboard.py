@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from nilmodel import csc, dashboard
@@ -25,3 +27,18 @@ def test_dashboard_files_from_the_first_release(con):
     assert len(everyone["values"]) == 99 and everyone["values"][19] == 0          # 20th percentile: unpaid
     assert everyone["zero_pct"] == pytest.approx(100 * (1 - 257 / 367), abs=0.01)
     assert everyone["values"][49] == pytest.approx(75000)                          # the published median
+
+
+def test_an_older_copy_of_the_weekly_files_never_shortens_the_season(tmp_path):
+    from nilmodel import season
+
+    page = tmp_path / "season_games.json"
+    page.write_text(json.dumps([{"week": 1}, {"week": 15}]))
+    for week in (1, 8):
+        (tmp_path / "2026" / f"week-{week:02d}").mkdir(parents=True)
+        (tmp_path / "2026" / f"week-{week:02d}" / "ratings.csv").write_text("team")
+    assert not season.complete(tmp_path / "2026", page)
+    (tmp_path / "2026" / "week-15").mkdir()
+    (tmp_path / "2026" / "week-15" / "ratings.csv").write_text("team")
+    assert season.complete(tmp_path / "2026", page) and season.complete(tmp_path / "2026", tmp_path / "none.json")
+    assert not season.complete(tmp_path / "missing", page)

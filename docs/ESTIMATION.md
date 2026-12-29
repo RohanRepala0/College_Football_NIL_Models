@@ -137,6 +137,17 @@ and lets truth discovery compare sources.
   7,844 players, agree with the CSC's 7,743 within a few percent by group), and values each A4 roster at
   market rates ([`reports/rosters_2026.md`](../reports/rosters_2026.md)). The feature weights are a prior
   until representative claims can teach better ones.
+- **This season's production leaves out bowls and the playoff.** Only some teams play them, up to four more games, and
+  counts of tackles or points added ranked their players higher for it: last season a bowl lifted a defender 2.8
+  percentile points on average, and an offensive player 1.9. CollegeFootballData can filter the statistics by season
+  type but not usage or points added, so `players.without_bowls` takes the bowls out using the bowl game log and each
+  player's share of touches in bowls. Against exact box scores (1,215 players over two seasons) it ranks the top third
+  within 0.7 points, where leaving bowls in misses by 1.6 to 1.8. The exact way would cost about 45 calls a run
+  instead of two.
+  - This is for even treatment, not accuracy. Regular-season production predicted the next season slightly worse
+    (correlation 0.42 against 0.43 on offense, 0.51 against 0.52 on defense), and lined up with the portal's transfer
+    ratings the same on offense and slightly worse on defense (0.24 against 0.25).
+  - Last season's production, which prices this season's rosters, keeps its bowls: the market set those prices after them.
 - **One player's value: prototype, not ready.** `nil player-values` (`src/nilmodel/playervalue.py`) gives each A4
   player a range and tests it on a private list of reported deals; nothing it writes is public. Its score learns from
   1,191 transfers' portal ratings how much production counts, and ranks held-out ones better than the program model's
