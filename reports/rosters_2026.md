@@ -1,6 +1,6 @@
 # A4 roster market values, 2026
 
-What each A4 football roster would cost in revenue share if every player were paid his position's A4 market rate at his rank. The rates are the CSC's published distributions (with the cap-calibrated tail); the ranks come from public data. **This is not what a school spends**: it is the market price of the roster, the first half of a surplus-value comparison. Team totals only; individual estimates stay in the local database. Data: CollegeFootballData, 32 API calls. Method: [`docs/ESTIMATION.md`](../docs/ESTIMATION.md).
+What each A4 football roster would cost in revenue share if every player were paid his position's A4 market rate at his rank. The rates are the CSC's published distributions (with the cap-calibrated tail); the ranks come from public data. **This is not what a school spends**: it is the market price of the roster, the first half of a surplus-value comparison. Team totals only; individual estimates stay in the local database. Data: CollegeFootballData, 12 API calls. Method: [`docs/ESTIMATION.md`](../docs/ESTIMATION.md).
 
 ## Rosters against the CSC
 
