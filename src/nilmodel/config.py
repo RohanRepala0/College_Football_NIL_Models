@@ -16,9 +16,10 @@ TIMEOUT_SECONDS = 30
 
 
 def secret(name: str) -> str | None:
-    """A secret from the environment, else from the git-ignored .env file in the repository root."""
-    if os.environ.get(name):
-        return os.environ[name]
+    """A secret from the environment, else from the git-ignored .env file in the repository root. Without the line
+    break a pasted one often ends in, which can't be sent in a request."""
+    if value := os.environ.get(name, "").strip():
+        return value
     env = ROOT / ".env"
     if env.exists():
         for line in env.read_text().splitlines():

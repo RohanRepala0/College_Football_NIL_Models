@@ -103,6 +103,16 @@ def test_production_never_mixes_copies_pulled_apart():
     assert ("/stats/player/season", "regular", True) in calls and len(usage) == len(ppa) == len(stats) == 1
 
 
+def test_a_pasted_key_loses_its_line_break(monkeypatch, tmp_path):
+    from nilmodel import config
+
+    monkeypatch.setattr(config, "ROOT", tmp_path)
+    monkeypatch.setenv("CFBD_API_KEY", " key\n")
+    assert config.secret("CFBD_API_KEY") == "key"
+    monkeypatch.setenv("CFBD_API_KEY", "\n")
+    assert config.secret("CFBD_API_KEY") is None
+
+
 REAL = sorted(csc.ARCHIVE_DIR.glob("*_2026-10-30_*.json.gz"))
 
 
