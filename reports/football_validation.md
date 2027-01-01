@@ -13,14 +13,14 @@ Stress tests for the football models before reading insights off them. Method: [
 | Roster market value                                    | Ready            | Programs keep nearly the same order when the assumptions change (rank correlation 0.95 or better), and a typical value moves 5%. Each value carries a range about 30% wide.                                                                                                                                                                                                                                                                                                                                              |
 | Roster surplus                                         | Ready            | 57 of 68 programs stay in surplus, or in deficit, in at least nine of ten reruns. With players shuffled between teams the model explains nothing (R² -0.05, against 0.63 with real rosters).                                                                                                                                                                                                                                                                                                                             |
 | On-field value across seasons                          | Ready            | Built on 2025 alone, the model predicts 2026 team ratings as well as one built on 2026 (R² 0.65 to 0.68, correlation up to 0.83).                                                                                                                                                                                                                                                                                                                                                                                        |
-| Position values                                        | Use with caution | Quarterback (5.6 to 8.6 rating points), offensive line, linebacker and running back hold steady. Defensive backs come out at zero in 20% of reruns and wide receivers in 36%, so those two can't be valued.                                                                                                                                                                                                                                                                                                              |
-| Comparisons within one conference                      | Use with caution | Rankings across FBS are firmer than within a conference. For a conference the model hasn't seen, predicted and actual ratings correlate 0.47 at worst (Big 12) and 0.86 at best (Big Ten).                                                                                                                                                                                                                                                                                                                               |
-| Preseason market value as a guide to results           | Use with caution | It explains about 33% of how A4 teams have played (correlation 0.57).                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Position values                                        | Use with caution | Quarterback (5.6 to 8.6 rating points), offensive line, linebacker and running back hold steady. Defensive backs come out at zero in 21% of reruns and wide receivers in 38%, so those two can't be valued.                                                                                                                                                                                                                                                                                                              |
+| Comparisons within one conference                      | Use with caution | Rankings across FBS are firmer than within a conference. For a conference the model hasn't seen, predicted and actual ratings correlate 0.46 at worst (Big 12) and 0.86 at best (Big Ten).                                                                                                                                                                                                                                                                                                                               |
+| Preseason market value as a guide to results           | Use with caution | It explains about 32% of how A4 teams have played (correlation 0.57).                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | Player-score weights                                   | Use with caution | Read them as production first, not as exact shares: production 0.9, recruiting or portal rating 0.1, class year 0.0. One set covers 2025 and 2026, and gives up at most 0.01 R² against each team rating's own best.                                                                                                                                                                                                                                                                                                     |
 | Transfer portal: player production                     | Use with caution | Production repeats: 75% of top-third producers who stayed put were top third again, where chance would give a third. It isn't adjusted for opponents, and offensive linemen have none. 98% of entries match a roster.                                                                                                                                                                                                                                                                                                    |
 | Cost to keep returning players                         | Use with caution | The rule for who can come back held last cycle: 88% of the market value it said could stay, outside the portal, was on the same roster the next fall. Another 27% of the value that could return left through the portal, and the rule can't see who enters the draft.                                                                                                                                                                                                                                                   |
 | Seasons left on a roster                               | Use with caution | Enrollment years come from recruiting records for 73% of players. Where a player has both, their first roster gives the same year 99.5% of the time, and portal entries and recruiting records agree on who is a transfer for 98%. A step's share of the value typically has a 12-point range. It counts eligibility, not contracts, which aren't public.                                                                                                                                                                |
-| Risk of leaving                                        | Use with caution | Built on one portal cycle and tested on the other, with about a quarter of the entries in, program totals correlate 0.73 and 0.80 with what was finally lost, and the part still to come 0.41 and 0.44. Totals miss by 7 points on average, and 81% fall inside the 80% range. So far this cycle its order of programs correlates 0.36 with who has left. It barely tells players apart (it ranks a leaver above a stayer 66% of the time), so none is shown. Two cycles is a short record, and the draft isn't covered. |
+| Risk of leaving                                        | Use with caution | Built on one portal cycle and tested on the other, with about a quarter of the entries in, program totals correlate 0.73 and 0.80 with what was finally lost, and the part still to come 0.41 and 0.44. Totals miss by 7 points on average, and 81% fall inside the 80% range. So far this cycle its order of programs correlates 0.41 with who has left. It barely tells players apart (it ranks a leaver above a stayer 66% of the time), so none is shown. Two cycles is a short record, and the draft isn't covered. |
 | Individual player values                               | Not ready        | No individual contracts exist to test against, so only program totals are shown.                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 ## Quality gates
@@ -35,7 +35,7 @@ The weekly job stops before publishing when one fails.
 | Shuffled rosters explain nothing (R²)                           |    0.07 |        0.15 | pass     |        |
 | Last season's model predicts this season (R²)                   |    0.65 |        0.40 | pass     |        |
 | Programs in surplus, or in deficit, under all four ratings      |    0.96 |        0.75 | pass     |        |
-| Surplus order holds from the last saved week (rank correlation) |    0.96 |        0.80 | pass     |        |
+| Surplus order holds from the last saved week (rank correlation) |    1.00 |        0.80 | pass     |        |
 
 ## Offer benchmark on football
 
@@ -86,112 +86,112 @@ Placebo: players dealt to random teams within their position.
 
 | source   | label    |   cv_r2 |   placebo_mean |   placebo_max |
 |:---------|:---------|--------:|---------------:|--------------:|
-| sp       | SP+      |   0.609 |         -0.043 |         0.066 |
-| fpi      | ESPN FPI |   0.691 |         -0.056 |        -0.016 |
-| srs      | SRS      |   0.660 |         -0.054 |         0.015 |
-| elo      | Elo      |   0.574 |         -0.050 |         0.028 |
+| sp       | SP+      |   0.608 |         -0.043 |         0.066 |
+| fpi      | ESPN FPI |   0.689 |         -0.056 |        -0.017 |
+| srs      | SRS      |   0.658 |         -0.054 |         0.015 |
+| elo      | Elo      |   0.568 |         -0.050 |         0.029 |
 
 Leave one conference out (correlation of predicted and actual ratings):
 
 | held_out   |   elo |   fpi |   sp |   srs |
 |:-----------|------:|------:|-----:|------:|
-| ACC        |  0.57 |  0.61 | 0.67 |  0.59 |
-| Big 12     |  0.42 |  0.47 | 0.49 |  0.49 |
-| Big Ten    |  0.83 |  0.91 | 0.85 |  0.85 |
+| ACC        |  0.54 |  0.61 | 0.67 |  0.59 |
+| Big 12     |  0.41 |  0.47 | 0.48 |  0.49 |
+| Big Ten    |  0.84 |  0.91 | 0.85 |  0.85 |
 | Non-A4     |  0.61 |  0.65 | 0.64 |  0.68 |
-| SEC        |  0.66 |  0.81 | 0.80 |  0.80 |
+| SEC        |  0.63 |  0.81 | 0.80 |  0.80 |
 
 Position values, bootstrap over teams (200 resamples, four ratings): average points per team from each group, median and 10th to 90th percentile.
 
 | group             |   median |   low |   high |   zero_share |
 |:------------------|---------:|------:|-------:|-------------:|
-| Quarterback       |     7.00 |  5.61 |   8.58 |         0.00 |
-| Running Back      |     1.97 |  1.25 |   2.69 |         0.00 |
-| Wide Receiver     |     0.61 |  0.00 |   2.67 |         0.36 |
-| Tight End         |     1.08 |  0.10 |   2.04 |         0.08 |
-| Offensive Lineman |     3.70 |  2.78 |   4.61 |         0.00 |
-| Defensive Lineman |     2.69 |  0.80 |   4.63 |         0.03 |
-| Linebacker        |     4.66 |  2.51 |   6.70 |         0.00 |
-| Defensive Back    |     1.00 |  0.00 |   2.79 |         0.20 |
-| Kicker            |     0.95 |  0.00 |   1.90 |         0.10 |
-| Punter            |     0.91 |  0.09 |   1.70 |         0.08 |
+| Quarterback       |     6.96 |  5.59 |   8.58 |         0.00 |
+| Running Back      |     1.96 |  1.26 |   2.68 |         0.00 |
+| Wide Receiver     |     0.52 |  0.00 |   2.60 |         0.39 |
+| Tight End         |     1.05 |  0.06 |   2.00 |         0.09 |
+| Offensive Lineman |     3.71 |  2.73 |   4.62 |         0.00 |
+| Defensive Lineman |     2.71 |  0.83 |   4.64 |         0.03 |
+| Linebacker        |     4.76 |  2.61 |   6.87 |         0.00 |
+| Defensive Back    |     0.97 |  0.00 |   2.72 |         0.21 |
+| Kicker            |     0.97 |  0.00 |   1.93 |         0.10 |
+| Punter            |     0.91 |  0.08 |   1.71 |         0.08 |
 
 Out of season: fit on 2025 (136 teams, weights {'production': 0.9, 'rating': 0.1, 'experience': 0.0}, CV R² 0.68), predicting 2026.
 
 | target                               |   teams |    r2 |   corr |
 |:-------------------------------------|--------:|------:|-------:|
-| SP+ 2026                             |     138 | 0.649 |  0.807 |
-| median of the four published ratings |     138 | 0.681 |  0.830 |
+| SP+ 2026                             |     138 | 0.647 |  0.806 |
+| median of the four published ratings |     138 | 0.678 |  0.828 |
 
 ## Program surplus under resampling
 
 | team              | surplus_median   | surplus_low   | surplus_high   |   rank_median |   rank_low |   rank_high | sign_stable   |
 |:------------------|:-----------------|:--------------|:---------------|--------------:|-----------:|------------:|:--------------|
-| Utah              | $+8.0M           | $+7.4M        | $+8.7M         |             1 |          1 |           2 | True          |
-| Miami             | $+7.2M           | $+6.3M        | $+8.1M         |             2 |          1 |           3 | True          |
-| LSU               | $+6.2M           | $+5.4M        | $+7.1M         |             3 |          2 |           5 | True          |
-| Wake Forest       | $+5.4M           | $+4.5M        | $+6.3M         |             5 |          3 |           7 | True          |
+| Utah              | $+7.9M           | $+7.3M        | $+8.6M         |             1 |          1 |           2 | True          |
+| Miami             | $+7.5M           | $+6.6M        | $+8.5M         |             2 |          1 |           2 | True          |
+| LSU               | $+6.2M           | $+5.4M        | $+7.1M         |             3 |          3 |           5 | True          |
+| Wake Forest       | $+5.3M           | $+4.5M        | $+6.2M         |             5 |          3 |           7 | True          |
 | Missouri          | $+5.3M           | $+4.7M        | $+5.8M         |             5 |          4 |           7 | True          |
-| Oklahoma State    | $+5.0M           | $+4.2M        | $+6.1M         |             6 |          3 |           9 | True          |
-| Kentucky          | $+4.7M           | $+4.1M        | $+5.4M         |             7 |          4 |          10 | True          |
-| Louisville        | $+4.2M           | $+3.6M        | $+5.0M         |             9 |          6 |          11 | True          |
-| Alabama           | $+4.2M           | $+3.3M        | $+5.1M         |             9 |          6 |          12 | True          |
-| Texas Tech        | $+3.8M           | $+3.2M        | $+4.5M         |            10 |          8 |          13 | True          |
-| Indiana           | $+3.4M           | $+2.7M        | $+4.2M         |            12 |          9 |          17 | True          |
+| Oklahoma State    | $+5.1M           | $+4.3M        | $+6.1M         |             6 |          3 |           8 | True          |
+| Kentucky          | $+4.7M           | $+4.1M        | $+5.3M         |             7 |          4 |          10 | True          |
+| Alabama           | $+4.2M           | $+3.3M        | $+5.2M         |             8 |          6 |          12 | True          |
+| Louisville        | $+4.2M           | $+3.5M        | $+4.9M         |             9 |          6 |          11 | True          |
+| Texas Tech        | $+3.9M           | $+3.3M        | $+4.6M         |            10 |          8 |          13 | True          |
+| Indiana           | $+3.4M           | $+2.7M        | $+4.2M         |            11 |          8 |          17 | True          |
 | Northwestern      | $+3.1M           | $+2.5M        | $+3.6M         |            13 |         11 |          16 | True          |
-| Notre Dame        | $+3.1M           | $+2.1M        | $+4.3M         |            13 |          9 |          19 | True          |
-| SMU               | $+2.9M           | $+2.1M        | $+3.7M         |            14 |         11 |          20 | True          |
-| West Virginia     | $+2.7M           | $+1.9M        | $+3.5M         |            16 |         12 |          21 | True          |
-| Houston           | $+2.6M           | $+1.8M        | $+3.3M         |            16 |         12 |          22 | True          |
-| South Carolina    | $+2.3M           | $+1.3M        | $+3.1M         |            18 |         14 |          26 | True          |
+| Notre Dame        | $+3.0M           | $+2.0M        | $+4.1M         |            14 |          9 |          19 | True          |
+| SMU               | $+2.9M           | $+2.1M        | $+3.6M         |            14 |         11 |          20 | True          |
+| West Virginia     | $+2.8M           | $+1.9M        | $+3.5M         |            15 |         12 |          20 | True          |
+| Houston           | $+2.4M           | $+1.6M        | $+3.0M         |            18 |         13 |          23 | True          |
+| South Carolina    | $+2.4M           | $+1.4M        | $+3.2M         |            18 |         13 |          26 | True          |
+| Georgia           | $+2.2M           | $+1.2M        | $+3.3M         |            19 |         13 |          26 | True          |
 | North Carolina    | $+2.2M           | $+1.4M        | $+2.9M         |            19 |         14 |          25 | True          |
-| Georgia           | $+2.1M           | $+1.1M        | $+3.3M         |            19 |         14 |          27 | True          |
-| Arizona           | $+2.1M           | $+1.2M        | $+2.8M         |            20 |         16 |          27 | True          |
-| Duke              | $+2.0M           | $+0.7M        | $+3.2M         |            20 |         13 |          29 | True          |
-| Stanford          | $+1.8M           | $+1.3M        | $+2.5M         |            22 |         18 |          26 | True          |
-| Cincinnati        | $+1.6M           | $+0.8M        | $+2.3M         |            24 |         19 |          29 | True          |
-| Virginia Tech     | $+1.6M           | $+0.5M        | $+2.7M         |            23 |         15 |          32 | True          |
-| Penn State        | $+1.6M           | $+0.9M        | $+2.3M         |            24 |         19 |          29 | True          |
-| TCU               | $+1.4M           | $+0.4M        | $+2.4M         |            25 |         18 |          32 | True          |
-| Iowa              | $+1.3M           | $+0.7M        | $+1.9M         |            26 |         22 |          31 | True          |
-| Washington        | $+1.2M           | $+0.6M        | $+1.9M         |            27 |         21 |          31 | True          |
-| Oklahoma          | $+1.0M           | $+0.3M        | $+1.6M         |            29 |         23 |          33 | True          |
-| Ohio State        | $+0.8M           | $-0.1M        | $+1.8M         |            29 |         22 |          35 | False         |
-| Florida           | $+0.6M           | $-0.2M        | $+1.3M         |            31 |         26 |          36 | False         |
-| Nebraska          | $+0.3M           | $-0.4M        | $+1.0M         |            33 |         28 |          38 | False         |
-| BYU               | $+0.2M           | $-0.6M        | $+0.9M         |            34 |         29 |          38 | False         |
+| Arizona           | $+2.0M           | $+1.2M        | $+2.7M         |            20 |         16 |          27 | True          |
+| Duke              | $+2.0M           | $+0.7M        | $+3.0M         |            21 |         13 |          29 | True          |
+| Stanford          | $+1.8M           | $+1.3M        | $+2.5M         |            22 |         17 |          26 | True          |
+| Cincinnati        | $+1.6M           | $+0.9M        | $+2.3M         |            23 |         18 |          29 | True          |
+| Penn State        | $+1.6M           | $+0.9M        | $+2.3M         |            24 |         18 |          29 | True          |
+| Virginia Tech     | $+1.6M           | $+0.4M        | $+2.7M         |            23 |         15 |          33 | True          |
+| TCU               | $+1.4M           | $+0.3M        | $+2.4M         |            25 |         18 |          32 | True          |
+| Iowa              | $+1.3M           | $+0.7M        | $+1.9M         |            26 |         22 |          30 | True          |
+| Washington        | $+1.1M           | $+0.5M        | $+1.8M         |            27 |         21 |          31 | True          |
+| Oklahoma          | $+0.9M           | $+0.3M        | $+1.6M         |            29 |         23 |          33 | True          |
+| Ohio State        | $+0.8M           | $-0.2M        | $+1.8M         |            30 |         22 |          36 | False         |
+| Florida           | $+0.6M           | $-0.2M        | $+1.5M         |            31 |         25 |          36 | False         |
+| Nebraska          | $+0.2M           | $-0.4M        | $+1.0M         |            33 |         28 |          37 | False         |
 | Illinois          | $+0.2M           | $-0.4M        | $+0.8M         |            33 |         29 |          38 | False         |
-| Iowa State        | $+0.1M           | $-0.6M        | $+0.9M         |            34 |         29 |          38 | False         |
-| Wisconsin         | $-0.0M           | $-0.8M        | $+0.8M         |            35 |         30 |          40 | False         |
+| Iowa State        | $+0.1M           | $-0.6M        | $+1.0M         |            34 |         29 |          38 | False         |
+| BYU               | $+0.1M           | $-0.7M        | $+0.8M         |            34 |         30 |          39 | False         |
+| Wisconsin         | $+0.0M           | $-0.8M        | $+0.9M         |            35 |         29 |          40 | False         |
 | Mississippi State | $-0.5M           | $-1.1M        | $+0.1M         |            38 |         34 |          42 | False         |
-| Syracuse          | $-0.6M           | $-1.4M        | $+0.1M         |            39 |         34 |          44 | False         |
-| Kansas            | $-0.7M           | $-1.5M        | $+0.1M         |            39 |         34 |          46 | False         |
-| Tennessee         | $-0.7M           | $-1.4M        | $+0.0M         |            39 |         35 |          45 | False         |
-| Auburn            | $-0.8M           | $-1.3M        | $-0.3M         |            40 |         36 |          44 | True          |
-| Pittsburgh        | $-1.0M           | $-1.5M        | $-0.5M         |            42 |         38 |          45 | True          |
-| Purdue            | $-1.0M           | $-1.4M        | $-0.7M         |            42 |         39 |          45 | True          |
-| Oregon            | $-1.5M           | $-2.0M        | $-1.0M         |            46 |         41 |          50 | True          |
+| Syracuse          | $-0.6M           | $-1.4M        | $+0.0M         |            39 |         34 |          44 | False         |
+| Tennessee         | $-0.7M           | $-1.3M        | $+0.1M         |            39 |         35 |          44 | False         |
+| Kansas            | $-0.7M           | $-1.5M        | $+0.2M         |            39 |         33 |          45 | False         |
+| Auburn            | $-0.9M           | $-1.5M        | $-0.4M         |            41 |         37 |          45 | True          |
+| Pittsburgh        | $-0.9M           | $-1.5M        | $-0.5M         |            41 |         37 |          44 | True          |
+| Purdue            | $-1.0M           | $-1.4M        | $-0.7M         |            42 |         38 |          44 | True          |
 | Georgia Tech      | $-1.6M           | $-2.3M        | $-0.8M         |            46 |         41 |          52 | True          |
+| Oregon            | $-1.6M           | $-2.2M        | $-1.1M         |            46 |         42 |          50 | True          |
 | NC State          | $-1.7M           | $-2.4M        | $-1.1M         |            47 |         42 |          52 | True          |
-| Baylor            | $-1.7M           | $-2.2M        | $-1.2M         |            47 |         44 |          50 | True          |
-| USC               | $-1.7M           | $-2.6M        | $-1.0M         |            48 |         41 |          52 | True          |
-| Texas             | $-1.9M           | $-2.5M        | $-1.2M         |            48 |         44 |          52 | True          |
-| Kansas State      | $-1.9M           | $-2.2M        | $-1.5M         |            49 |         46 |          51 | True          |
-| Florida State     | $-2.0M           | $-2.6M        | $-1.5M         |            49 |         45 |          53 | True          |
-| Colorado          | $-2.6M           | $-3.4M        | $-1.7M         |            52 |         47 |          56 | True          |
-| UCLA              | $-2.7M           | $-3.4M        | $-2.2M         |            54 |         50 |          56 | True          |
-| Vanderbilt        | $-2.8M           | $-3.3M        | $-2.3M         |            54 |         51 |          57 | True          |
-| Arizona State     | $-3.0M           | $-3.7M        | $-2.2M         |            55 |         51 |          58 | True          |
-| Ole Miss          | $-3.0M           | $-3.6M        | $-2.5M         |            56 |         52 |          58 | True          |
+| Baylor            | $-1.7M           | $-2.3M        | $-1.2M         |            47 |         44 |          50 | True          |
+| Texas             | $-1.8M           | $-2.4M        | $-1.1M         |            47 |         43 |          51 | True          |
+| Kansas State      | $-1.9M           | $-2.3M        | $-1.6M         |            48 |         45 |          52 | True          |
+| Florida State     | $-1.9M           | $-2.6M        | $-1.4M         |            49 |         45 |          53 | True          |
+| USC               | $-2.1M           | $-2.9M        | $-1.4M         |            50 |         43 |          55 | True          |
+| Colorado          | $-2.6M           | $-3.4M        | $-1.7M         |            52 |         46 |          56 | True          |
+| UCLA              | $-2.7M           | $-3.4M        | $-2.1M         |            53 |         50 |          56 | True          |
+| Vanderbilt        | $-2.8M           | $-3.3M        | $-2.2M         |            54 |         51 |          57 | True          |
+| Arizona State     | $-2.9M           | $-3.7M        | $-2.2M         |            55 |         51 |          58 | True          |
+| Ole Miss          | $-3.0M           | $-3.6M        | $-2.4M         |            55 |         52 |          58 | True          |
 | Maryland          | $-3.1M           | $-3.5M        | $-2.7M         |            56 |         53 |          58 | True          |
-| Virginia          | $-3.8M           | $-4.2M        | $-3.3M         |            58 |         56 |          60 | True          |
-| Boston College    | $-3.9M           | $-4.7M        | $-3.0M         |            59 |         55 |          62 | True          |
+| Virginia          | $-3.8M           | $-4.2M        | $-3.2M         |            58 |         56 |          60 | True          |
+| Boston College    | $-3.8M           | $-4.7M        | $-3.0M         |            58 |         55 |          62 | True          |
 | Michigan State    | $-4.1M           | $-4.7M        | $-3.5M         |            60 |         58 |          62 | True          |
-| Minnesota         | $-4.6M           | $-5.1M        | $-4.1M         |            61 |         59 |          63 | True          |
-| Clemson           | $-4.7M           | $-5.4M        | $-4.0M         |            62 |         60 |          63 | True          |
+| Minnesota         | $-4.5M           | $-5.1M        | $-4.1M         |            61 |         59 |          63 | True          |
+| Clemson           | $-4.6M           | $-5.3M        | $-4.0M         |            61 |         60 |          63 | True          |
 | California        | $-5.2M           | $-5.9M        | $-4.4M         |            63 |         61 |          64 | True          |
-| Michigan          | $-5.3M           | $-6.1M        | $-4.7M         |            64 |         62 |          65 | True          |
-| Arkansas          | $-6.0M           | $-6.6M        | $-5.2M         |            65 |         64 |          65 | True          |
-| UCF               | $-7.2M           | $-7.9M        | $-6.4M         |            66 |         66 |          67 | True          |
-| Texas A&M         | $-7.7M           | $-8.4M        | $-6.8M         |            67 |         66 |          68 | True          |
-| Rutgers           | $-8.1M           | $-8.6M        | $-7.5M         |            68 |         67 |          68 | True          |
+| Michigan          | $-5.3M           | $-6.0M        | $-4.6M         |            64 |         62 |          65 | True          |
+| Arkansas          | $-5.9M           | $-6.6M        | $-5.1M         |            65 |         64 |          65 | True          |
+| UCF               | $-7.1M           | $-7.9M        | $-6.4M         |            66 |         66 |          67 | True          |
+| Texas A&M         | $-7.5M           | $-8.2M        | $-6.6M         |            67 |         66 |          68 | True          |
+| Rutgers           | $-8.2M           | $-8.6M        | $-7.5M         |            68 |         67 |          68 | True          |

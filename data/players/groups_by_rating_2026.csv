@@ -1,613 +1,613 @@
 team,group,conference,players,market,on_field,on_field_low,on_field_high,surplus,unit
-Alabama,Defensive Back,SEC,21,3987579.0,1202702.0,1043286.0,1250692.0,-2784877.0,defense
-Alabama,Defensive Lineman,SEC,16,2945188.0,1039248.0,837818.0,1199123.0,-1905940.0,defense
-Alabama,Linebacker,SEC,17,2546738.0,2770878.0,2296408.0,3379018.0,224140.0,defense
-Alabama,Offensive Lineman,SEC,21,4799967.0,8495585.0,7189516.0,9835940.0,3695618.0,offense
-Alabama,Quarterback,SEC,6,2138513.0,8892798.0,8229781.0,9494865.0,6754285.0,offense
-Alabama,Running Back,SEC,10,1268547.0,162070.0,143037.0,173586.0,-1106477.0,offense
-Alabama,Specialists and other,SEC,10,246422.0,1520334.0,835036.0,2122039.0,1273912.0,special_teams
-Alabama,Tight End,SEC,10,998231.0,1227895.0,917759.0,1353240.0,229665.0,offense
+Alabama,Defensive Back,SEC,21,3987579.0,1191851.0,1044444.0,1251971.0,-2795728.0,defense
+Alabama,Defensive Lineman,SEC,16,2945188.0,1040593.0,839475.0,1210719.0,-1904595.0,defense
+Alabama,Linebacker,SEC,17,2546738.0,2837215.0,2305070.0,3389452.0,290477.0,defense
+Alabama,Offensive Lineman,SEC,21,4799967.0,8520097.0,7203409.0,9853185.0,3720130.0,offense
+Alabama,Quarterback,SEC,6,2138513.0,8815367.0,8226691.0,9489111.0,6676854.0,offense
+Alabama,Running Back,SEC,10,1268547.0,161675.0,142756.0,173983.0,-1106872.0,offense
+Alabama,Specialists and other,SEC,10,246422.0,1516876.0,897088.0,2120067.0,1270454.0,special_teams
+Alabama,Tight End,SEC,10,998231.0,1226739.0,862556.0,1349114.0,228509.0,offense
 Alabama,Wide Receiver,SEC,17,2333299.0,0.0,0.0,0.0,-2333299.0,offense
-Arizona,Defensive Back,Big 12,21,2300569.0,612126.0,530990.0,636551.0,-1688443.0,defense
-Arizona,Defensive Lineman,Big 12,16,2059972.0,437709.0,352871.0,505045.0,-1622263.0,defense
-Arizona,Linebacker,Big 12,16,1760195.0,1756857.0,1456022.0,2142444.0,-3338.0,defense
-Arizona,Offensive Lineman,Big 12,16,2031402.0,1196941.0,1012930.0,1385784.0,-834461.0,offense
-Arizona,Quarterback,Big 12,5,1495209.0,9328728.0,8633210.0,9960309.0,7833519.0,offense
+Arizona,Defensive Back,Big 12,21,2300569.0,607058.0,531977.0,637679.0,-1693512.0,defense
+Arizona,Defensive Lineman,Big 12,16,2059972.0,438604.0,353834.0,510311.0,-1621368.0,defense
+Arizona,Linebacker,Big 12,16,1760195.0,1800266.0,1462610.0,2150670.0,40071.0,defense
+Arizona,Offensive Lineman,Big 12,16,2031402.0,1201295.0,1015648.0,1389254.0,-830107.0,offense
+Arizona,Quarterback,Big 12,5,1495209.0,9254435.0,8636438.0,9961736.0,7759226.0,offense
 Arizona,Running Back,Big 12,8,903144.0,0.0,0.0,0.0,-903144.0,offense
-Arizona,Specialists and other,Big 12,6,146098.0,986081.0,649943.0,1414632.0,839983.0,special_teams
-Arizona,Tight End,Big 12,8,546389.0,55351.0,41370.0,61001.0,-491039.0,offense
+Arizona,Specialists and other,Big 12,6,146098.0,990868.0,681813.0,1416480.0,844770.0,special_teams
+Arizona,Tight End,Big 12,8,546389.0,55257.0,38853.0,60769.0,-491132.0,offense
 Arizona,Wide Receiver,Big 12,13,1640105.0,0.0,0.0,0.0,-1640105.0,offense
-Arizona State,Defensive Back,Big 12,19,2509745.0,1443758.0,1252390.0,1501366.0,-1065987.0,defense
-Arizona State,Defensive Lineman,Big 12,20,3371987.0,1072355.0,864509.0,1237323.0,-2299631.0,defense
-Arizona State,Linebacker,Big 12,10,1164649.0,2778682.0,2302875.0,3388534.0,1614033.0,defense
-Arizona State,Offensive Lineman,Big 12,21,2686532.0,1160655.0,982221.0,1343772.0,-1525877.0,offense
-Arizona State,Quarterback,Big 12,4,1671479.0,1343257.0,1243108.0,1434199.0,-328223.0,offense
-Arizona State,Running Back,Big 12,7,932934.0,3063258.0,2703518.0,3280929.0,2130324.0,offense
-Arizona State,Specialists and other,Big 12,6,121855.0,523299.0,306723.0,710938.0,401445.0,special_teams
+Arizona State,Defensive Back,Big 12,19,2509745.0,1425314.0,1249032.0,1497211.0,-1084430.0,defense
+Arizona State,Defensive Lineman,Big 12,20,3371987.0,1069678.0,862938.0,1244559.0,-2302309.0,defense
+Arizona State,Linebacker,Big 12,10,1164649.0,2834433.0,2302809.0,3386128.0,1669784.0,defense
+Arizona State,Offensive Lineman,Big 12,21,2686532.0,1159596.0,980393.0,1341031.0,-1526935.0,offense
+Arizona State,Quarterback,Big 12,4,1671479.0,1325292.0,1236791.0,1426582.0,-346188.0,offense
+Arizona State,Running Back,Big 12,7,932934.0,3045765.0,2689363.0,3277647.0,2112831.0,offense
+Arizona State,Specialists and other,Big 12,6,121855.0,531132.0,308168.0,710578.0,409278.0,special_teams
 Arizona State,Tight End,Big 12,7,681947.0,0.0,0.0,0.0,-681947.0,offense
 Arizona State,Wide Receiver,Big 12,13,1703792.0,0.0,0.0,0.0,-1703792.0,offense
-Arkansas,Defensive Back,SEC,26,3238067.0,1800207.0,1561593.0,1872039.0,-1437860.0,defense
-Arkansas,Defensive Lineman,SEC,20,3588649.0,473231.0,381508.0,546032.0,-3115418.0,defense
-Arkansas,Linebacker,SEC,9,1048153.0,1939687.0,1607546.0,2365401.0,891534.0,defense
-Arkansas,Offensive Lineman,SEC,22,2292817.0,260172.0,220175.0,301220.0,-2032644.0,offense
-Arkansas,Quarterback,SEC,5,1301779.0,2369887.0,2193196.0,2530334.0,1068108.0,offense
+Arkansas,Defensive Back,SEC,26,3238067.0,1782742.0,1562254.0,1872668.0,-1455325.0,defense
+Arkansas,Defensive Lineman,SEC,20,3588649.0,473519.0,382000.0,550934.0,-3115130.0,defense
+Arkansas,Linebacker,SEC,9,1048153.0,1984763.0,1612503.0,2371078.0,936610.0,defense
+Arkansas,Offensive Lineman,SEC,22,2292817.0,260744.0,220449.0,301541.0,-2032073.0,offense
+Arkansas,Quarterback,SEC,5,1301779.0,2347202.0,2190459.0,2526594.0,1045423.0,offense
 Arkansas,Running Back,SEC,8,755167.0,0.0,0.0,0.0,-755167.0,offense
-Arkansas,Specialists and other,SEC,8,210999.0,1507198.0,897725.0,2128407.0,1296198.0,special_teams
-Arkansas,Tight End,SEC,8,721089.0,584224.0,436663.0,643862.0,-136866.0,offense
+Arkansas,Specialists and other,SEC,8,210999.0,1504378.0,957683.0,2126327.0,1293379.0,special_teams
+Arkansas,Tight End,SEC,8,721089.0,582971.0,409904.0,641126.0,-138119.0,offense
 Arkansas,Wide Receiver,SEC,16,1800400.0,0.0,0.0,0.0,-1800400.0,offense
-Auburn,Defensive Back,SEC,21,3082275.0,946665.0,821187.0,984439.0,-2135610.0,defense
-Auburn,Defensive Lineman,SEC,17,3752353.0,1964481.0,1583720.0,2266691.0,-1787872.0,defense
-Auburn,Linebacker,SEC,10,1517508.0,2426713.0,2011176.0,2959317.0,909205.0,defense
-Auburn,Offensive Lineman,SEC,20,2970944.0,2469136.0,2089544.0,2858694.0,-501807.0,offense
-Auburn,Quarterback,SEC,6,2047703.0,5626332.0,5206851.0,6007250.0,3578628.0,offense
-Auburn,Running Back,SEC,9,985621.0,398155.0,351397.0,426448.0,-587466.0,offense
-Auburn,Specialists and other,SEC,9,300293.0,1541261.0,915419.0,2175594.0,1240968.0,special_teams
-Auburn,Tight End,SEC,8,816436.0,253595.0,189543.0,279482.0,-562841.0,offense
+Auburn,Defensive Back,SEC,21,3082275.0,938564.0,822483.0,985908.0,-2143711.0,defense
+Auburn,Defensive Lineman,SEC,17,3752353.0,1967946.0,1587596.0,2289686.0,-1784407.0,defense
+Auburn,Linebacker,SEC,10,1517508.0,2485976.0,2019709.0,2969848.0,968468.0,defense
+Auburn,Offensive Lineman,SEC,20,2970944.0,2477422.0,2094564.0,2865049.0,-493522.0,offense
+Auburn,Quarterback,SEC,6,2047703.0,5479870.0,5113933.0,5898687.0,3432167.0,offense
+Auburn,Running Back,SEC,9,985621.0,383462.0,338591.0,412656.0,-602160.0,offense
+Auburn,Specialists and other,SEC,9,300293.0,1540094.0,977896.0,2175928.0,1239802.0,special_teams
+Auburn,Tight End,SEC,8,816436.0,243430.0,171163.0,267713.0,-573006.0,offense
 Auburn,Wide Receiver,SEC,13,1771929.0,0.0,0.0,0.0,-1771929.0,offense
-BYU,Defensive Back,Big 12,22,2328565.0,642534.0,557367.0,668172.0,-1686032.0,defense
-BYU,Defensive Lineman,Big 12,20,2786073.0,1303826.0,1051115.0,1504403.0,-1482247.0,defense
-BYU,Linebacker,Big 12,13,1451321.0,897963.0,744200.0,1095043.0,-553359.0,defense
-BYU,Offensive Lineman,Big 12,19,1926430.0,622013.0,526388.0,720148.0,-1304417.0,offense
-BYU,Quarterback,Big 12,5,1322738.0,6842626.0,6332463.0,7305891.0,5519888.0,offense
-BYU,Running Back,Big 12,10,980453.0,1869439.0,1649898.0,2002279.0,888986.0,offense
+BYU,Defensive Back,Big 12,22,2328565.0,635404.0,556817.0,667455.0,-1693161.0,defense
+BYU,Defensive Lineman,Big 12,20,2786073.0,1302782.0,1050989.0,1515773.0,-1483291.0,defense
+BYU,Linebacker,Big 12,13,1451321.0,917536.0,745444.0,1096126.0,-533785.0,defense
+BYU,Offensive Lineman,Big 12,19,1926430.0,622502.0,526301.0,719901.0,-1303928.0,offense
+BYU,Quarterback,Big 12,5,1322738.0,6768413.0,6316429.0,7285711.0,5445675.0,offense
+BYU,Running Back,Big 12,10,980453.0,1861856.0,1643990.0,2003604.0,881403.0,offense
 BYU,Specialists and other,Big 12,7,91048.0,0.0,0.0,0.0,-91048.0,special_teams
-BYU,Tight End,Big 12,9,722068.0,1414257.0,1057050.0,1558626.0,692188.0,offense
+BYU,Tight End,Big 12,9,722068.0,1409400.0,990990.0,1549996.0,687331.0,offense
 BYU,Wide Receiver,Big 12,14,1140170.0,0.0,0.0,0.0,-1140170.0,offense
-Baylor,Defensive Back,Big 12,25,2955205.0,1935418.0,1678882.0,2012645.0,-1019787.0,defense
-Baylor,Defensive Lineman,Big 12,19,3454042.0,1324769.0,1067999.0,1528568.0,-2129273.0,defense
-Baylor,Linebacker,Big 12,10,1090642.0,2015100.0,1670045.0,2457364.0,924458.0,defense
-Baylor,Offensive Lineman,Big 12,20,2116565.0,518357.0,438667.0,600139.0,-1598208.0,offense
-Baylor,Quarterback,Big 12,5,1869525.0,5797565.0,5365318.0,6190076.0,3928040.0,offense
+Baylor,Defensive Back,Big 12,25,2955205.0,1916758.0,1679694.0,2013444.0,-1038447.0,defense
+Baylor,Defensive Lineman,Big 12,19,3454042.0,1325655.0,1069442.0,1542386.0,-2128387.0,defense
+Baylor,Linebacker,Big 12,10,1090642.0,2062053.0,1675297.0,2463413.0,971412.0,defense
+Baylor,Offensive Lineman,Big 12,20,2116565.0,519528.0,439241.0,600815.0,-1597037.0,offense
+Baylor,Quarterback,Big 12,5,1869525.0,5743865.0,5360298.0,6182858.0,3874340.0,offense
 Baylor,Running Back,Big 12,6,574442.0,0.0,0.0,0.0,-574442.0,offense
-Baylor,Specialists and other,Big 12,6,119549.0,693223.0,473947.0,999639.0,573673.0,special_teams
-Baylor,Tight End,Big 12,6,547248.0,570187.0,426171.0,628392.0,22939.0,offense
+Baylor,Specialists and other,Big 12,6,119549.0,706724.0,474167.0,999981.0,587175.0,special_teams
+Baylor,Tight End,Big 12,6,547248.0,531557.0,373753.0,584582.0,-15691.0,offense
 Baylor,Wide Receiver,Big 12,15,1464647.0,0.0,0.0,0.0,-1464647.0,offense
-Boston College,Defensive Back,ACC,25,2654287.0,2444322.0,2120332.0,2541856.0,-209965.0,defense
-Boston College,Defensive Lineman,ACC,23,3147113.0,1022944.0,824674.0,1180311.0,-2124169.0,defense
-Boston College,Linebacker,ACC,11,1012147.0,1266164.0,1049353.0,1544056.0,254017.0,defense
-Boston College,Offensive Lineman,ACC,19,2206124.0,260245.0,220236.0,301304.0,-1945880.0,offense
-Boston College,Quarterback,ACC,6,1199821.0,2241062.0,2073976.0,2392788.0,1041240.0,offense
-Boston College,Running Back,ACC,8,757742.0,1027399.0,906745.0,1100405.0,269657.0,offense
-Boston College,Specialists and other,ACC,7,218245.0,1478935.0,996716.0,2129428.0,1260691.0,special_teams
-Boston College,Tight End,ACC,8,585100.0,239846.0,179266.0,264329.0,-345254.0,offense
+Boston College,Defensive Back,ACC,25,2654287.0,2424355.0,2124512.0,2546646.0,-229932.0,defense
+Boston College,Defensive Lineman,ACC,23,3147113.0,1025150.0,827016.0,1192752.0,-2121963.0,defense
+Boston College,Linebacker,ACC,11,1012147.0,1297594.0,1054218.0,1550158.0,285446.0,defense
+Boston College,Offensive Lineman,ACC,19,2206124.0,261220.0,220852.0,302092.0,-1944904.0,offense
+Boston College,Quarterback,ACC,6,1199821.0,2223134.0,2074676.0,2393044.0,1023312.0,offense
+Boston College,Running Back,ACC,8,757742.0,1026870.0,906710.0,1105048.0,269128.0,offense
+Boston College,Specialists and other,ACC,7,218245.0,1499278.0,1019402.0,2132862.0,1281033.0,special_teams
+Boston College,Tight End,ACC,8,585100.0,239450.0,168364.0,263337.0,-345650.0,offense
 Boston College,Wide Receiver,ACC,16,1683455.0,0.0,0.0,0.0,-1683455.0,offense
-California,Defensive Back,ACC,19,2240806.0,950432.0,824454.0,988356.0,-1290374.0,defense
-California,Defensive Lineman,ACC,15,1878114.0,421951.0,340167.0,486862.0,-1456163.0,defense
-California,Linebacker,ACC,16,1659440.0,1120551.0,928674.0,1366484.0,-538889.0,defense
-California,Offensive Lineman,ACC,20,2704939.0,1851443.0,1566811.0,2143547.0,-853496.0,offense
+California,Defensive Back,ACC,19,2240806.0,939721.0,823497.0,987123.0,-1301085.0,defense
+California,Defensive Lineman,ACC,15,1878114.0,421538.0,340067.0,490456.0,-1456575.0,defense
+California,Linebacker,ACC,16,1659440.0,1144775.0,930062.0,1367595.0,-514665.0,defense
+California,Offensive Lineman,ACC,20,2704939.0,1852574.0,1566279.0,2142435.0,-852366.0,offense
 California,Quarterback,ACC,6,1659836.0,0.0,0.0,0.0,-1659836.0,offense
-California,Running Back,ACC,7,732650.0,1869291.0,1649767.0,2002120.0,1136641.0,offense
-California,Specialists and other,ACC,8,180590.0,1264516.0,619375.0,1738417.0,1083926.0,special_teams
-California,Tight End,ACC,8,932623.0,918954.0,686848.0,1012761.0,-13670.0,offense
+California,Running Back,ACC,7,732650.0,1862198.0,1644292.0,2003971.0,1129548.0,offense
+California,Specialists and other,ACC,8,180590.0,1257019.0,670431.0,1731408.0,1076429.0,special_teams
+California,Tight End,ACC,8,932623.0,915820.0,643939.0,1007178.0,-16804.0,offense
 California,Wide Receiver,ACC,13,1886576.0,0.0,0.0,0.0,-1886576.0,offense
-Cincinnati,Defensive Back,Big 12,17,2260107.0,1902957.0,1650724.0,1978889.0,-357149.0,defense
-Cincinnati,Defensive Lineman,Big 12,21,2598112.0,923831.0,744772.0,1065951.0,-1674281.0,defense
-Cincinnati,Linebacker,Big 12,14,1479371.0,2580294.0,2138459.0,3146605.0,1100923.0,defense
-Cincinnati,Offensive Lineman,Big 12,19,2143679.0,355484.0,300833.0,411568.0,-1788195.0,offense
-Cincinnati,Quarterback,Big 12,6,2244124.0,5077335.0,4698786.0,5421085.0,2833211.0,offense
-Cincinnati,Running Back,Big 12,6,582993.0,4819403.0,4253427.0,5161863.0,4236410.0,offense
-Cincinnati,Specialists and other,Big 12,6,106423.0,386687.0,226650.0,525341.0,280265.0,special_teams
-Cincinnati,Tight End,Big 12,7,407549.0,450181.0,336476.0,496136.0,42632.0,offense
+Cincinnati,Defensive Back,Big 12,17,2260107.0,1885468.0,1652274.0,1980576.0,-374639.0,defense
+Cincinnati,Defensive Lineman,Big 12,21,2598112.0,924870.0,746117.0,1076077.0,-1673242.0,defense
+Cincinnati,Linebacker,Big 12,14,1479371.0,2641620.0,2146160.0,3155786.0,1162249.0,defense
+Cincinnati,Offensive Lineman,Big 12,19,2143679.0,356449.0,301363.0,412220.0,-1787230.0,offense
+Cincinnati,Quarterback,Big 12,6,2244124.0,5031643.0,4695637.0,5416202.0,2787518.0,offense
+Cincinnati,Running Back,Big 12,6,582993.0,4808836.0,4246128.0,5174944.0,4225843.0,offense
+Cincinnati,Specialists and other,Big 12,6,106423.0,393900.0,228545.0,526981.0,287477.0,special_teams
+Cincinnati,Tight End,Big 12,7,407549.0,449713.0,316206.0,494574.0,42164.0,offense
 Cincinnati,Wide Receiver,Big 12,16,1706777.0,0.0,0.0,0.0,-1706777.0,offense
-Clemson,Defensive Back,ACC,20,3143454.0,2444755.0,2120707.0,2542306.0,-698699.0,defense
-Clemson,Defensive Lineman,ACC,22,4074861.0,1937538.0,1561999.0,2235603.0,-2137323.0,defense
-Clemson,Linebacker,ACC,12,1803874.0,1813058.0,1502600.0,2210979.0,9184.0,defense
-Clemson,Offensive Lineman,ACC,21,4149815.0,5365545.0,4540673.0,6212071.0,1215730.0,offense
-Clemson,Quarterback,ACC,6,1545696.0,1168254.0,1081153.0,1247348.0,-377442.0,offense
+Clemson,Defensive Back,ACC,20,3143454.0,2427197.0,2127003.0,2549631.0,-716257.0,defense
+Clemson,Defensive Lineman,ACC,22,4074861.0,1943648.0,1567994.0,2261415.0,-2131212.0,defense
+Clemson,Linebacker,ACC,12,1803874.0,1859911.0,1511068.0,2221925.0,56038.0,defense
+Clemson,Offensive Lineman,ACC,21,4149815.0,5391019.0,4557896.0,6234519.0,1241204.0,offense
+Clemson,Quarterback,ACC,6,1545696.0,1159340.0,1081921.0,1247946.0,-386356.0,offense
 Clemson,Running Back,ACC,7,733801.0,0.0,0.0,0.0,-733801.0,offense
-Clemson,Specialists and other,ACC,7,192844.0,1115812.0,627651.0,1562648.0,922968.0,special_teams
-Clemson,Tight End,ACC,6,650794.0,114338.0,85459.0,126010.0,-536456.0,offense
+Clemson,Specialists and other,ACC,7,192844.0,1115689.0,674252.0,1564382.0,922845.0,special_teams
+Clemson,Tight End,ACC,6,650794.0,114052.0,80193.0,125429.0,-536742.0,offense
 Clemson,Wide Receiver,ACC,20,2505637.0,0.0,0.0,0.0,-2505637.0,offense
-Colorado,Defensive Back,Big 12,20,3027503.0,2149247.0,1864368.0,2235006.0,-878257.0,defense
-Colorado,Defensive Lineman,Big 12,17,2991693.0,1737377.0,1400634.0,2004650.0,-1254316.0,defense
-Colorado,Linebacker,Big 12,9,1182358.0,3301782.0,2736403.0,4026442.0,2119424.0,defense
-Colorado,Offensive Lineman,Big 12,17,2566455.0,2681429.0,2269200.0,3104480.0,114974.0,offense
-Colorado,Quarterback,Big 12,4,1400159.0,2152220.0,1991758.0,2297931.0,752061.0,offense
-Colorado,Running Back,Big 12,10,962623.0,162418.0,143344.0,173959.0,-800205.0,offense
+Colorado,Defensive Back,Big 12,20,3027503.0,2123914.0,1861229.0,2231049.0,-903590.0,defense
+Colorado,Defensive Lineman,Big 12,17,2991693.0,1734772.0,1399488.0,2018390.0,-1256920.0,defense
+Colorado,Linebacker,Big 12,9,1182358.0,3371397.0,2739061.0,4027607.0,2189039.0,defense
+Colorado,Offensive Lineman,Big 12,17,2566455.0,2681663.0,2267242.0,3101247.0,115208.0,offense
+Colorado,Quarterback,Big 12,4,1400159.0,2126002.0,1984031.0,2288488.0,725842.0,offense
+Colorado,Running Back,Big 12,10,962623.0,161623.0,142711.0,173928.0,-800999.0,offense
 Colorado,Specialists and other,Big 12,8,90969.0,0.0,0.0,0.0,-90969.0,special_teams
-Colorado,Tight End,Big 12,6,350062.0,69254.0,51762.0,76324.0,-280808.0,offense
+Colorado,Tight End,Big 12,6,350062.0,69304.0,48730.0,76218.0,-280758.0,offense
 Colorado,Wide Receiver,Big 12,15,2405840.0,0.0,0.0,0.0,-2405840.0,offense
-Duke,Defensive Back,ACC,16,1917264.0,794717.0,689379.0,826428.0,-1122547.0,defense
-Duke,Defensive Lineman,ACC,17,2620882.0,1620377.0,1306312.0,1869651.0,-1000504.0,defense
-Duke,Linebacker,ACC,11,1230892.0,935356.0,775190.0,1140643.0,-295536.0,defense
-Duke,Offensive Lineman,ACC,17,1922429.0,722472.0,611402.0,836457.0,-1199957.0,offense
-Duke,Quarterback,ACC,6,1670889.0,2752266.0,2547066.0,2938602.0,1081376.0,offense
-Duke,Running Back,ACC,7,711336.0,7264911.0,6411742.0,7781145.0,6553574.0,offense
-Duke,Specialists and other,ACC,8,129479.0,501473.0,245628.0,689410.0,371994.0,special_teams
-Duke,Tight End,ACC,7,677659.0,1226171.0,916470.0,1351340.0,548512.0,offense
+Duke,Defensive Back,ACC,16,1917264.0,787518.0,690119.0,827243.0,-1129746.0,defense
+Duke,Defensive Lineman,ACC,17,2620882.0,1622415.0,1308846.0,1887664.0,-998466.0,defense
+Duke,Linebacker,ACC,11,1230892.0,957714.0,778086.0,1144124.0,-273178.0,defense
+Duke,Offensive Lineman,ACC,17,1922429.0,724530.0,612562.0,837893.0,-1197899.0,offense
+Duke,Quarterback,ACC,6,1670889.0,2726749.0,2544661.0,2935150.0,1055860.0,offense
+Duke,Running Back,ACC,7,711336.0,7251580.0,6403033.0,7803660.0,6540244.0,offense
+Duke,Specialists and other,ACC,8,129479.0,499615.0,266470.0,688166.0,370136.0,special_teams
+Duke,Tight End,ACC,7,677659.0,1224719.0,861135.0,1346892.0,547060.0,offense
 Duke,Wide Receiver,ACC,13,1626283.0,0.0,0.0,0.0,-1626283.0,offense
-Florida,Defensive Back,SEC,23,3544695.0,798104.0,692317.0,829950.0,-2746591.0,defense
-Florida,Defensive Lineman,SEC,15,3398893.0,1411870.0,1138218.0,1629068.0,-1987023.0,defense
-Florida,Linebacker,SEC,15,2134173.0,3542724.0,2936087.0,4320265.0,1408551.0,defense
-Florida,Offensive Lineman,SEC,20,3979501.0,5461084.0,4621524.0,6322683.0,1481582.0,offense
-Florida,Quarterback,SEC,5,1265420.0,4192672.0,3880080.0,4476527.0,2927252.0,offense
-Florida,Running Back,SEC,8,1196977.0,1887042.0,1665434.0,2021133.0,690065.0,offense
-Florida,Specialists and other,SEC,9,216620.0,1365601.0,668888.0,1877385.0,1148981.0,special_teams
-Florida,Tight End,SEC,8,899829.0,241909.0,180809.0,266603.0,-657920.0,offense
+Florida,Defensive Back,SEC,23,3544695.0,792746.0,694700.0,832734.0,-2751949.0,defense
+Florida,Defensive Lineman,SEC,15,3398893.0,1416991.0,1143125.0,1648655.0,-1981902.0,defense
+Florida,Linebacker,SEC,15,2134173.0,3635992.0,2954029.0,4343703.0,1501819.0,defense
+Florida,Offensive Lineman,SEC,20,3979501.0,5489602.0,4641244.0,6348526.0,1510100.0,offense
+Florida,Quarterback,SEC,5,1265420.0,4183379.0,3904020.0,4503108.0,2917960.0,offense
+Florida,Running Back,SEC,8,1196977.0,1888506.0,1667522.0,2032283.0,691530.0,offense
+Florida,Specialists and other,SEC,9,216620.0,1363760.0,727362.0,1878432.0,1147140.0,special_teams
+Florida,Tight End,SEC,8,899829.0,150444.0,105782.0,165452.0,-749385.0,offense
 Florida,Wide Receiver,SEC,14,2240647.0,0.0,0.0,0.0,-2240647.0,offense
-Florida State,Defensive Back,ACC,19,2535700.0,1243000.0,1078243.0,1292598.0,-1292700.0,defense
-Florida State,Defensive Lineman,ACC,17,2935479.0,965770.0,778582.0,1114341.0,-1969709.0,defense
-Florida State,Linebacker,ACC,14,1803975.0,1633965.0,1354173.0,1992580.0,-170010.0,defense
-Florida State,Offensive Lineman,ACC,18,2474999.0,1953976.0,1653582.0,2262257.0,-521022.0,offense
-Florida State,Quarterback,ACC,6,1540359.0,3969601.0,3673641.0,4238354.0,2429243.0,offense
-Florida State,Running Back,ACC,6,861911.0,842989.0,743991.0,902890.0,-18922.0,offense
-Florida State,Specialists and other,ACC,7,258569.0,1800748.0,1155715.0,2572331.0,1542178.0,special_teams
+Florida State,Defensive Back,ACC,19,2535700.0,1234903.0,1082170.0,1297194.0,-1300797.0,defense
+Florida State,Defensive Lineman,ACC,17,2935479.0,969467.0,782095.0,1127965.0,-1966012.0,defense
+Florida State,Linebacker,ACC,14,1803975.0,1677317.0,1362721.0,2003791.0,-126657.0,defense
+Florida State,Offensive Lineman,ACC,18,2474999.0,1964573.0,1660970.0,2271958.0,-510425.0,offense
+Florida State,Quarterback,ACC,6,1540359.0,3944703.0,3681282.0,4246190.0,2404345.0,offense
+Florida State,Running Back,ACC,6,861911.0,844621.0,745787.0,908924.0,-17290.0,offense
+Florida State,Specialists and other,ACC,7,258569.0,1805120.0,1230169.0,2579685.0,1546551.0,special_teams
 Florida State,Tight End,ACC,8,740786.0,0.0,0.0,0.0,-740786.0,offense
 Florida State,Wide Receiver,ACC,13,1980445.0,0.0,0.0,0.0,-1980445.0,offense
-Georgia,Defensive Back,SEC,21,4293414.0,1566621.0,1358969.0,1629133.0,-2726793.0,defense
-Georgia,Defensive Lineman,SEC,16,3442548.0,398470.0,321237.0,459769.0,-3044078.0,defense
-Georgia,Linebacker,SEC,17,3379218.0,3516349.0,2914228.0,4288101.0,137131.0,defense
-Georgia,Offensive Lineman,SEC,21,5559391.0,8579756.0,7260747.0,9933391.0,3020365.0,offense
-Georgia,Quarterback,SEC,7,3024000.0,8085239.0,7482431.0,8632632.0,5061239.0,offense
-Georgia,Running Back,SEC,9,1368640.0,1624542.0,1433761.0,1739980.0,255902.0,offense
-Georgia,Specialists and other,SEC,9,355324.0,1966722.0,1284618.0,2817331.0,1611398.0,special_teams
-Georgia,Tight End,SEC,9,1337059.0,1145104.0,855879.0,1261998.0,-191955.0,offense
+Georgia,Defensive Back,SEC,21,4293414.0,1552832.0,1360779.0,1631161.0,-2740582.0,defense
+Georgia,Defensive Lineman,SEC,16,3442548.0,399074.0,321944.0,464319.0,-3043474.0,defense
+Georgia,Linebacker,SEC,17,3379218.0,3601334.0,2925871.0,4302299.0,222116.0,defense
+Georgia,Offensive Lineman,SEC,21,5559391.0,8606426.0,7276397.0,9953021.0,3047034.0,offense
+Georgia,Quarterback,SEC,7,3024000.0,8015607.0,7480338.0,8628226.0,4991607.0,offense
+Georgia,Running Back,SEC,9,1368640.0,1621371.0,1431645.0,1744809.0,252731.0,offense
+Georgia,Specialists and other,SEC,9,355324.0,1968309.0,1360908.0,2819305.0,1612985.0,special_teams
+Georgia,Tight End,SEC,9,1337059.0,1143954.0,804347.0,1258071.0,-193105.0,offense
 Georgia,Wide Receiver,SEC,19,2257673.0,0.0,0.0,0.0,-2257673.0,offense
-Georgia Tech,Defensive Back,ACC,19,2366234.0,689140.0,597795.0,716638.0,-1677095.0,defense
-Georgia Tech,Defensive Lineman,ACC,20,3579239.0,1812095.0,1460870.0,2090862.0,-1767144.0,defense
-Georgia Tech,Linebacker,ACC,7,947799.0,1106352.0,916906.0,1349169.0,158552.0,defense
-Georgia Tech,Offensive Lineman,ACC,19,2803077.0,2529364.0,2140512.0,2928424.0,-273713.0,offense
-Georgia Tech,Quarterback,ACC,5,1046207.0,1187125.0,1098617.0,1267497.0,140918.0,offense
-Georgia Tech,Running Back,ACC,7,951546.0,2237956.0,1975137.0,2396982.0,1286410.0,offense
-Georgia Tech,Specialists and other,ACC,7,233232.0,1420037.0,930055.0,2035094.0,1186805.0,special_teams
-Georgia Tech,Tight End,ACC,9,992538.0,1056822.0,789894.0,1164704.0,64285.0,offense
+Georgia Tech,Defensive Back,ACC,19,2366234.0,683521.0,598984.0,718000.0,-1682713.0,defense
+Georgia Tech,Defensive Lineman,ACC,20,3579239.0,1816032.0,1465042.0,2112935.0,-1763207.0,defense
+Georgia Tech,Linebacker,ACC,7,947799.0,1133833.0,921172.0,1354523.0,186033.0,defense
+Georgia Tech,Offensive Lineman,ACC,19,2803077.0,2538888.0,2146531.0,2936133.0,-264189.0,offense
+Georgia Tech,Quarterback,ACC,5,1046207.0,1176549.0,1097981.0,1266471.0,130342.0,offense
+Georgia Tech,Running Back,ACC,7,951546.0,2236066.0,1974412.0,2406303.0,1284521.0,offense
+Georgia Tech,Specialists and other,ACC,7,233232.0,1423607.0,982883.0,2037902.0,1190375.0,special_teams
+Georgia Tech,Tight End,ACC,9,992538.0,1056333.0,742738.0,1161709.0,63796.0,offense
 Georgia Tech,Wide Receiver,ACC,15,1567869.0,0.0,0.0,0.0,-1567869.0,offense
-Houston,Defensive Back,Big 12,24,3007530.0,2079531.0,1803893.0,2162509.0,-927999.0,defense
-Houston,Defensive Lineman,Big 12,16,2298308.0,884075.0,712721.0,1020078.0,-1414234.0,defense
-Houston,Linebacker,Big 12,15,1578784.0,889186.0,736927.0,1084340.0,-689598.0,defense
-Houston,Offensive Lineman,Big 12,17,1929053.0,635339.0,537665.0,735577.0,-1293713.0,offense
-Houston,Quarterback,Big 12,6,2760837.0,9846058.0,9111969.0,10512663.0,7085222.0,offense
-Houston,Running Back,Big 12,7,540554.0,1535615.0,1355277.0,1644734.0,995061.0,offense
-Houston,Specialists and other,Big 12,8,162151.0,860717.0,421590.0,1183286.0,698565.0,special_teams
-Houston,Tight End,Big 12,7,614324.0,2126507.0,1589403.0,2343583.0,1512183.0,offense
+Houston,Defensive Back,Big 12,24,3007530.0,2065783.0,1810288.0,2169987.0,-941747.0,defense
+Houston,Defensive Lineman,Big 12,16,2298308.0,887373.0,715868.0,1032449.0,-1410936.0,defense
+Houston,Linebacker,Big 12,15,1578784.0,912689.0,741506.0,1090335.0,-666095.0,defense
+Houston,Offensive Lineman,Big 12,17,1929053.0,638723.0,540015.0,738660.0,-1290330.0,offense
+Houston,Quarterback,Big 12,6,2760837.0,9766759.0,9114550.0,10513215.0,7005922.0,offense
+Houston,Running Back,Big 12,7,540554.0,1539647.0,1359485.0,1656864.0,999093.0,offense
+Houston,Specialists and other,Big 12,8,162151.0,859645.0,458492.0,1184068.0,697494.0,special_teams
+Houston,Tight End,Big 12,7,614324.0,2010413.0,1413580.0,2210964.0,1396089.0,offense
 Houston,Wide Receiver,Big 12,15,1875814.0,0.0,0.0,0.0,-1875814.0,offense
-Illinois,Defensive Back,Big Ten,20,2296376.0,1638119.0,1420989.0,1703483.0,-658257.0,defense
-Illinois,Defensive Lineman,Big Ten,18,2523279.0,826154.0,666027.0,953247.0,-1697125.0,defense
-Illinois,Linebacker,Big Ten,14,1229951.0,1787907.0,1481755.0,2180308.0,557955.0,defense
-Illinois,Offensive Lineman,Big Ten,20,2639291.0,2033890.0,1721210.0,2354779.0,-605401.0,offense
-Illinois,Quarterback,Big Ten,4,1438876.0,5083214.0,4704227.0,5427361.0,3644338.0,offense
-Illinois,Running Back,Big Ten,9,748529.0,410713.0,362480.0,439898.0,-337816.0,offense
-Illinois,Specialists and other,Big Ten,6,203369.0,1557770.0,929901.0,2200550.0,1354401.0,special_teams
-Illinois,Tight End,Big Ten,10,888623.0,101507.0,75869.0,111869.0,-787116.0,offense
+Illinois,Defensive Back,Big Ten,20,2296376.0,1625060.0,1424073.0,1707032.0,-671316.0,defense
+Illinois,Defensive Lineman,Big Ten,18,2523279.0,828100.0,668051.0,963486.0,-1695179.0,defense
+Illinois,Linebacker,Big Ten,14,1229951.0,1832651.0,1488921.0,2189359.0,602700.0,defense
+Illinois,Offensive Lineman,Big Ten,20,2639291.0,2041921.0,1726364.0,2361408.0,-597370.0,offense
+Illinois,Quarterback,Big Ten,4,1438876.0,5044095.0,4707258.0,5429607.0,3605219.0,offense
+Illinois,Running Back,Big Ten,9,748529.0,410590.0,362545.0,441850.0,-337939.0,offense
+Illinois,Specialists and other,Big Ten,6,203369.0,1557620.0,993575.0,2202278.0,1354251.0,special_teams
+Illinois,Tight End,Big Ten,10,888623.0,101328.0,71247.0,111436.0,-787295.0,offense
 Illinois,Wide Receiver,Big Ten,16,1817884.0,0.0,0.0,0.0,-1817884.0,offense
-Indiana,Defensive Back,Big Ten,20,2519960.0,2648282.0,2297257.0,2753954.0,128322.0,defense
-Indiana,Defensive Lineman,Big Ten,20,4047760.0,2589486.0,2087585.0,2987845.0,-1458275.0,defense
-Indiana,Linebacker,Big Ten,11,1433653.0,2168415.0,1797108.0,2644329.0,734762.0,defense
-Indiana,Offensive Lineman,Big Ten,16,2051554.0,1816573.0,1537302.0,2103175.0,-234980.0,offense
-Indiana,Quarterback,Big Ten,5,1558710.0,5715172.0,5289068.0,6102104.0,4156462.0,offense
-Indiana,Running Back,Big Ten,5,505127.0,1135222.0,1001905.0,1215889.0,630094.0,offense
-Indiana,Specialists and other,Big Ten,9,319977.0,1697836.0,1104933.0,2430718.0,1377859.0,special_teams
-Indiana,Tight End,Big Ten,6,503432.0,136704.0,102176.0,150659.0,-366728.0,offense
+Indiana,Defensive Back,Big Ten,20,2519960.0,2627567.0,2302591.0,2760108.0,107607.0,defense
+Indiana,Defensive Lineman,Big Ten,20,4047760.0,2595978.0,2094245.0,3020394.0,-1451783.0,defense
+Indiana,Linebacker,Big Ten,11,1433653.0,2223018.0,1806071.0,2655708.0,789365.0,defense
+Indiana,Offensive Lineman,Big Ten,16,2051554.0,1824021.0,1542139.0,2109415.0,-227532.0,offense
+Indiana,Quarterback,Big Ten,5,1558710.0,5670798.0,5292111.0,6104207.0,4112087.0,offense
+Indiana,Running Back,Big Ten,5,505127.0,1134678.0,1001903.0,1221064.0,629550.0,offense
+Indiana,Specialists and other,Big Ten,9,319977.0,1700077.0,1173427.0,2434749.0,1380100.0,special_teams
+Indiana,Tight End,Big Ten,6,503432.0,136539.0,96004.0,150159.0,-366893.0,offense
 Indiana,Wide Receiver,Big Ten,14,1999992.0,0.0,0.0,0.0,-1999992.0,offense
-Iowa,Defensive Back,Big Ten,19,2273424.0,1135008.0,984565.0,1180297.0,-1138416.0,defense
-Iowa,Defensive Lineman,Big Ten,19,2492245.0,927028.0,747349.0,1069639.0,-1565217.0,defense
-Iowa,Linebacker,Big Ten,13,1343472.0,2711262.0,2247001.0,3306318.0,1367790.0,defense
-Iowa,Offensive Lineman,Big Ten,19,2946252.0,3049285.0,2580503.0,3530373.0,103034.0,offense
-Iowa,Quarterback,Big Ten,5,1144616.0,2910196.0,2693221.0,3107224.0,1765580.0,offense
-Iowa,Running Back,Big Ten,7,896948.0,874043.0,771398.0,936152.0,-22904.0,offense
-Iowa,Specialists and other,Big Ten,6,171991.0,1449387.0,846852.0,2040960.0,1277396.0,special_teams
-Iowa,Tight End,Big Ten,9,793962.0,1861550.0,1391367.0,2051579.0,1067588.0,offense
+Iowa,Defensive Back,Big Ten,19,2273424.0,1122488.0,983660.0,1179110.0,-1150935.0,defense
+Iowa,Defensive Lineman,Big Ten,19,2492245.0,926346.0,747309.0,1077795.0,-1565898.0,defense
+Iowa,Linebacker,Big Ten,13,1343472.0,2770547.0,2250906.0,3309807.0,1427074.0,defense
+Iowa,Offensive Lineman,Big Ten,19,2946252.0,3051886.0,2580251.0,3529397.0,105635.0,offense
+Iowa,Quarterback,Big Ten,5,1144616.0,2862234.0,2671099.0,3080990.0,1717619.0,offense
+Iowa,Running Back,Big Ten,7,896948.0,871135.0,769199.0,937456.0,-25813.0,offense
+Iowa,Specialists and other,Big Ten,6,171991.0,1444350.0,903519.0,2035915.0,1272358.0,special_teams
+Iowa,Tight End,Big Ten,9,793962.0,1862517.0,1309590.0,2048314.0,1068555.0,offense
 Iowa,Wide Receiver,Big Ten,14,1659571.0,0.0,0.0,0.0,-1659571.0,offense
-Iowa State,Defensive Back,Big 12,22,2275604.0,69825.0,60570.0,72611.0,-2205779.0,defense
-Iowa State,Defensive Lineman,Big 12,21,2765587.0,561701.0,452830.0,648111.0,-2203886.0,defense
-Iowa State,Linebacker,Big 12,11,962796.0,2163820.0,1793299.0,2638725.0,1201024.0,defense
-Iowa State,Offensive Lineman,Big 12,20,2705950.0,2575639.0,2179673.0,2982000.0,-130310.0,offense
-Iowa State,Quarterback,Big 12,5,1746236.0,2942480.0,2723099.0,3141694.0,1196244.0,offense
-Iowa State,Running Back,Big 12,9,628075.0,4581097.0,4043107.0,4906623.0,3953021.0,offense
-Iowa State,Specialists and other,Big 12,9,183588.0,836469.0,539349.0,1195764.0,652881.0,special_teams
-Iowa State,Tight End,Big 12,13,858053.0,143189.0,107023.0,157806.0,-714863.0,offense
+Iowa State,Defensive Back,Big 12,22,2275604.0,69062.0,60521.0,72546.0,-2206541.0,defense
+Iowa State,Defensive Lineman,Big 12,21,2765587.0,561349.0,452856.0,653124.0,-2204237.0,defense
+Iowa State,Linebacker,Big 12,11,962796.0,2211376.0,1796613.0,2641800.0,1248580.0,defense
+Iowa State,Offensive Lineman,Big 12,20,2705950.0,2578119.0,2179699.0,2981502.0,-127830.0,offense
+Iowa State,Quarterback,Big 12,5,1746236.0,2910281.0,2715937.0,3132709.0,1164045.0,offense
+Iowa State,Running Back,Big 12,9,628075.0,4564294.0,4030201.0,4911784.0,3936218.0,offense
+Iowa State,Specialists and other,Big 12,9,183588.0,834839.0,571362.0,1193910.0,651251.0,special_teams
+Iowa State,Tight End,Big 12,13,858053.0,143037.0,100573.0,157306.0,-715016.0,offense
 Iowa State,Wide Receiver,Big 12,16,1562596.0,0.0,0.0,0.0,-1562596.0,offense
-Kansas,Defensive Back,Big 12,20,2419363.0,683020.0,592487.0,710274.0,-1736343.0,defense
-Kansas,Defensive Lineman,Big 12,21,3496977.0,2873169.0,2316284.0,3315169.0,-623808.0,defense
-Kansas,Linebacker,Big 12,12,1357536.0,1297516.0,1075336.0,1582288.0,-60020.0,defense
-Kansas,Offensive Lineman,Big 12,19,2444093.0,1694176.0,1433722.0,1961468.0,-749916.0,offense
-Kansas,Quarterback,Big 12,6,1128789.0,4734567.0,4381573.0,5055110.0,3605778.0,offense
-Kansas,Running Back,Big 12,9,1020404.0,885553.0,781556.0,948479.0,-134851.0,offense
-Kansas,Specialists and other,Big 12,6,125105.0,699691.0,461024.0,994129.0,574586.0,special_teams
-Kansas,Tight End,Big 12,9,673221.0,173403.0,129605.0,191104.0,-499819.0,offense
+Kansas,Defensive Back,Big 12,20,2419363.0,676865.0,593151.0,711008.0,-1742498.0,defense
+Kansas,Defensive Lineman,Big 12,21,3496977.0,2876921.0,2320890.0,3347269.0,-620056.0,defense
+Kansas,Linebacker,Big 12,12,1357536.0,1328595.0,1079405.0,1587193.0,-28941.0,defense
+Kansas,Offensive Lineman,Big 12,19,2444093.0,1699084.0,1436509.0,1964930.0,-745008.0,offense
+Kansas,Quarterback,Big 12,6,1128789.0,4692891.0,4379507.0,5051561.0,3564102.0,offense
+Kansas,Running Back,Big 12,9,1020404.0,884405.0,780916.0,951737.0,-135999.0,offense
+Kansas,Specialists and other,Big 12,6,125105.0,713544.0,462308.0,995664.0,588439.0,special_teams
+Kansas,Tight End,Big 12,9,673221.0,173203.0,121784.0,190481.0,-500018.0,offense
 Kansas,Wide Receiver,Big 12,14,1414673.0,0.0,0.0,0.0,-1414673.0,offense
-Kansas State,Defensive Back,Big 12,24,2830757.0,797671.0,691941.0,829500.0,-2033086.0,defense
-Kansas State,Defensive Lineman,Big 12,19,2975161.0,1225122.0,987666.0,1413591.0,-1750039.0,defense
-Kansas State,Linebacker,Big 12,10,1276549.0,1110065.0,919984.0,1353697.0,-166484.0,defense
-Kansas State,Offensive Lineman,Big 12,21,3017910.0,2478926.0,2097828.0,2870028.0,-538984.0,offense
-Kansas State,Quarterback,Big 12,4,1697349.0,5170308.0,4784828.0,5520352.0,3472960.0,offense
-Kansas State,Running Back,Big 12,6,660132.0,380449.0,335770.0,407483.0,-279683.0,offense
-Kansas State,Specialists and other,Big 12,8,154106.0,821668.0,402463.0,1129604.0,667563.0,special_teams
-Kansas State,Tight End,Big 12,7,702095.0,1174526.0,877869.0,1294423.0,472432.0,offense
+Kansas State,Defensive Back,Big 12,24,2830757.0,791683.0,693768.0,831618.0,-2039074.0,defense
+Kansas State,Defensive Lineman,Big 12,19,2975161.0,1228583.0,991131.0,1429444.0,-1746578.0,defense
+Kansas State,Linebacker,Big 12,10,1276549.0,1138379.0,924866.0,1359953.0,-138170.0,defense
+Kansas State,Offensive Lineman,Big 12,21,3017910.0,2489879.0,2105096.0,2879456.0,-528031.0,offense
+Kansas State,Quarterback,Big 12,4,1697349.0,5132788.0,4790029.0,5525079.0,3435440.0,offense
+Kansas State,Running Back,Big 12,6,660132.0,380586.0,336052.0,409561.0,-279546.0,offense
+Kansas State,Specialists and other,Big 12,8,154106.0,819905.0,437297.0,1129331.0,665799.0,special_teams
+Kansas State,Tight End,Big 12,7,702095.0,1175138.0,826273.0,1292364.0,473043.0,offense
 Kansas State,Wide Receiver,Big 12,13,1426858.0,0.0,0.0,0.0,-1426858.0,offense
-Kentucky,Defensive Back,SEC,22,2769324.0,2540682.0,2203919.0,2642060.0,-228642.0,defense
-Kentucky,Defensive Lineman,SEC,10,1933450.0,1319322.0,1063607.0,1522282.0,-614129.0,defense
-Kentucky,Linebacker,SEC,11,1642051.0,2614548.0,2166847.0,3188377.0,972497.0,defense
-Kentucky,Offensive Lineman,SEC,23,3643474.0,5185663.0,4388445.0,6003809.0,1542188.0,offense
-Kentucky,Quarterback,SEC,8,1663601.0,4011245.0,3712180.0,4282818.0,2347644.0,offense
-Kentucky,Running Back,SEC,8,857084.0,1506979.0,1330004.0,1614063.0,649895.0,offense
-Kentucky,Specialists and other,SEC,8,176735.0,997572.0,503530.0,1376699.0,820837.0,special_teams
-Kentucky,Tight End,SEC,6,592734.0,2507986.0,1874529.0,2764004.0,1915251.0,offense
+Kentucky,Defensive Back,SEC,22,2769324.0,2516628.0,2205373.0,2643573.0,-252696.0,defense
+Kentucky,Defensive Lineman,SEC,10,1933450.0,1320436.0,1065231.0,1536314.0,-613015.0,defense
+Kentucky,Linebacker,SEC,11,1642051.0,2675940.0,2174043.0,3196786.0,1033889.0,defense
+Kentucky,Offensive Lineman,SEC,23,3643474.0,5198289.0,4394950.0,6011634.0,1554815.0,offense
+Kentucky,Quarterback,SEC,8,1663601.0,3974034.0,3708654.0,4277762.0,2310432.0,offense
+Kentucky,Running Back,SEC,8,857084.0,1508272.0,1331781.0,1623100.0,651187.0,offense
+Kentucky,Specialists and other,SEC,8,176735.0,993815.0,544573.0,1373942.0,817080.0,special_teams
+Kentucky,Tight End,SEC,6,592734.0,2503647.0,1760387.0,2753401.0,1910913.0,offense
 Kentucky,Wide Receiver,SEC,15,1602859.0,0.0,0.0,0.0,-1602859.0,offense
-LSU,Defensive Back,SEC,22,3675572.0,1967680.0,1706868.0,2046195.0,-1707891.0,defense
-LSU,Defensive Lineman,SEC,19,4913517.0,2915433.0,2350357.0,3363935.0,-1998084.0,defense
-LSU,Linebacker,SEC,11,1910302.0,2302555.0,1908278.0,2807910.0,392254.0,defense
-LSU,Offensive Lineman,SEC,20,4553213.0,8034516.0,6799330.0,9302128.0,3481304.0,offense
-LSU,Quarterback,SEC,5,2458525.0,7992569.0,7396670.0,8533688.0,5534044.0,offense
-LSU,Running Back,SEC,7,1064557.0,1928916.0,1702390.0,2065982.0,864359.0,offense
-LSU,Specialists and other,SEC,8,172248.0,1038584.0,629724.0,1470578.0,866336.0,special_teams
-LSU,Tight End,SEC,7,880810.0,2540750.0,1899018.0,2800113.0,1659939.0,offense
+LSU,Defensive Back,SEC,22,3675572.0,1947847.0,1706938.0,2046102.0,-1727725.0,defense
+LSU,Defensive Lineman,SEC,19,4913517.0,2916092.0,2352491.0,3392844.0,-1997425.0,defense
+LSU,Linebacker,SEC,11,1910302.0,2355165.0,1913433.0,2813576.0,444864.0,defense
+LSU,Offensive Lineman,SEC,20,4553213.0,8049102.0,6805201.0,9308496.0,3495889.0,offense
+LSU,Quarterback,SEC,5,2458525.0,7914130.0,7385637.0,8518993.0,5455605.0,offense
+LSU,Running Back,SEC,7,1064557.0,1924162.0,1699005.0,2070653.0,859605.0,offense
+LSU,Specialists and other,SEC,8,172248.0,1036506.0,670633.0,1468793.0,864258.0,special_teams
+LSU,Tight End,SEC,7,880810.0,2535100.0,1782502.0,2787991.0,1654289.0,offense
 LSU,Wide Receiver,SEC,14,2558025.0,0.0,0.0,0.0,-2558025.0,offense
-Louisville,Defensive Back,ACC,19,2571804.0,1618590.0,1404049.0,1683176.0,-953213.0,defense
-Louisville,Defensive Lineman,ACC,17,3148663.0,1994475.0,1607901.0,2301299.0,-1154189.0,defense
-Louisville,Linebacker,ACC,10,1314468.0,2791058.0,2313132.0,3403626.0,1476590.0,defense
-Louisville,Offensive Lineman,ACC,19,2059918.0,484921.0,410372.0,561428.0,-1574997.0,offense
-Louisville,Quarterback,ACC,5,1591451.0,9132868.0,8451952.0,9751188.0,7541417.0,offense
-Louisville,Running Back,ACC,5,820592.0,1185635.0,1046398.0,1269884.0,365043.0,offense
-Louisville,Specialists and other,ACC,10,221319.0,586515.0,343776.0,796820.0,365196.0,special_teams
-Louisville,Tight End,ACC,7,895816.0,1211912.0,905812.0,1335625.0,316096.0,offense
+Louisville,Defensive Back,ACC,19,2571804.0,1602011.0,1403876.0,1682821.0,-969792.0,defense
+Louisville,Defensive Lineman,ACC,17,3148663.0,1994596.0,1609095.0,2320693.0,-1154067.0,defense
+Louisville,Linebacker,ACC,10,1314468.0,2854358.0,2318997.0,3409931.0,1539890.0,defense
+Louisville,Offensive Lineman,ACC,19,2059918.0,485722.0,410659.0,561719.0,-1574197.0,offense
+Louisville,Quarterback,ACC,5,1591451.0,9042076.0,8438260.0,9733146.0,7450625.0,offense
+Louisville,Running Back,ACC,5,820592.0,1183589.0,1045091.0,1273699.0,362997.0,offense
+Louisville,Specialists and other,ACC,10,221319.0,596820.0,346281.0,798459.0,375501.0,special_teams
+Louisville,Tight End,ACC,7,895816.0,1209014.0,850093.0,1329620.0,313198.0,offense
 Louisville,Wide Receiver,ACC,16,1940386.0,0.0,0.0,0.0,-1940386.0,offense
-Maryland,Defensive Back,Big Ten,19,2323926.0,1256444.0,1089904.0,1306578.0,-1067483.0,defense
-Maryland,Defensive Lineman,Big Ten,13,1812879.0,121788.0,98183.0,140524.0,-1691091.0,defense
-Maryland,Linebacker,Big Ten,16,2236336.0,2170478.0,1798817.0,2646844.0,-65858.0,defense
-Maryland,Offensive Lineman,Big Ten,20,2632879.0,1863591.0,1577092.0,2157611.0,-769288.0,offense
-Maryland,Quarterback,Big Ten,5,2153389.0,4000657.0,3702381.0,4271512.0,1847268.0,offense
-Maryland,Running Back,Big Ten,9,681300.0,756128.0,667330.0,809857.0,74828.0,offense
-Maryland,Specialists and other,Big Ten,7,116908.0,282392.0,165519.0,383649.0,165484.0,special_teams
-Maryland,Tight End,Big Ten,8,586471.0,657272.0,491261.0,724367.0,70802.0,offense
+Maryland,Defensive Back,Big Ten,19,2323926.0,1243138.0,1089387.0,1305845.0,-1080788.0,defense
+Maryland,Defensive Lineman,Big Ten,13,1812879.0,121753.0,98221.0,141658.0,-1691126.0,defense
+Maryland,Linebacker,Big Ten,16,2236336.0,2218925.0,1802745.0,2650817.0,-17411.0,defense
+Maryland,Offensive Lineman,Big Ten,20,2632879.0,1866011.0,1577639.0,2157974.0,-766868.0,offense
+Maryland,Quarterback,Big Ten,5,2153389.0,3959588.0,3695172.0,4262212.0,1806199.0,offense
+Maryland,Running Back,Big Ten,9,681300.0,754207.0,665953.0,811626.0,72907.0,offense
+Maryland,Specialists and other,Big Ten,7,116908.0,287253.0,166667.0,384303.0,170345.0,special_teams
+Maryland,Tight End,Big Ten,8,586471.0,655492.0,460895.0,720881.0,69021.0,offense
 Maryland,Wide Receiver,Big Ten,13,1402698.0,0.0,0.0,0.0,-1402698.0,offense
-Miami,Defensive Back,ACC,22,3445702.0,1089820.0,945367.0,1133306.0,-2355881.0,defense
-Miami,Defensive Lineman,ACC,18,4754302.0,2207003.0,1779236.0,2546522.0,-2547299.0,defense
-Miami,Linebacker,ACC,11,1342237.0,992239.0,822333.0,1210011.0,-349998.0,defense
-Miami,Offensive Lineman,ACC,19,4064984.0,6739967.0,5703798.0,7803337.0,2674983.0,offense
-Miami,Quarterback,ACC,6,1605120.0,12097151.0,11195228.0,12916162.0,10492031.0,offense
-Miami,Running Back,ACC,8,1129882.0,1364460.0,1204222.0,1461416.0,234578.0,offense
-Miami,Specialists and other,ACC,7,221657.0,1553568.0,760956.0,2135796.0,1331910.0,special_teams
-Miami,Tight End,ACC,10,941395.0,1179295.0,881434.0,1299679.0,237900.0,offense
+Miami,Defensive Back,ACC,22,3445702.0,1083201.0,949231.0,1137840.0,-2362501.0,defense
+Miami,Defensive Lineman,ACC,18,4754302.0,2216434.0,1788057.0,2578798.0,-2537868.0,defense
+Miami,Linebacker,ACC,11,1342237.0,1019017.0,827891.0,1217359.0,-323220.0,defense
+Miami,Offensive Lineman,ACC,19,4064984.0,6779525.0,5731823.0,7840276.0,2714541.0,offense
+Miami,Quarterback,ACC,6,1605120.0,12156359.0,11344576.0,13085449.0,10551238.0,offense
+Miami,Running Back,ACC,8,1129882.0,1685087.0,1487906.0,1813377.0,555206.0,offense
+Miami,Specialists and other,ACC,7,221657.0,1552472.0,828012.0,2138363.0,1330815.0,special_teams
+Miami,Tight End,ACC,10,941395.0,1182994.0,831797.0,1301004.0,241599.0,offense
 Miami,Wide Receiver,ACC,16,2646618.0,0.0,0.0,0.0,-2646618.0,offense
-Michigan,Defensive Back,Big Ten,22,3616257.0,1998170.0,1733316.0,2077901.0,-1618087.0,defense
-Michigan,Defensive Lineman,Big Ten,19,4404805.0,1608000.0,1296333.0,1855370.0,-2796805.0,defense
-Michigan,Linebacker,Big Ten,14,1411430.0,1672515.0,1386122.0,2039591.0,261085.0,defense
-Michigan,Offensive Lineman,Big Ten,19,4269609.0,6700906.0,5670742.0,7758114.0,2431297.0,offense
-Michigan,Quarterback,Big Ten,5,2275427.0,174264.0,161272.0,186063.0,-2101163.0,offense
+Michigan,Defensive Back,Big Ten,22,3616257.0,1981483.0,1736414.0,2081434.0,-1634775.0,defense
+Michigan,Defensive Lineman,Big Ten,19,4404805.0,1611171.0,1299776.0,1874582.0,-2793634.0,defense
+Michigan,Linebacker,Big Ten,14,1411430.0,1713716.0,1392293.0,2047274.0,302286.0,defense
+Michigan,Offensive Lineman,Big Ten,19,4269609.0,6724790.0,5685547.0,7776977.0,2455181.0,offense
+Michigan,Quarterback,Big Ten,5,2275427.0,170982.0,159564.0,184049.0,-2104446.0,offense
 Michigan,Running Back,Big Ten,8,994440.0,0.0,0.0,0.0,-994440.0,offense
-Michigan,Specialists and other,Big Ten,10,217430.0,1205768.0,795479.0,1730055.0,988339.0,special_teams
-Michigan,Tight End,Big Ten,8,808365.0,520683.0,389171.0,573835.0,-287681.0,offense
+Michigan,Specialists and other,Big Ten,10,217430.0,1211971.0,833542.0,1732203.0,994541.0,special_teams
+Michigan,Tight End,Big Ten,8,808365.0,520310.0,365845.0,572214.0,-288055.0,offense
 Michigan,Wide Receiver,Big Ten,14,1906068.0,0.0,0.0,0.0,-1906068.0,offense
-Michigan State,Defensive Back,Big Ten,23,2257525.0,554916.0,481363.0,577058.0,-1702609.0,defense
-Michigan State,Defensive Lineman,Big Ten,19,2765945.0,1326466.0,1069367.0,1530525.0,-1439479.0,defense
-Michigan State,Linebacker,Big Ten,9,1205198.0,729785.0,604820.0,889954.0,-475413.0,defense
-Michigan State,Offensive Lineman,Big Ten,16,2056346.0,2026216.0,1714716.0,2345894.0,-30129.0,offense
-Michigan State,Quarterback,Big Ten,5,1169404.0,345289.0,319546.0,368666.0,-824115.0,offense
-Michigan State,Running Back,Big Ten,11,885332.0,409312.0,361243.0,438397.0,-476020.0,offense
-Michigan State,Specialists and other,Big Ten,6,190888.0,1190600.0,652850.0,1661424.0,999711.0,special_teams
-Michigan State,Tight End,Big Ten,8,541421.0,784849.0,586615.0,864967.0,243427.0,offense
+Michigan State,Defensive Back,Big Ten,23,2257525.0,550879.0,482746.0,578666.0,-1706647.0,defense
+Michigan State,Defensive Lineman,Big Ten,19,2765945.0,1330523.0,1073369.0,1548050.0,-1435422.0,defense
+Michigan State,Linebacker,Big Ten,9,1205198.0,748573.0,608171.0,894276.0,-456625.0,defense
+Michigan State,Offensive Lineman,Big Ten,16,2056346.0,2035643.0,1721057.0,2354148.0,-20702.0,offense
+Michigan State,Quarterback,Big Ten,5,1169404.0,341633.0,318820.0,367744.0,-827770.0,offense
+Michigan State,Running Back,Big Ten,11,885332.0,409995.0,362020.0,441209.0,-475336.0,offense
+Michigan State,Specialists and other,Big Ten,6,190888.0,1189960.0,702694.0,1662784.0,999071.0,special_teams
+Michigan State,Tight End,Big Ten,8,541421.0,785224.0,552114.0,863555.0,243803.0,offense
 Michigan State,Wide Receiver,Big Ten,13,1019293.0,0.0,0.0,0.0,-1019293.0,offense
-Minnesota,Defensive Back,Big Ten,21,2277798.0,1593327.0,1382135.0,1656904.0,-684471.0,defense
-Minnesota,Defensive Lineman,Big Ten,23,4229661.0,1228833.0,990658.0,1417874.0,-3000827.0,defense
-Minnesota,Linebacker,Big Ten,10,1234027.0,2156680.0,1787382.0,2630018.0,922653.0,defense
-Minnesota,Offensive Lineman,Big Ten,17,2972827.0,3141530.0,2658567.0,3637172.0,168703.0,offense
-Minnesota,Quarterback,Big Ten,6,1586154.0,2032906.0,1881340.0,2170540.0,446752.0,offense
-Minnesota,Running Back,Big Ten,9,906663.0,274225.0,242021.0,293711.0,-632438.0,offense
-Minnesota,Specialists and other,Big Ten,7,103069.0,158106.0,77442.0,217359.0,55037.0,special_teams
-Minnesota,Tight End,Big Ten,8,578184.0,221294.0,165400.0,243884.0,-356890.0,offense
+Minnesota,Defensive Back,Big Ten,21,2277798.0,1576165.0,1381226.0,1655671.0,-701633.0,defense
+Minnesota,Defensive Lineman,Big Ten,23,4229661.0,1228252.0,990864.0,1429059.0,-3001408.0,defense
+Minnesota,Linebacker,Big Ten,10,1234027.0,2204415.0,1790957.0,2633484.0,970388.0,defense
+Minnesota,Offensive Lineman,Big Ten,17,2972827.0,3145034.0,2659004.0,3637119.0,172207.0,offense
+Minnesota,Quarterback,Big Ten,6,1586154.0,2011146.0,1876844.0,2164854.0,424991.0,offense
+Minnesota,Running Back,Big Ten,9,906663.0,274255.0,242163.0,295135.0,-632407.0,offense
+Minnesota,Specialists and other,Big Ten,7,103069.0,157248.0,83868.0,216592.0,54178.0,special_teams
+Minnesota,Tight End,Big Ten,8,578184.0,220475.0,155022.0,242469.0,-357708.0,offense
 Minnesota,Wide Receiver,Big Ten,12,1555946.0,0.0,0.0,0.0,-1555946.0,offense
-Mississippi State,Defensive Back,SEC,24,2933101.0,1991322.0,1727376.0,2070779.0,-941779.0,defense
-Mississippi State,Defensive Lineman,SEC,20,3588707.0,2201930.0,1775146.0,2540669.0,-1386777.0,defense
-Mississippi State,Linebacker,SEC,11,1498003.0,1412402.0,1170550.0,1722390.0,-85601.0,defense
-Mississippi State,Offensive Lineman,SEC,22,3293261.0,3681798.0,3115777.0,4262678.0,388537.0,offense
-Mississippi State,Quarterback,SEC,5,1913055.0,3618467.0,3348686.0,3863447.0,1705412.0,offense
-Mississippi State,Running Back,SEC,6,502703.0,2362241.0,2084827.0,2530098.0,1859538.0,offense
-Mississippi State,Specialists and other,SEC,7,151798.0,694188.0,340022.0,954349.0,542390.0,special_teams
+Mississippi State,Defensive Back,SEC,24,2933101.0,1974867.0,1730617.0,2074485.0,-958234.0,defense
+Mississippi State,Defensive Lineman,SEC,20,3588707.0,2206469.0,1780018.0,2567205.0,-1382238.0,defense
+Mississippi State,Linebacker,SEC,11,1498003.0,1447324.0,1175865.0,1729032.0,-50679.0,defense
+Mississippi State,Offensive Lineman,SEC,22,3293261.0,3695250.0,3124190.0,4273424.0,401989.0,offense
+Mississippi State,Quarterback,SEC,5,1913055.0,3588904.0,3349242.0,3863197.0,1675849.0,offense
+Mississippi State,Running Back,SEC,6,502703.0,2359714.0,2083591.0,2539365.0,1857011.0,offense
+Mississippi State,Specialists and other,SEC,7,151798.0,692171.0,369170.0,953391.0,540373.0,special_teams
 Mississippi State,Tight End,SEC,6,467493.0,0.0,0.0,0.0,-467493.0,offense
 Mississippi State,Wide Receiver,SEC,15,1828309.0,0.0,0.0,0.0,-1828309.0,offense
-Missouri,Defensive Back,SEC,21,2654047.0,2706182.0,2347483.0,2814165.0,52135.0,defense
-Missouri,Defensive Lineman,SEC,21,3306882.0,1238314.0,998301.0,1428813.0,-2068567.0,defense
-Missouri,Linebacker,SEC,11,1448191.0,2569357.0,2129394.0,3133267.0,1121166.0,defense
-Missouri,Offensive Lineman,SEC,19,3330796.0,4755301.0,4024245.0,5505549.0,1424505.0,offense
-Missouri,Quarterback,SEC,5,1795936.0,6653899.0,6157807.0,7104387.0,4857963.0,offense
-Missouri,Running Back,SEC,8,925485.0,1868638.0,1649191.0,2001421.0,943153.0,offense
-Missouri,Specialists and other,SEC,8,202569.0,1305172.0,844830.0,1866946.0,1102602.0,special_teams
-Missouri,Tight End,SEC,6,646695.0,356117.0,266170.0,392470.0,-290578.0,offense
+Missouri,Defensive Back,SEC,21,2654047.0,2683946.0,2351997.0,2819331.0,29898.0,defense
+Missouri,Defensive Lineman,SEC,21,3306882.0,1240925.0,1001087.0,1443803.0,-2065957.0,defense
+Missouri,Linebacker,SEC,11,1448191.0,2633007.0,2139163.0,3145497.0,1184816.0,defense
+Missouri,Offensive Lineman,SEC,19,3330796.0,4772897.0,4035298.0,5519683.0,1442101.0,offense
+Missouri,Quarterback,SEC,5,1795936.0,6600497.0,6159726.0,7104962.0,4804561.0,offense
+Missouri,Running Back,SEC,8,925485.0,1880478.0,1660433.0,2023643.0,954993.0,offense
+Missouri,Specialists and other,SEC,8,202569.0,1306267.0,897179.0,1869211.0,1103698.0,special_teams
+Missouri,Tight End,SEC,6,646695.0,355910.0,250251.0,391414.0,-290784.0,offense
 Missouri,Wide Receiver,SEC,14,1674792.0,0.0,0.0,0.0,-1674792.0,offense
-NC State,Defensive Back,ACC,24,3187794.0,1150083.0,997641.0,1195973.0,-2037711.0,defense
-NC State,Defensive Lineman,ACC,12,1671738.0,162911.0,131335.0,187973.0,-1508827.0,defense
-NC State,Linebacker,ACC,24,2056514.0,1586516.0,1314850.0,1934717.0,-469998.0,defense
-NC State,Offensive Lineman,ACC,21,2870039.0,2588414.0,2190484.0,2996790.0,-281625.0,offense
-NC State,Quarterback,ACC,5,2206641.0,6752114.0,6248699.0,7209251.0,4545473.0,offense
-NC State,Running Back,ACC,9,820367.0,254986.0,225042.0,273105.0,-565380.0,offense
-NC State,Specialists and other,ACC,7,160167.0,691813.0,405494.0,939875.0,531646.0,special_teams
-NC State,Tight End,ACC,7,560492.0,1394669.0,1042410.0,1537039.0,834177.0,offense
+NC State,Defensive Back,ACC,24,3187794.0,1140966.0,999852.0,1198519.0,-2046828.0,defense
+NC State,Defensive Lineman,ACC,12,1671738.0,163302.0,131740.0,190001.0,-1508436.0,defense
+NC State,Linebacker,ACC,24,2056514.0,1626294.0,1321268.0,1942837.0,-430220.0,defense
+NC State,Offensive Lineman,ACC,21,2870039.0,2598752.0,2197143.0,3005363.0,-271287.0,offense
+NC State,Quarterback,ACC,5,2206641.0,6700235.0,6252804.0,7212323.0,4493594.0,offense
+NC State,Running Back,ACC,9,820367.0,255313.0,225438.0,274751.0,-565053.0,offense
+NC State,Specialists and other,ACC,7,160167.0,705616.0,409406.0,944012.0,545449.0,special_teams
+NC State,Tight End,ACC,7,560492.0,1394981.0,980852.0,1534139.0,834489.0,offense
 NC State,Wide Receiver,ACC,19,2337073.0,0.0,0.0,0.0,-2337073.0,offense
-Nebraska,Defensive Back,Big Ten,21,2493010.0,1176642.0,1020680.0,1223592.0,-1316368.0,defense
-Nebraska,Defensive Lineman,Big Ten,22,3863033.0,699189.0,563670.0,806750.0,-3163844.0,defense
-Nebraska,Linebacker,Big Ten,13,1748177.0,1165979.0,966323.0,1421882.0,-582198.0,defense
-Nebraska,Offensive Lineman,Big Ten,20,3843792.0,5714087.0,4835632.0,6615603.0,1870295.0,offense
-Nebraska,Quarterback,Big Ten,4,1843486.0,5694152.0,5269615.0,6079661.0,3850666.0,offense
-Nebraska,Running Back,Big Ten,6,579305.0,1907114.0,1683148.0,2042630.0,1327809.0,offense
-Nebraska,Specialists and other,Big Ten,7,123663.0,364295.0,213525.0,494920.0,240632.0,special_teams
-Nebraska,Tight End,Big Ten,6,573068.0,1115887.0,834041.0,1229798.0,542818.0,offense
+Nebraska,Defensive Back,Big Ten,21,2493010.0,1164086.0,1020113.0,1222806.0,-1328924.0,defense
+Nebraska,Defensive Lineman,Big Ten,22,3863033.0,698929.0,563845.0,813197.0,-3164104.0,defense
+Nebraska,Linebacker,Big Ten,13,1748177.0,1191907.0,968354.0,1423900.0,-556270.0,defense
+Nebraska,Offensive Lineman,Big Ten,20,3843792.0,5721041.0,4836917.0,6616178.0,1877249.0,offense
+Nebraska,Quarterback,Big Ten,4,1843486.0,5644158.0,5267250.0,6075531.0,3800672.0,offense
+Nebraska,Running Back,Big Ten,6,579305.0,1893067.0,1671549.0,2037191.0,1313762.0,offense
+Nebraska,Specialists and other,Big Ten,7,123663.0,370536.0,214989.0,495723.0,246873.0,special_teams
+Nebraska,Tight End,Big Ten,6,573068.0,1150915.0,809241.0,1265725.0,577846.0,offense
 Nebraska,Wide Receiver,Big Ten,16,1970889.0,0.0,0.0,0.0,-1970889.0,offense
-North Carolina,Defensive Back,ACC,21,2555376.0,1098085.0,952536.0,1141901.0,-1457291.0,defense
-North Carolina,Defensive Lineman,ACC,17,2736058.0,2001900.0,1613886.0,2309866.0,-734158.0,defense
-North Carolina,Linebacker,ACC,13,1138797.0,2664538.0,2208277.0,3249338.0,1525741.0,defense
-North Carolina,Offensive Lineman,ACC,19,2724472.0,2186704.0,1850531.0,2531702.0,-537769.0,offense
-North Carolina,Quarterback,ACC,6,1221093.0,4150567.0,3841115.0,4431572.0,2929474.0,offense
-North Carolina,Running Back,ACC,8,717202.0,784914.0,692736.0,840689.0,67712.0,offense
-North Carolina,Specialists and other,ACC,7,173184.0,967382.0,473836.0,1329927.0,794198.0,special_teams
-North Carolina,Tight End,ACC,7,826127.0,2229815.0,1666617.0,2457437.0,1403687.0,offense
+North Carolina,Defensive Back,ACC,21,2555376.0,1086911.0,952482.0,1141738.0,-1468465.0,defense
+North Carolina,Defensive Lineman,ACC,17,2736058.0,2002157.0,1615194.0,2329489.0,-733901.0,defense
+North Carolina,Linebacker,ACC,13,1138797.0,2725152.0,2214025.0,3255577.0,1586355.0,defense
+North Carolina,Offensive Lineman,ACC,19,2724472.0,2190460.0,1851948.0,2533188.0,-534013.0,offense
+North Carolina,Quarterback,ACC,6,1221093.0,4109527.0,3835100.0,4423612.0,2888434.0,offense
+North Carolina,Running Back,ACC,8,717202.0,781803.0,690320.0,841324.0,64602.0,offense
+North Carolina,Specialists and other,ACC,7,173184.0,962711.0,513462.0,1326030.0,789526.0,special_teams
+North Carolina,Tight End,ACC,7,826127.0,2224521.0,1564125.0,2446430.0,1398394.0,offense
 North Carolina,Wide Receiver,ACC,13,1912349.0,0.0,0.0,0.0,-1912349.0,offense
-Northwestern,Defensive Back,Big Ten,22,2477258.0,1934028.0,1677676.0,2011200.0,-543230.0,defense
-Northwestern,Defensive Lineman,Big Ten,24,3039729.0,861493.0,694516.0,994023.0,-2178236.0,defense
-Northwestern,Linebacker,Big Ten,14,1360093.0,2522460.0,2090527.0,3076077.0,1162367.0,defense
-Northwestern,Offensive Lineman,Big Ten,21,2656273.0,1311741.0,1110081.0,1518696.0,-1344532.0,offense
-Northwestern,Quarterback,Big Ten,7,2480629.0,8082851.0,7480221.0,8630083.0,5602222.0,offense
-Northwestern,Running Back,Big Ten,8,985296.0,1659188.0,1464338.0,1777088.0,673892.0,offense
-Northwestern,Specialists and other,Big Ten,7,169590.0,1006037.0,682068.0,1445807.0,836447.0,special_teams
-Northwestern,Tight End,Big Ten,7,499107.0,1733703.0,1295812.0,1910682.0,1234597.0,offense
+Northwestern,Defensive Back,Big Ten,22,2477258.0,1912526.0,1675986.0,2008999.0,-564731.0,defense
+Northwestern,Defensive Lineman,Big Ten,24,3039729.0,860784.0,694418.0,1001514.0,-2178945.0,defense
+Northwestern,Linebacker,Big Ten,14,1360093.0,2577388.0,2093976.0,3079052.0,1217295.0,defense
+Northwestern,Offensive Lineman,Big Ten,21,2656273.0,1312744.0,1109874.0,1518141.0,-1343529.0,offense
+Northwestern,Quarterback,Big Ten,7,2480629.0,7994760.0,7460882.0,8605786.0,5514130.0,offense
+Northwestern,Running Back,Big Ten,8,985296.0,1652639.0,1459255.0,1778459.0,667343.0,offense
+Northwestern,Specialists and other,Big Ten,7,169590.0,1024026.0,681624.0,1444331.0,854436.0,special_teams
+Northwestern,Tight End,Big Ten,7,499107.0,1728081.0,1215064.0,1900467.0,1228974.0,offense
 Northwestern,Wide Receiver,Big Ten,14,1484061.0,0.0,0.0,0.0,-1484061.0,offense
-Notre Dame,Defensive Back,FBS Independents,17,3358736.0,895473.0,776779.0,931204.0,-2463263.0,defense
-Notre Dame,Defensive Lineman,FBS Independents,20,4596221.0,1670020.0,1346332.0,1926931.0,-2926201.0,defense
-Notre Dame,Linebacker,FBS Independents,11,2248641.0,1010830.0,837741.0,1232682.0,-1237811.0,defense
-Notre Dame,Offensive Lineman,FBS Independents,22,5845280.0,8128117.0,6878541.0,9410496.0,2282837.0,offense
-Notre Dame,Quarterback,FBS Independents,4,2056214.0,8529114.0,7893212.0,9106558.0,6472900.0,offense
-Notre Dame,Running Back,FBS Independents,7,824179.0,3859815.0,3406530.0,4134088.0,3035635.0,offense
-Notre Dame,Specialists and other,FBS Independents,6,192420.0,1310691.0,892633.0,1890472.0,1118272.0,special_teams
-Notre Dame,Tight End,FBS Independents,8,865859.0,100456.0,75083.0,110711.0,-765403.0,offense
+Notre Dame,Defensive Back,FBS Independents,17,3358736.0,887670.0,777884.0,932446.0,-2471066.0,defense
+Notre Dame,Defensive Lineman,FBS Independents,20,4596221.0,1672702.0,1349414.0,1946172.0,-2923519.0,defense
+Notre Dame,Linebacker,FBS Independents,11,2248641.0,1035352.0,841163.0,1236874.0,-1213288.0,defense
+Notre Dame,Offensive Lineman,FBS Independents,22,5845280.0,8154110.0,6893981.0,9429934.0,2308829.0,offense
+Notre Dame,Quarterback,FBS Independents,4,2056214.0,8377041.0,7817635.0,9017284.0,6320827.0,offense
+Notre Dame,Running Back,FBS Independents,7,824179.0,3836691.0,3387739.0,4128787.0,3012512.0,offense
+Notre Dame,Specialists and other,FBS Independents,6,192420.0,1333503.0,901538.0,1892656.0,1141083.0,special_teams
+Notre Dame,Tight End,FBS Independents,8,865859.0,94107.0,66170.0,103495.0,-771752.0,offense
 Notre Dame,Wide Receiver,FBS Independents,16,2391762.0,0.0,0.0,0.0,-2391762.0,offense
-Ohio State,Defensive Back,Big Ten,23,3450884.0,1975157.0,1713354.0,2053970.0,-1475727.0,defense
-Ohio State,Defensive Lineman,Big Ten,18,4739369.0,1482739.0,1195350.0,1710839.0,-3256631.0,defense
-Ohio State,Linebacker,Big Ten,14,1928419.0,1293960.0,1072389.0,1577952.0,-634459.0,defense
-Ohio State,Offensive Lineman,Big Ten,20,4444921.0,7217377.0,6107813.0,8356068.0,2772456.0,offense
-Ohio State,Quarterback,Big Ten,6,3227495.0,7135675.0,6603663.0,7618780.0,3908180.0,offense
-Ohio State,Running Back,Big Ten,7,999473.0,3441281.0,3037147.0,3685814.0,2441808.0,offense
-Ohio State,Specialists and other,Big Ten,8,191843.0,799977.0,391839.0,1099784.0,608134.0,special_teams
-Ohio State,Tight End,Big Ten,8,923383.0,714485.0,534023.0,787421.0,-208898.0,offense
+Ohio State,Defensive Back,Big Ten,23,3450884.0,1957859.0,1715712.0,2056619.0,-1493025.0,defense
+Ohio State,Defensive Lineman,Big Ten,18,4739369.0,1485054.0,1198033.0,1727845.0,-3254315.0,defense
+Ohio State,Linebacker,Big Ten,14,1928419.0,1325292.0,1076721.0,1583247.0,-603127.0,defense
+Ohio State,Offensive Lineman,Big Ten,20,4444921.0,7240134.0,6121250.0,8372954.0,2795213.0,offense
+Ohio State,Quarterback,Big Ten,6,3227495.0,7074309.0,6601898.0,7614986.0,3846814.0,offense
+Ohio State,Running Back,Big Ten,7,999473.0,3436032.0,3033963.0,3697626.0,2436560.0,offense
+Ohio State,Specialists and other,Big Ten,8,191843.0,797255.0,425216.0,1098132.0,605411.0,special_teams
+Ohio State,Tight End,Big Ten,8,923383.0,713935.0,501989.0,785154.0,-209448.0,offense
 Ohio State,Wide Receiver,Big Ten,15,2689733.0,0.0,0.0,0.0,-2689733.0,offense
-Oklahoma,Defensive Back,SEC,19,2807076.0,1365016.0,1184086.0,1419483.0,-1442060.0,defense
-Oklahoma,Defensive Lineman,SEC,20,4710588.0,1702076.0,1372175.0,1963918.0,-3008512.0,defense
-Oklahoma,Linebacker,SEC,13,1744882.0,2310540.0,1914896.0,2817647.0,565658.0,defense
-Oklahoma,Offensive Lineman,SEC,18,3537279.0,5544551.0,4692159.0,6419319.0,2007271.0,offense
-Oklahoma,Quarterback,SEC,4,1414032.0,5530233.0,5117918.0,5904645.0,4116201.0,offense
+Oklahoma,Defensive Back,SEC,19,2807076.0,1352557.0,1185274.0,1420784.0,-1454518.0,defense
+Oklahoma,Defensive Lineman,SEC,20,4710588.0,1704098.0,1374742.0,1982701.0,-3006490.0,defense
+Oklahoma,Linebacker,SEC,13,1744882.0,2365606.0,1921915.0,2826049.0,620724.0,defense
+Oklahoma,Offensive Lineman,SEC,18,3537279.0,5559960.0,4700729.0,6429893.0,2022680.0,offense
+Oklahoma,Quarterback,SEC,4,1414032.0,5481236.0,5115207.0,5900157.0,4067204.0,offense
 Oklahoma,Running Back,SEC,8,817929.0,0.0,0.0,0.0,-817929.0,offense
-Oklahoma,Specialists and other,SEC,8,131878.0,633088.0,310094.0,870350.0,501211.0,special_teams
-Oklahoma,Tight End,SEC,9,982482.0,2478760.0,1852685.0,2731795.0,1496279.0,offense
+Oklahoma,Specialists and other,SEC,8,131878.0,630698.0,336383.0,868719.0,498821.0,special_teams
+Oklahoma,Tight End,SEC,9,982482.0,2476311.0,1741166.0,2723337.0,1493829.0,offense
 Oklahoma,Wide Receiver,SEC,15,2034102.0,0.0,0.0,0.0,-2034102.0,offense
-Oklahoma State,Defensive Back,Big 12,22,2336344.0,1533264.0,1330033.0,1594444.0,-803080.0,defense
-Oklahoma State,Defensive Lineman,Big 12,23,3867641.0,679817.0,548053.0,784398.0,-3187824.0,defense
-Oklahoma State,Linebacker,Big 12,11,1155203.0,2897324.0,2401202.0,3533215.0,1742121.0,defense
-Oklahoma State,Offensive Lineman,Big 12,20,2443329.0,1135229.0,960705.0,1314335.0,-1308099.0,offense
-Oklahoma State,Quarterback,Big 12,4,2410030.0,9067440.0,8391402.0,9681330.0,6657410.0,offense
-Oklahoma State,Running Back,Big 12,8,1044834.0,4750975.0,4193035.0,5088572.0,3706140.0,offense
-Oklahoma State,Specialists and other,Big 12,7,229305.0,1357160.0,871022.0,1938674.0,1127855.0,special_teams
+Oklahoma State,Defensive Back,Big 12,22,2336344.0,1521663.0,1333464.0,1598419.0,-814681.0,defense
+Oklahoma State,Defensive Lineman,Big 12,23,3867641.0,681696.0,549943.0,793147.0,-3185945.0,defense
+Oklahoma State,Linebacker,Big 12,11,1155203.0,2971047.0,2413800.0,3549333.0,1815844.0,defense
+Oklahoma State,Offensive Lineman,Big 12,20,2443329.0,1140178.0,963976.0,1318574.0,-1303151.0,offense
+Oklahoma State,Quarterback,Big 12,4,2410030.0,9001501.0,8400395.0,9689470.0,6591471.0,offense
+Oklahoma State,Running Back,Big 12,8,1044834.0,4749497.0,4193732.0,5111087.0,3704662.0,offense
+Oklahoma State,Specialists and other,Big 12,7,229305.0,1359015.0,926153.0,1942159.0,1129709.0,special_teams
 Oklahoma State,Tight End,Big 12,6,503422.0,0.0,0.0,0.0,-503422.0,offense
 Oklahoma State,Wide Receiver,Big 12,15,1880899.0,0.0,0.0,0.0,-1880899.0,offense
-Ole Miss,Defensive Back,SEC,26,3741939.0,1026981.0,890857.0,1067960.0,-2714958.0,defense
-Ole Miss,Defensive Lineman,SEC,17,4695617.0,1864701.0,1503280.0,2151561.0,-2830916.0,defense
-Ole Miss,Linebacker,SEC,13,2240729.0,2691271.0,2230432.0,3281939.0,450542.0,defense
-Ole Miss,Offensive Lineman,SEC,18,2697003.0,2885808.0,2442158.0,3341104.0,188806.0,offense
-Ole Miss,Quarterback,SEC,7,3022000.0,7417947.0,6864890.0,7920162.0,4395947.0,offense
-Ole Miss,Running Back,SEC,7,1241712.0,785709.0,693437.0,841540.0,-456004.0,offense
+Ole Miss,Defensive Back,SEC,26,3741939.0,1015690.0,890070.0,1066924.0,-2726250.0,defense
+Ole Miss,Defensive Lineman,SEC,17,4695617.0,1863398.0,1503253.0,2168044.0,-2832219.0,defense
+Ole Miss,Linebacker,SEC,13,2240729.0,2750217.0,2234388.0,3285520.0,509487.0,defense
+Ole Miss,Offensive Lineman,SEC,18,2697003.0,2888373.0,2442007.0,3340300.0,191371.0,offense
+Ole Miss,Quarterback,SEC,7,3022000.0,7417973.0,6922613.0,7984917.0,4395973.0,offense
+Ole Miss,Running Back,SEC,7,1241712.0,797584.0,704254.0,858306.0,-444128.0,offense
 Ole Miss,Specialists and other,SEC,8,105731.0,0.0,0.0,0.0,-105731.0,special_teams
-Ole Miss,Tight End,SEC,7,878644.0,1781188.0,1331303.0,1963013.0,902544.0,offense
+Ole Miss,Tight End,SEC,7,878644.0,1773810.0,1247217.0,1950758.0,895166.0,offense
 Ole Miss,Wide Receiver,SEC,18,2467918.0,0.0,0.0,0.0,-2467918.0,offense
-Oregon,Defensive Back,Big Ten,20,3620512.0,1460949.0,1267303.0,1519244.0,-2159563.0,defense
-Oregon,Defensive Lineman,Big Ten,11,2637650.0,1156814.0,932597.0,1334775.0,-1480836.0,defense
-Oregon,Linebacker,Big Ten,18,2575081.0,2964021.0,2456478.0,3614551.0,388940.0,defense
-Oregon,Offensive Lineman,Big Ten,20,3812913.0,5282883.0,4470719.0,6116368.0,1469970.0,offense
-Oregon,Quarterback,Big Ten,6,3542621.0,4196323.0,3883459.0,4480425.0,653702.0,offense
-Oregon,Running Back,Big Ten,8,920693.0,1252168.0,1105117.0,1341145.0,331475.0,offense
-Oregon,Specialists and other,Big Ten,8,153417.0,606806.0,297221.0,834218.0,453389.0,special_teams
-Oregon,Tight End,Big Ten,7,817422.0,1852620.0,1384693.0,2041738.0,1035198.0,offense
+Oregon,Defensive Back,Big Ten,20,3620512.0,1445645.0,1266849.0,1518568.0,-2174867.0,defense
+Oregon,Defensive Lineman,Big Ten,11,2637650.0,1156612.0,933071.0,1345707.0,-1481038.0,defense
+Oregon,Linebacker,Big Ten,18,2575081.0,3030532.0,2462128.0,3620396.0,455451.0,defense
+Oregon,Offensive Lineman,Big Ten,20,3812913.0,5290358.0,4472791.0,6118108.0,1477445.0,offense
+Oregon,Quarterback,Big Ten,6,3542621.0,4109352.0,3834936.0,4423423.0,566731.0,offense
+Oregon,Running Back,Big Ten,8,920693.0,1218187.0,1075640.0,1310930.0,297494.0,offense
+Oregon,Specialists and other,Big Ten,8,153417.0,603693.0,321980.0,831522.0,450276.0,special_teams
+Oregon,Tight End,Big Ten,7,817422.0,1823208.0,1281950.0,2005084.0,1005786.0,offense
 Oregon,Wide Receiver,Big Ten,15,1981310.0,0.0,0.0,0.0,-1981310.0,offense
-Penn State,Defensive Back,Big Ten,20,2880417.0,350622.0,304148.0,364612.0,-2529795.0,defense
-Penn State,Defensive Lineman,Big Ten,20,3296911.0,538208.0,433891.0,621004.0,-2758703.0,defense
-Penn State,Linebacker,Big Ten,12,1692660.0,2961148.0,2454097.0,3611047.0,1268488.0,defense
-Penn State,Offensive Lineman,Big Ten,20,3621783.0,5433805.0,4598439.0,6291101.0,1812022.0,offense
-Penn State,Quarterback,Big Ten,6,1761601.0,5468892.0,5061150.0,5839151.0,3707291.0,offense
-Penn State,Running Back,Big Ten,7,950967.0,676250.0,596834.0,724304.0,-274717.0,offense
-Penn State,Specialists and other,Big Ten,7,163570.0,728502.0,426999.0,989720.0,564932.0,special_teams
-Penn State,Tight End,Big Ten,6,925150.0,1312857.0,981261.0,1446875.0,387707.0,offense
+Penn State,Defensive Back,Big Ten,20,2880417.0,346908.0,304003.0,364407.0,-2533509.0,defense
+Penn State,Defensive Lineman,Big Ten,20,3296911.0,538051.0,434060.0,626016.0,-2758860.0,defense
+Penn State,Linebacker,Big Ten,12,1692660.0,3027237.0,2459451.0,3616460.0,1334578.0,defense
+Penn State,Offensive Lineman,Big Ten,20,3621783.0,5440850.0,4600026.0,6292147.0,1819068.0,offense
+Penn State,Quarterback,Big Ten,6,1761601.0,5419810.0,5057884.0,5834037.0,3658209.0,offense
+Penn State,Running Back,Big Ten,7,950967.0,726856.0,641802.0,782193.0,-224111.0,offense
+Penn State,Specialists and other,Big Ten,7,163570.0,741041.0,429960.0,991406.0,577471.0,special_teams
+Penn State,Tight End,Big Ten,6,925150.0,1264423.0,889053.0,1390557.0,339273.0,offense
 Penn State,Wide Receiver,Big Ten,14,1378227.0,0.0,0.0,0.0,-1378227.0,offense
-Pittsburgh,Defensive Back,ACC,18,1969225.0,1461316.0,1267621.0,1519625.0,-507909.0,defense
-Pittsburgh,Defensive Lineman,ACC,19,2876928.0,1382699.0,1114700.0,1595409.0,-1494229.0,defense
-Pittsburgh,Linebacker,ACC,14,1613774.0,2674006.0,2216124.0,3260885.0,1060233.0,defense
-Pittsburgh,Offensive Lineman,ACC,20,2292657.0,949228.0,803299.0,1098989.0,-1343429.0,offense
-Pittsburgh,Quarterback,ACC,6,1555213.0,3559476.0,3294094.0,3800462.0,2004263.0,offense
-Pittsburgh,Running Back,ACC,8,790515.0,564448.0,498161.0,604557.0,-226067.0,offense
-Pittsburgh,Specialists and other,ACC,7,141134.0,813827.0,398622.0,1118824.0,672693.0,special_teams
-Pittsburgh,Tight End,ACC,6,380256.0,843111.0,630161.0,929176.0,462854.0,offense
+Pittsburgh,Defensive Back,ACC,18,1969225.0,1448443.0,1269300.0,1521506.0,-520782.0,defense
+Pittsburgh,Defensive Lineman,ACC,19,2876928.0,1384786.0,1117144.0,1611185.0,-1492142.0,defense
+Pittsburgh,Linebacker,ACC,14,1613774.0,2738613.0,2224961.0,3271658.0,1124839.0,defense
+Pittsburgh,Offensive Lineman,ACC,20,2292657.0,952172.0,805024.0,1101152.0,-1340485.0,offense
+Pittsburgh,Quarterback,ACC,6,1555213.0,3528367.0,3292748.0,3798034.0,1973154.0,offense
+Pittsburgh,Running Back,ACC,8,790515.0,563855.0,497876.0,606783.0,-226660.0,offense
+Pittsburgh,Specialists and other,ACC,7,141134.0,811015.0,432555.0,1117086.0,669881.0,special_teams
+Pittsburgh,Tight End,ACC,6,380256.0,842407.0,592321.0,926442.0,462151.0,offense
 Pittsburgh,Wide Receiver,ACC,15,1282405.0,0.0,0.0,0.0,-1282405.0,offense
-Purdue,Defensive Back,Big Ten,25,2717130.0,1245219.0,1080168.0,1294906.0,-1471911.0,defense
-Purdue,Defensive Lineman,Big Ten,23,3106091.0,922370.0,743594.0,1064265.0,-2183721.0,defense
-Purdue,Linebacker,Big Ten,9,844305.0,1720591.0,1425966.0,2098218.0,876286.0,defense
-Purdue,Offensive Lineman,Big Ten,19,2306624.0,1576047.0,1333753.0,1824701.0,-730577.0,offense
-Purdue,Quarterback,Big Ten,5,1155712.0,4618349.0,4274020.0,4931024.0,3462636.0,offense
-Purdue,Running Back,Big Ten,6,693112.0,834948.0,736895.0,894279.0,141836.0,offense
-Purdue,Specialists and other,Big Ten,7,166477.0,1107303.0,747760.0,1594868.0,940825.0,special_teams
-Purdue,Tight End,Big Ten,8,687563.0,235654.0,176134.0,259710.0,-451908.0,offense
+Purdue,Defensive Back,Big Ten,25,2717130.0,1234175.0,1081533.0,1296430.0,-1482955.0,defense
+Purdue,Defensive Lineman,Big Ten,23,3106091.0,923707.0,745179.0,1074724.0,-2182384.0,defense
+Purdue,Linebacker,Big Ten,9,844305.0,1762056.0,1431566.0,2105023.0,917750.0,defense
+Purdue,Offensive Lineman,Big Ten,19,2306624.0,1580839.0,1336537.0,1828183.0,-725785.0,offense
+Purdue,Quarterback,Big Ten,5,1155712.0,4578176.0,4272453.0,4928078.0,3422464.0,offense
+Purdue,Running Back,Big Ten,6,693112.0,834624.0,736960.0,898166.0,141512.0,offense
+Purdue,Specialists and other,Big Ten,7,166477.0,1122631.0,762478.0,1596341.0,956154.0,special_teams
+Purdue,Tight End,Big Ten,8,687563.0,235502.0,165588.0,258995.0,-452060.0,offense
 Purdue,Wide Receiver,Big Ten,16,1888072.0,0.0,0.0,0.0,-1888072.0,offense
-Rutgers,Defensive Back,Big Ten,29,2822032.0,723078.0,627235.0,751930.0,-2098954.0,defense
-Rutgers,Defensive Lineman,Big Ten,21,3286405.0,1257991.0,1014164.0,1451516.0,-2028414.0,defense
-Rutgers,Linebacker,Big Ten,14,1524573.0,1185783.0,982736.0,1446033.0,-338791.0,defense
-Rutgers,Offensive Lineman,Big Ten,26,3223267.0,1114189.0,942899.0,1289975.0,-2109078.0,offense
-Rutgers,Quarterback,Big Ten,5,1511049.0,1069874.0,990108.0,1142307.0,-441175.0,offense
-Rutgers,Running Back,Big Ten,8,915155.0,1761885.0,1554975.0,1887082.0,846730.0,offense
+Rutgers,Defensive Back,Big Ten,29,2822032.0,715397.0,626918.0,751484.0,-2106635.0,defense
+Rutgers,Defensive Lineman,Big Ten,21,3286405.0,1257585.0,1014528.0,1463188.0,-2028819.0,defense
+Rutgers,Linebacker,Big Ten,14,1524573.0,1212211.0,984850.0,1448157.0,-312362.0,defense
+Rutgers,Offensive Lineman,Big Ten,26,3223267.0,1115600.0,943196.0,1290151.0,-2107667.0,offense
+Rutgers,Quarterback,Big Ten,5,1511049.0,1057218.0,986619.0,1138020.0,-453831.0,offense
+Rutgers,Running Back,Big Ten,8,915155.0,1756481.0,1550945.0,1890206.0,841326.0,offense
 Rutgers,Specialists and other,Big Ten,8,108965.0,0.0,0.0,0.0,-108965.0,special_teams
 Rutgers,Tight End,Big Ten,8,485203.0,0.0,0.0,0.0,-485203.0,offense
 Rutgers,Wide Receiver,Big Ten,15,1667946.0,0.0,0.0,0.0,-1667946.0,offense
-SMU,Defensive Back,ACC,20,2913264.0,734691.0,637309.0,764007.0,-2178573.0,defense
-SMU,Defensive Lineman,ACC,18,2908543.0,1100381.0,887103.0,1269661.0,-1808161.0,defense
-SMU,Linebacker,ACC,10,1189090.0,1247770.0,1034108.0,1521624.0,58679.0,defense
-SMU,Offensive Lineman,ACC,19,3694160.0,5867022.0,4965055.0,6792667.0,2172862.0,offense
-SMU,Quarterback,ACC,5,1527607.0,7188751.0,6652782.0,7675449.0,5661144.0,offense
-SMU,Running Back,ACC,6,613524.0,1494360.0,1318867.0,1600547.0,880835.0,offense
+SMU,Defensive Back,ACC,20,2913264.0,729163.0,638980.0,765944.0,-2184101.0,defense
+SMU,Defensive Lineman,ACC,18,2908543.0,1103471.0,890200.0,1283877.0,-1805072.0,defense
+SMU,Linebacker,ACC,10,1189090.0,1279573.0,1039578.0,1528630.0,90483.0,defense
+SMU,Offensive Lineman,ACC,19,3694160.0,5892843.0,4982168.0,6814860.0,2198683.0,offense
+SMU,Quarterback,ACC,5,1527607.0,7202017.0,6721077.0,7752455.0,5674410.0,offense
+SMU,Running Back,ACC,6,613524.0,1494322.0,1319463.0,1608089.0,880798.0,offense
 SMU,Specialists and other,ACC,7,100998.0,0.0,0.0,0.0,-100998.0,special_teams
-SMU,Tight End,ACC,8,800698.0,1254962.0,937989.0,1383070.0,454263.0,offense
+SMU,Tight End,ACC,8,800698.0,1255713.0,882928.0,1380978.0,455015.0,offense
 SMU,Wide Receiver,ACC,14,1842787.0,0.0,0.0,0.0,-1842787.0,offense
-South Carolina,Defensive Back,SEC,23,3052780.0,946340.0,820904.0,984101.0,-2106440.0,defense
-South Carolina,Defensive Lineman,SEC,17,3835526.0,1313828.0,1059179.0,1515944.0,-2521698.0,defense
-South Carolina,Linebacker,SEC,9,1459937.0,2881542.0,2388122.0,3513970.0,1421605.0,defense
-South Carolina,Offensive Lineman,SEC,21,3894090.0,6551218.0,5544066.0,7584809.0,2657128.0,offense
-South Carolina,Quarterback,SEC,6,2045544.0,6352694.0,5879058.0,6782789.0,4307150.0,offense
-South Carolina,Running Back,SEC,7,639806.0,337017.0,297439.0,360965.0,-302788.0,offense
-South Carolina,Specialists and other,SEC,9,267004.0,1286055.0,629926.0,1768029.0,1019051.0,special_teams
-South Carolina,Tight End,SEC,6,385151.0,208091.0,155532.0,229334.0,-177060.0,offense
+South Carolina,Defensive Back,SEC,23,3052780.0,938948.0,822819.0,986311.0,-2113832.0,defense
+South Carolina,Defensive Lineman,SEC,17,3835526.0,1317136.0,1062570.0,1532475.0,-2518390.0,defense
+South Carolina,Linebacker,SEC,9,1459937.0,2954135.0,2400060.0,3529129.0,1494198.0,defense
+South Carolina,Offensive Lineman,SEC,21,3894090.0,6578151.0,5561569.0,7607394.0,2684061.0,offense
+South Carolina,Quarterback,SEC,6,2045544.0,6304914.0,5883881.0,6786788.0,4259369.0,offense
+South Carolina,Running Back,SEC,7,639806.0,336854.0,297437.0,362500.0,-302951.0,offense
+South Carolina,Specialists and other,SEC,9,267004.0,1282903.0,684237.0,1767060.0,1015898.0,special_teams
+South Carolina,Tight End,SEC,6,385151.0,208364.0,146507.0,229150.0,-176787.0,offense
 South Carolina,Wide Receiver,SEC,14,2376991.0,0.0,0.0,0.0,-2376991.0,offense
-Stanford,Defensive Back,ACC,22,2406736.0,1511488.0,1311143.0,1571800.0,-895248.0,defense
-Stanford,Defensive Lineman,ACC,12,1672869.0,215845.0,174009.0,249050.0,-1457025.0,defense
-Stanford,Linebacker,ACC,21,2360354.0,1471694.0,1219689.0,1794695.0,-888660.0,defense
-Stanford,Offensive Lineman,ACC,18,2578393.0,2132192.0,1804400.0,2468590.0,-446200.0,offense
-Stanford,Quarterback,ACC,6,929398.0,4347858.0,4023696.0,4642219.0,3418460.0,offense
-Stanford,Running Back,ACC,5,453207.0,3513748.0,3101104.0,3763430.0,3060541.0,offense
-Stanford,Specialists and other,ACC,7,151407.0,998088.0,662448.0,1433480.0,846682.0,special_teams
-Stanford,Tight End,ACC,6,471345.0,1019828.0,762244.0,1123934.0,548483.0,offense
+Stanford,Defensive Back,ACC,22,2406736.0,1497242.0,1312064.0,1572767.0,-909493.0,defense
+Stanford,Defensive Lineman,ACC,12,1672869.0,216036.0,174282.0,251356.0,-1456833.0,defense
+Stanford,Linebacker,ACC,21,2360354.0,1506315.0,1223792.0,1799505.0,-854039.0,defense
+Stanford,Offensive Lineman,ACC,18,2578393.0,2137475.0,1807152.0,2471913.0,-440917.0,offense
+Stanford,Quarterback,ACC,6,929398.0,4307541.0,4019890.0,4636759.0,3378143.0,offense
+Stanford,Running Back,ACC,5,453207.0,3506526.0,3096208.0,3773486.0,3053319.0,offense
+Stanford,Specialists and other,ACC,7,151407.0,1004493.0,688628.0,1433781.0,853087.0,special_teams
+Stanford,Tight End,ACC,6,471345.0,1018180.0,715912.0,1119750.0,546835.0,offense
 Stanford,Wide Receiver,ACC,16,1703540.0,0.0,0.0,0.0,-1703540.0,offense
-Syracuse,Defensive Back,ACC,21,2711728.0,1526887.0,1324501.0,1587813.0,-1184841.0,defense
-Syracuse,Defensive Lineman,ACC,15,2713216.0,1993067.0,1606766.0,2299675.0,-720149.0,defense
-Syracuse,Linebacker,ACC,12,1315112.0,2121435.0,1758172.0,2587038.0,806323.0,defense
-Syracuse,Offensive Lineman,ACC,23,3194225.0,3398283.0,2875848.0,3934433.0,204058.0,offense
-Syracuse,Quarterback,ACC,7,2941040.0,2052129.0,1899129.0,2191064.0,-888911.0,offense
-Syracuse,Running Back,ACC,6,575776.0,423886.0,374106.0,454007.0,-151890.0,offense
-Syracuse,Specialists and other,ACC,6,148344.0,1197184.0,805162.0,1723162.0,1048841.0,special_teams
-Syracuse,Tight End,ACC,6,546614.0,1473610.0,1101412.0,1624038.0,926996.0,offense
+Syracuse,Defensive Back,ACC,21,2711728.0,1511071.0,1324183.0,1587293.0,-1200657.0,defense
+Syracuse,Defensive Lineman,ACC,15,2713216.0,1992956.0,1607772.0,2318784.0,-720260.0,defense
+Syracuse,Linebacker,ACC,12,1315112.0,2169295.0,1762424.0,2591528.0,854183.0,defense
+Syracuse,Offensive Lineman,ACC,23,3194225.0,3403493.0,2877521.0,3936018.0,209268.0,offense
+Syracuse,Quarterback,ACC,7,2941040.0,2030497.0,1894903.0,2185684.0,-910544.0,offense
+Syracuse,Running Back,ACC,6,575776.0,422111.0,372717.0,454247.0,-153666.0,offense
+Syracuse,Specialists and other,ACC,6,148344.0,1209985.0,823626.0,1722100.0,1061641.0,special_teams
+Syracuse,Tight End,ACC,6,546614.0,1470447.0,1033914.0,1617133.0,923833.0,offense
 Syracuse,Wide Receiver,ACC,16,1707589.0,0.0,0.0,0.0,-1707589.0,offense
-TCU,Defensive Back,Big 12,21,2798154.0,1192360.0,1034315.0,1239937.0,-1605794.0,defense
-TCU,Defensive Lineman,Big 12,9,1255494.0,357450.0,288168.0,412440.0,-898044.0,defense
-TCU,Linebacker,Big 12,24,2353064.0,1777601.0,1473214.0,2167741.0,-575463.0,defense
-TCU,Offensive Lineman,Big 12,20,2677154.0,1882840.0,1593382.0,2179897.0,-794314.0,offense
-TCU,Quarterback,Big 12,5,1634884.0,5266182.0,4873553.0,5622717.0,3631298.0,offense
+TCU,Defensive Back,Big 12,21,2798154.0,1180125.0,1034168.0,1239654.0,-1618029.0,defense
+TCU,Defensive Lineman,Big 12,9,1255494.0,357466.0,288377.0,415908.0,-898029.0,defense
+TCU,Linebacker,Big 12,24,2353064.0,1817883.0,1476923.0,2171717.0,-535180.0,defense
+TCU,Offensive Lineman,Big 12,20,2677154.0,1885913.0,1594466.0,2180990.0,-791242.0,offense
+TCU,Quarterback,Big 12,5,1634884.0,5213853.0,4865680.0,5612339.0,3578969.0,offense
 TCU,Running Back,Big 12,8,695804.0,0.0,0.0,0.0,-695804.0,offense
-TCU,Specialists and other,Big 12,7,221643.0,1575578.0,1059181.0,2256596.0,1353935.0,special_teams
-TCU,Tight End,Big 12,5,439039.0,2755249.0,2059340.0,3036508.0,2316210.0,offense
+TCU,Specialists and other,Big 12,7,221643.0,1605022.0,1059815.0,2256538.0,1383379.0,special_teams
+TCU,Tight End,Big 12,5,439039.0,2749100.0,1932972.0,3023339.0,2310060.0,offense
 TCU,Wide Receiver,Big 12,15,1519194.0,0.0,0.0,0.0,-1519194.0,offense
-Tennessee,Defensive Back,SEC,21,3461504.0,2309839.0,2003674.0,2402006.0,-1151666.0,defense
-Tennessee,Defensive Lineman,SEC,22,4560209.0,1621013.0,1306824.0,1870384.0,-2939196.0,defense
-Tennessee,Linebacker,SEC,11,2157023.0,3252413.0,2695487.0,3966237.0,1095389.0,defense
-Tennessee,Offensive Lineman,SEC,18,3731519.0,5956399.0,5040692.0,6896145.0,2224880.0,offense
-Tennessee,Quarterback,SEC,4,1472289.0,965136.0,893179.0,1030478.0,-507153.0,offense
-Tennessee,Running Back,SEC,6,683519.0,2815293.0,2484674.0,3015344.0,2131774.0,offense
-Tennessee,Specialists and other,SEC,7,211669.0,1268120.0,689331.0,1767470.0,1056452.0,special_teams
-Tennessee,Tight End,SEC,6,780167.0,772201.0,577161.0,851028.0,-7966.0,offense
+Tennessee,Defensive Back,SEC,21,3461504.0,2290988.0,2007640.0,2406551.0,-1170517.0,defense
+Tennessee,Defensive Lineman,SEC,22,4560209.0,1624521.0,1310545.0,1890113.0,-2935688.0,defense
+Tennessee,Linebacker,SEC,11,2157023.0,3333172.0,2708005.0,3981942.0,1176148.0,defense
+Tennessee,Offensive Lineman,SEC,18,3731519.0,5978775.0,5054821.0,6914238.0,2247256.0,offense
+Tennessee,Quarterback,SEC,4,1472289.0,955829.0,892000.0,1028881.0,-516461.0,offense
+Tennessee,Running Back,SEC,6,683519.0,2813384.0,2484175.0,3027574.0,2129865.0,offense
+Tennessee,Specialists and other,SEC,7,211669.0,1266167.0,741826.0,1767222.0,1054498.0,special_teams
+Tennessee,Tight End,SEC,6,780167.0,771562.0,542508.0,848530.0,-8604.0,offense
 Tennessee,Wide Receiver,SEC,17,2517389.0,0.0,0.0,0.0,-2517389.0,offense
-Texas,Defensive Back,SEC,21,4249980.0,2551549.0,2213346.0,2653361.0,-1698431.0,defense
-Texas,Defensive Lineman,SEC,19,5001262.0,2433627.0,1961935.0,2808009.0,-2567635.0,defense
-Texas,Linebacker,SEC,11,1693449.0,3007704.0,2492681.0,3667821.0,1314255.0,defense
-Texas,Offensive Lineman,SEC,19,4303646.0,6561999.0,5553190.0,7597291.0,2258353.0,offense
-Texas,Quarterback,SEC,5,3190963.0,4604095.0,4260829.0,4915805.0,1413132.0,offense
-Texas,Running Back,SEC,8,1276255.0,130672.0,115326.0,139957.0,-1145583.0,offense
-Texas,Specialists and other,SEC,7,238999.0,1478164.0,998781.0,2129230.0,1239165.0,special_teams
+Texas,Defensive Back,SEC,21,4249980.0,2530144.0,2217217.0,2657771.0,-1719836.0,defense
+Texas,Defensive Lineman,SEC,19,5001262.0,2438334.0,1967070.0,2836977.0,-2562928.0,defense
+Texas,Linebacker,SEC,11,1693449.0,3081679.0,2503682.0,3681499.0,1388230.0,defense
+Texas,Offensive Lineman,SEC,19,4303646.0,6585139.0,5567478.0,7615476.0,2281492.0,offense
+Texas,Quarterback,SEC,5,3190963.0,4566854.0,4261887.0,4915891.0,1375891.0,offense
+Texas,Running Back,SEC,8,1276255.0,130825.0,115517.0,140785.0,-1145430.0,offense
+Texas,Specialists and other,SEC,7,238999.0,1499695.0,1018255.0,2132239.0,1260696.0,special_teams
 Texas,Tight End,SEC,8,696509.0,0.0,0.0,0.0,-696509.0,offense
 Texas,Wide Receiver,SEC,13,2570708.0,0.0,0.0,0.0,-2570708.0,offense
-Texas A&M,Defensive Back,SEC,25,4321112.0,1209376.0,1049076.0,1257633.0,-3111735.0,defense
-Texas A&M,Defensive Lineman,SEC,20,4704644.0,1077775.0,868878.0,1243577.0,-3626868.0,defense
-Texas A&M,Linebacker,SEC,12,1643140.0,1713580.0,1420156.0,2089668.0,70440.0,defense
-Texas A&M,Offensive Lineman,SEC,18,4755739.0,7141073.0,6043240.0,8267726.0,2385334.0,offense
-Texas A&M,Quarterback,SEC,5,2044995.0,238662.0,220868.0,254820.0,-1806333.0,offense
+Texas A&M,Defensive Back,SEC,25,4321112.0,1198897.0,1050618.0,1259373.0,-3122215.0,defense
+Texas A&M,Defensive Lineman,SEC,20,4704644.0,1079559.0,870910.0,1256056.0,-3625085.0,defense
+Texas A&M,Linebacker,SEC,12,1643140.0,1755236.0,1426026.0,2096876.0,112097.0,defense
+Texas A&M,Offensive Lineman,SEC,18,4755739.0,7164258.0,6057100.0,8285206.0,2408519.0,offense
+Texas A&M,Quarterback,SEC,5,2044995.0,235723.0,219982.0,253739.0,-1809272.0,offense
 Texas A&M,Running Back,SEC,7,964233.0,0.0,0.0,0.0,-964233.0,offense
-Texas A&M,Specialists and other,SEC,10,330731.0,1785072.0,1216893.0,2575114.0,1454341.0,special_teams
+Texas A&M,Specialists and other,SEC,10,330731.0,1816931.0,1227714.0,2578236.0,1486200.0,special_teams
 Texas A&M,Tight End,SEC,9,933065.0,0.0,0.0,0.0,-933065.0,offense
 Texas A&M,Wide Receiver,SEC,16,2579696.0,0.0,0.0,0.0,-2579696.0,offense
-Texas Tech,Defensive Back,Big 12,22,2851216.0,1069633.0,927855.0,1112314.0,-1781582.0,defense
-Texas Tech,Defensive Lineman,Big 12,9,1995619.0,1868540.0,1506375.0,2155991.0,-127079.0,defense
-Texas Tech,Linebacker,Big 12,21,2537355.0,4253029.0,3524763.0,5186464.0,1715673.0,defense
-Texas Tech,Offensive Lineman,Big 12,21,3446282.0,4255080.0,3600925.0,4926407.0,808798.0,offense
-Texas Tech,Quarterback,Big 12,6,2326168.0,4812517.0,4453712.0,5138338.0,2486349.0,offense
-Texas Tech,Running Back,Big 12,7,883285.0,2813554.0,2483139.0,3013481.0,1930269.0,offense
-Texas Tech,Specialists and other,Big 12,5,102424.0,587309.0,344241.0,797899.0,484885.0,special_teams
-Texas Tech,Tight End,Big 12,5,685225.0,1031504.0,770971.0,1136801.0,346279.0,offense
+Texas Tech,Defensive Back,Big 12,22,2851216.0,1057104.0,926362.0,1110428.0,-1794111.0,defense
+Texas Tech,Defensive Lineman,Big 12,9,1995619.0,1865878.0,1505254.0,2170930.0,-129742.0,defense
+Texas Tech,Linebacker,Big 12,21,2537355.0,4343024.0,3528450.0,5188352.0,1805668.0,defense
+Texas Tech,Offensive Lineman,Big 12,21,3446282.0,4255769.0,3598086.0,4921643.0,809487.0,offense
+Texas Tech,Quarterback,Big 12,6,2326168.0,4755618.0,4438045.0,5119082.0,2429450.0,offense
+Texas Tech,Running Back,Big 12,7,883285.0,2800635.0,2472917.0,3013854.0,1917350.0,offense
+Texas Tech,Specialists and other,Big 12,5,102424.0,596740.0,346235.0,798352.0,494316.0,special_teams
+Texas Tech,Tight End,Big 12,5,685225.0,1027694.0,722601.0,1130212.0,342468.0,offense
 Texas Tech,Wide Receiver,Big 12,14,2263273.0,0.0,0.0,0.0,-2263273.0,offense
-UCF,Defensive Back,Big 12,19,2055386.0,920198.0,798228.0,956916.0,-1135187.0,defense
-UCF,Defensive Lineman,Big 12,20,3197873.0,1299164.0,1047357.0,1499023.0,-1898709.0,defense
-UCF,Linebacker,Big 12,12,1715068.0,1182701.0,980182.0,1442275.0,-532367.0,defense
-UCF,Offensive Lineman,Big 12,19,1882366.0,232258.0,196552.0,268902.0,-1650108.0,offense
-UCF,Quarterback,Big 12,5,1429516.0,461619.0,427203.0,492872.0,-967896.0,offense
-UCF,Running Back,Big 12,7,767033.0,134155.0,118400.0,143687.0,-632878.0,offense
-UCF,Specialists and other,Big 12,6,166513.0,755650.0,442911.0,1026602.0,589137.0,special_teams
-UCF,Tight End,Big 12,7,642054.0,332259.0,248338.0,366176.0,-309795.0,offense
+UCF,Defensive Back,Big 12,19,2055386.0,907774.0,795501.0,953565.0,-1147611.0,defense
+UCF,Defensive Lineman,Big 12,20,3197873.0,1294965.0,1044684.0,1506679.0,-1902907.0,defense
+UCF,Linebacker,Big 12,12,1715068.0,1205542.0,979432.0,1440189.0,-509526.0,defense
+UCF,Offensive Lineman,Big 12,19,1882366.0,231875.0,196042.0,268156.0,-1650490.0,offense
+UCF,Quarterback,Big 12,5,1429516.0,453889.0,423579.0,488579.0,-975627.0,offense
+UCF,Running Back,Big 12,7,767033.0,133133.0,117554.0,143268.0,-633900.0,offense
+UCF,Specialists and other,Big 12,6,166513.0,766396.0,444671.0,1025327.0,599882.0,special_teams
+UCF,Tight End,Big 12,7,642054.0,330322.0,232259.0,363273.0,-311733.0,offense
 UCF,Wide Receiver,Big 12,14,1654586.0,0.0,0.0,0.0,-1654586.0,offense
-UCLA,Defensive Back,Big Ten,23,3258201.0,1483914.0,1287224.0,1543125.0,-1774287.0,defense
-UCLA,Defensive Lineman,Big Ten,17,3072644.0,1566028.0,1262497.0,1806942.0,-1506616.0,defense
-UCLA,Linebacker,Big Ten,15,1984334.0,3198299.0,2650639.0,3900246.0,1213965.0,defense
-UCLA,Offensive Lineman,Big Ten,23,3057434.0,3151543.0,2667040.0,3648764.0,94109.0,offense
-UCLA,Quarterback,Big Ten,5,2166249.0,1299338.0,1202464.0,1387307.0,-866911.0,offense
-UCLA,Running Back,Big Ten,6,753163.0,1969011.0,1737776.0,2108926.0,1215848.0,offense
-UCLA,Specialists and other,Big Ten,8,233084.0,757508.0,444001.0,1029126.0,524424.0,special_teams
-UCLA,Tight End,Big Ten,7,438502.0,75873.0,56709.0,83618.0,-362629.0,offense
+UCLA,Defensive Back,Big Ten,23,3258201.0,1464184.0,1283095.0,1538042.0,-1794017.0,defense
+UCLA,Defensive Lineman,Big Ten,17,3072644.0,1561293.0,1259538.0,1816549.0,-1511351.0,defense
+UCLA,Linebacker,Big Ten,15,1984334.0,3260747.0,2649164.0,3895420.0,1276413.0,defense
+UCLA,Offensive Lineman,Big Ten,23,3057434.0,3147007.0,2660672.0,3639400.0,89573.0,offense
+UCLA,Quarterback,Big Ten,5,2166249.0,1275766.0,1190573.0,1373271.0,-890483.0,offense
+UCLA,Running Back,Big Ten,6,753163.0,1956988.0,1727990.0,2105979.0,1203825.0,offense
+UCLA,Specialists and other,Big Ten,8,233084.0,768441.0,445857.0,1028063.0,535357.0,special_teams
+UCLA,Tight End,Big Ten,7,438502.0,42238.0,29699.0,46452.0,-396264.0,offense
 UCLA,Wide Receiver,Big Ten,16,2131741.0,0.0,0.0,0.0,-2131741.0,offense
-USC,Defensive Back,Big Ten,22,2870261.0,538712.0,467307.0,560208.0,-2331549.0,defense
-USC,Defensive Lineman,Big Ten,21,4989408.0,1807431.0,1457110.0,2085480.0,-3181978.0,defense
-USC,Linebacker,Big Ten,13,1630364.0,1210335.0,1003084.0,1475974.0,-420028.0,defense
-USC,Offensive Lineman,Big Ten,23,4305266.0,5846690.0,4947849.0,6769127.0,1541424.0,offense
-USC,Quarterback,Big Ten,6,2523989.0,6323543.0,5852081.0,6751664.0,3799554.0,offense
-USC,Running Back,Big Ten,8,855074.0,1164782.0,1027994.0,1247550.0,309709.0,offense
-USC,Specialists and other,Big Ten,9,144399.0,120284.0,58917.0,165362.0,-24115.0,special_teams
-USC,Tight End,Big Ten,9,750222.0,1530191.0,1143702.0,1686395.0,779969.0,offense
+USC,Defensive Back,Big Ten,22,2870261.0,533406.0,467435.0,560313.0,-2336854.0,defense
+USC,Defensive Lineman,Big Ten,21,4989408.0,1808259.0,1458772.0,2103891.0,-3181149.0,defense
+USC,Linebacker,Big Ten,13,1630364.0,1238278.0,1006027.0,1479296.0,-392086.0,defense
+USC,Offensive Lineman,Big Ten,23,4305266.0,5858666.0,4953273.0,6775336.0,1553400.0,offense
+USC,Quarterback,Big Ten,6,2523989.0,6097981.0,5690768.0,6564040.0,3573993.0,offense
+USC,Running Back,Big Ten,8,855074.0,1097253.0,968857.0,1180789.0,242179.0,offense
+USC,Specialists and other,Big Ten,9,144399.0,119742.0,63865.0,164932.0,-24657.0,special_teams
+USC,Tight End,Big Ten,9,750222.0,1471930.0,1034956.0,1618763.0,721708.0,offense
 USC,Wide Receiver,Big Ten,17,2156948.0,0.0,0.0,0.0,-2156948.0,offense
-Utah,Defensive Back,Big 12,25,2560835.0,1867098.0,1619618.0,1941599.0,-693737.0,defense
-Utah,Defensive Lineman,Big 12,18,2855047.0,1315520.0,1060542.0,1517895.0,-1539528.0,defense
-Utah,Linebacker,Big 12,10,1101895.0,2428104.0,2012328.0,2961013.0,1326209.0,defense
-Utah,Offensive Lineman,Big 12,19,2824731.0,3412351.0,2887753.0,3950720.0,587619.0,offense
-Utah,Quarterback,Big 12,5,1707390.0,10582878.0,9793854.0,11299368.0,8875488.0,offense
-Utah,Running Back,Big 12,8,752130.0,2582374.0,2279108.0,2765874.0,1830244.0,offense
-Utah,Specialists and other,Big 12,5,97706.0,615161.0,301313.0,845704.0,517454.0,special_teams
-Utah,Tight End,Big 12,9,786661.0,1095034.0,818455.0,1206816.0,308373.0,offense
+Utah,Defensive Back,Big 12,25,2560835.0,1849819.0,1621035.0,1943129.0,-711016.0,defense
+Utah,Defensive Lineman,Big 12,18,2855047.0,1316914.0,1062390.0,1532216.0,-1538134.0,defense
+Utah,Linebacker,Big 12,10,1101895.0,2485652.0,2019446.0,2969461.0,1383758.0,defense
+Utah,Offensive Lineman,Big 12,19,2824731.0,3421394.0,2892655.0,3956719.0,596663.0,offense
+Utah,Quarterback,Big 12,5,1707390.0,10494413.0,9793613.0,11296484.0,8787024.0,offense
+Utah,Running Back,Big 12,8,752130.0,2578438.0,2276721.0,2774741.0,1826308.0,offense
+Utah,Specialists and other,Big 12,5,97706.0,612760.0,326816.0,844011.0,515054.0,special_teams
+Utah,Tight End,Big 12,9,786661.0,1055600.0,742223.0,1160902.0,268940.0,offense
 Utah,Wide Receiver,Big 12,13,1822980.0,0.0,0.0,0.0,-1822980.0,offense
-Vanderbilt,Defensive Back,SEC,23,2956718.0,2191230.0,1900787.0,2278665.0,-765487.0,defense
-Vanderbilt,Defensive Lineman,SEC,23,3596574.0,870502.0,701779.0,1004418.0,-2726072.0,defense
-Vanderbilt,Linebacker,SEC,11,1193273.0,2453061.0,2033012.0,2991448.0,1259789.0,defense
-Vanderbilt,Offensive Lineman,SEC,18,2472593.0,2546129.0,2154700.0,2947834.0,73536.0,offense
-Vanderbilt,Quarterback,SEC,5,1257151.0,4210152.0,3896257.0,4495191.0,2953001.0,offense
+Vanderbilt,Defensive Back,SEC,23,2956718.0,2171404.0,1902846.0,2280936.0,-785313.0,defense
+Vanderbilt,Defensive Lineman,SEC,23,3596574.0,871606.0,703148.0,1014105.0,-2724968.0,defense
+Vanderbilt,Linebacker,SEC,11,1193273.0,2511725.0,2040628.0,3000608.0,1318452.0,defense
+Vanderbilt,Offensive Lineman,SEC,18,2472593.0,2553410.0,2158808.0,2952926.0,80817.0,offense
+Vanderbilt,Quarterback,SEC,5,1257151.0,4173415.0,3894721.0,4492382.0,2916263.0,offense
 Vanderbilt,Running Back,SEC,8,703039.0,0.0,0.0,0.0,-703039.0,offense
 Vanderbilt,Specialists and other,SEC,7,99269.0,0.0,0.0,0.0,-99269.0,special_teams
-Vanderbilt,Tight End,SEC,8,765571.0,454683.0,339841.0,501097.0,-310889.0,offense
+Vanderbilt,Tight End,SEC,8,765571.0,454114.0,319301.0,499414.0,-311457.0,offense
 Vanderbilt,Wide Receiver,SEC,14,1616813.0,0.0,0.0,0.0,-1616813.0,offense
-Virginia,Defensive Back,ACC,23,2997087.0,792800.0,687716.0,824434.0,-2204288.0,defense
-Virginia,Defensive Lineman,ACC,21,3255348.0,1673275.0,1348957.0,1930687.0,-1582073.0,defense
-Virginia,Linebacker,ACC,10,1135185.0,1406714.0,1165836.0,1715453.0,271529.0,defense
-Virginia,Offensive Lineman,ACC,20,2637179.0,1652143.0,1398150.0,1912803.0,-985037.0,offense
-Virginia,Quarterback,ACC,6,2043065.0,3451713.0,3194365.0,3685404.0,1408648.0,offense
-Virginia,Running Back,ACC,7,824272.0,1935903.0,1708556.0,2073466.0,1111631.0,offense
-Virginia,Specialists and other,ACC,9,165437.0,816641.0,400001.0,1122692.0,651204.0,special_teams
-Virginia,Tight End,ACC,8,600749.0,318874.0,238334.0,351425.0,-281875.0,offense
+Virginia,Defensive Back,ACC,23,2997087.0,786884.0,689562.0,826576.0,-2210204.0,defense
+Virginia,Defensive Lineman,ACC,21,3255348.0,1678078.0,1353751.0,1952427.0,-1577270.0,defense
+Virginia,Linebacker,ACC,10,1135185.0,1442660.0,1172076.0,1723459.0,307475.0,defense
+Virginia,Offensive Lineman,ACC,20,2637179.0,1659518.0,1403058.0,1919173.0,-977661.0,offense
+Virginia,Quarterback,ACC,6,2043065.0,3426047.0,3197261.0,3687894.0,1382982.0,offense
+Virginia,Running Back,ACC,7,824272.0,1934823.0,1708419.0,2082126.0,1110552.0,offense
+Virginia,Specialists and other,ACC,9,165437.0,814925.0,434641.0,1122471.0,649489.0,special_teams
+Virginia,Tight End,ACC,8,600749.0,319143.0,224398.0,350979.0,-281606.0,offense
 Virginia,Wide Receiver,ACC,18,1862786.0,0.0,0.0,0.0,-1862786.0,offense
-Virginia Tech,Defensive Back,ACC,22,3103669.0,265667.0,230453.0,276267.0,-2838003.0,defense
-Virginia Tech,Defensive Lineman,ACC,24,3622841.0,1549800.0,1249414.0,1788217.0,-2073042.0,defense
-Virginia Tech,Linebacker,ACC,10,1238225.0,2480742.0,2055953.0,3025204.0,1242517.0,defense
-Virginia Tech,Offensive Lineman,ACC,22,3238224.0,2184494.0,1848660.0,2529143.0,-1053730.0,offense
-Virginia Tech,Quarterback,ACC,4,1756617.0,6509576.0,6024244.0,6950292.0,4752959.0,offense
+Virginia Tech,Defensive Back,ACC,22,3103669.0,263028.0,230497.0,276296.0,-2840641.0,defense
+Virginia Tech,Defensive Lineman,ACC,24,3622841.0,1550382.0,1250735.0,1803854.0,-2072459.0,defense
+Virginia Tech,Linebacker,ACC,10,1238225.0,2537803.0,2061815.0,3031762.0,1299577.0,defense
+Virginia Tech,Offensive Lineman,ACC,22,3238224.0,2188787.0,1850534.0,2531253.0,-1049437.0,offense
+Virginia Tech,Quarterback,ACC,4,1756617.0,6446946.0,6016429.0,6939676.0,4690329.0,offense
 Virginia Tech,Running Back,ACC,7,682501.0,0.0,0.0,0.0,-682501.0,offense
-Virginia Tech,Specialists and other,ACC,8,245686.0,1566980.0,1043339.0,2251705.0,1321294.0,special_teams
-Virginia Tech,Tight End,ACC,8,907629.0,3195707.0,2388548.0,3521928.0,2288078.0,offense
+Virginia Tech,Specialists and other,ACC,8,245686.0,1578187.0,1080082.0,2251089.0,1332501.0,special_teams
+Virginia Tech,Tight End,ACC,8,907629.0,3189188.0,2242410.0,3507328.0,2281559.0,offense
 Virginia Tech,Wide Receiver,ACC,15,1753804.0,0.0,0.0,0.0,-1753804.0,offense
-Wake Forest,Defensive Back,ACC,24,2612615.0,1502589.0,1303424.0,1562545.0,-1110027.0,defense
-Wake Forest,Defensive Lineman,ACC,19,2925396.0,2262028.0,1823596.0,2610012.0,-663367.0,defense
-Wake Forest,Linebacker,ACC,11,1016900.0,1911741.0,1584385.0,2331321.0,894841.0,defense
-Wake Forest,Offensive Lineman,ACC,21,2414558.0,1158930.0,980762.0,1341775.0,-1255628.0,offense
-Wake Forest,Quarterback,ACC,5,1242650.0,11388792.0,10539682.0,12159844.0,10146142.0,offense
-Wake Forest,Running Back,ACC,7,608533.0,1029478.0,908579.0,1102632.0,420945.0,offense
+Wake Forest,Defensive Back,ACC,24,2612615.0,1489478.0,1305260.0,1564611.0,-1123137.0,defense
+Wake Forest,Defensive Lineman,ACC,19,2925396.0,2265634.0,1827749.0,2636043.0,-659761.0,defense
+Wake Forest,Linebacker,ACC,11,1016900.0,1958096.0,1590837.0,2339221.0,941196.0,defense
+Wake Forest,Offensive Lineman,ACC,21,2414558.0,1162622.0,982951.0,1344530.0,-1251936.0,offense
+Wake Forest,Quarterback,ACC,5,1242650.0,11292410.0,10538320.0,12155469.0,10049760.0,offense
+Wake Forest,Running Back,ACC,7,608533.0,1027122.0,906933.0,1105320.0,418589.0,offense
 Wake Forest,Specialists and other,ACC,6,81136.0,0.0,0.0,0.0,-81136.0,special_teams
 Wake Forest,Tight End,ACC,8,459439.0,0.0,0.0,0.0,-459439.0,offense
 Wake Forest,Wide Receiver,ACC,17,1655924.0,0.0,0.0,0.0,-1655924.0,offense
-Washington,Defensive Back,Big Ten,16,2258830.0,2190665.0,1900297.0,2278077.0,-68165.0,defense
-Washington,Defensive Lineman,Big Ten,21,3370967.0,1093555.0,881599.0,1261784.0,-2277413.0,defense
-Washington,Linebacker,Big Ten,8,975021.0,1254220.0,1039454.0,1529490.0,279199.0,defense
-Washington,Offensive Lineman,Big Ten,17,2678667.0,3478817.0,2944001.0,4027672.0,800149.0,offense
-Washington,Quarterback,Big Ten,5,1891115.0,5712231.0,5286346.0,6098964.0,3821116.0,offense
+Washington,Defensive Back,Big Ten,16,2258830.0,2175482.0,1906420.0,2285219.0,-83348.0,defense
+Washington,Defensive Lineman,Big Ten,21,3370967.0,1097281.0,885206.0,1276675.0,-2273687.0,defense
+Washington,Linebacker,Big Ten,8,975021.0,1286957.0,1045577.0,1537451.0,311937.0,defense
+Washington,Offensive Lineman,Big Ten,17,2678667.0,3496217.0,2955915.0,4043249.0,817550.0,offense
+Washington,Quarterback,Big Ten,5,1891115.0,5673532.0,5294662.0,6107150.0,3782417.0,offense
 Washington,Running Back,Big Ten,9,889127.0,0.0,0.0,0.0,-889127.0,offense
-Washington,Specialists and other,Big Ten,8,236457.0,1332676.0,652761.0,1832121.0,1096219.0,special_teams
-Washington,Tight End,Big Ten,7,646431.0,943465.0,705168.0,1039775.0,297034.0,offense
+Washington,Specialists and other,Big Ten,8,236457.0,1330588.0,709670.0,1832742.0,1094131.0,special_teams
+Washington,Tight End,Big Ten,7,646431.0,944601.0,664176.0,1038830.0,298170.0,offense
 Washington,Wide Receiver,Big Ten,13,1547258.0,0.0,0.0,0.0,-1547258.0,offense
-West Virginia,Defensive Back,Big 12,29,3524239.0,1066814.0,925410.0,1109382.0,-2457424.0,defense
-West Virginia,Defensive Lineman,Big 12,17,2373893.0,963663.0,776883.0,1111910.0,-1410230.0,defense
-West Virginia,Linebacker,Big 12,14,1577733.0,1998672.0,1656430.0,2437332.0,420939.0,defense
-West Virginia,Offensive Lineman,Big 12,19,2771677.0,3309360.0,2800596.0,3831481.0,537683.0,offense
-West Virginia,Quarterback,Big 12,7,1688504.0,7736925.0,7160086.0,8260736.0,6048422.0,offense
-West Virginia,Running Back,Big 12,9,970653.0,646890.0,570922.0,692858.0,-323763.0,offense
-West Virginia,Specialists and other,Big 12,7,302700.0,1805843.0,1158985.0,2579609.0,1503143.0,special_teams
+West Virginia,Defensive Back,Big 12,29,3524239.0,1058579.0,927654.0,1111976.0,-2465660.0,defense
+West Virginia,Defensive Lineman,Big 12,17,2373893.0,966179.0,779442.0,1124139.0,-1407714.0,defense
+West Virginia,Linebacker,Big 12,14,1577733.0,2049213.0,1664864.0,2448072.0,471480.0,defense
+West Virginia,Offensive Lineman,Big 12,19,2771677.0,3323272.0,2809697.0,3843244.0,551595.0,offense
+West Virginia,Quarterback,Big 12,7,1688504.0,7679153.0,7166351.0,8266058.0,5990649.0,offense
+West Virginia,Running Back,Big 12,9,970653.0,647881.0,572069.0,697206.0,-322772.0,offense
+West Virginia,Specialists and other,Big 12,7,302700.0,1808032.0,1232154.0,2583847.0,1505332.0,special_teams
 West Virginia,Tight End,Big 12,7,465884.0,0.0,0.0,0.0,-465884.0,offense
 West Virginia,Wide Receiver,Big 12,15,1343526.0,0.0,0.0,0.0,-1343526.0,offense
-Wisconsin,Defensive Back,Big Ten,18,2220601.0,739779.0,641722.0,769297.0,-1480823.0,defense
-Wisconsin,Defensive Lineman,Big Ten,10,1318375.0,77231.0,62262.0,89112.0,-1241144.0,defense
-Wisconsin,Linebacker,Big Ten,23,2552119.0,3530467.0,2925929.0,4305318.0,978348.0,defense
-Wisconsin,Offensive Lineman,Big Ten,19,3594306.0,4670861.0,3952786.0,5407786.0,1076554.0,offense
-Wisconsin,Quarterback,Big Ten,5,1994933.0,3808261.0,3524330.0,4066091.0,1813328.0,offense
+Wisconsin,Defensive Back,Big Ten,18,2220601.0,731572.0,641091.0,768474.0,-1489029.0,defense
+Wisconsin,Defensive Lineman,Big Ten,10,1318375.0,77169.0,62255.0,89786.0,-1241205.0,defense
+Wisconsin,Linebacker,Big Ten,23,2552119.0,3607433.0,2930826.0,4309586.0,1055314.0,defense
+Wisconsin,Offensive Lineman,Big Ten,19,3594306.0,4674546.0,3952146.0,5405944.0,1080239.0,offense
+Wisconsin,Quarterback,Big Ten,5,1994933.0,3766361.0,3514849.0,4054218.0,1771428.0,offense
 Wisconsin,Running Back,Big Ten,9,817236.0,0.0,0.0,0.0,-817236.0,offense
-Wisconsin,Specialists and other,Big Ten,7,151511.0,585959.0,343450.0,796065.0,434448.0,special_teams
-Wisconsin,Tight End,Big Ten,7,578981.0,1079314.0,806705.0,1189492.0,500333.0,offense
+Wisconsin,Specialists and other,Big Ten,7,151511.0,595742.0,345656.0,797017.0,444231.0,special_teams
+Wisconsin,Tight End,Big Ten,7,578981.0,1076013.0,756576.0,1183351.0,497032.0,offense
 Wisconsin,Wide Receiver,Big Ten,15,1691454.0,0.0,0.0,0.0,-1691454.0,offense

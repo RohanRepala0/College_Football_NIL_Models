@@ -23,11 +23,11 @@ Out-of-sample R² (5 folds over 138 FBS teams). "Recruiting + class only" leaves
 
 | rating            | preseason prior          | weights (production / recruiting / class year)   |   R² learned |   R² prior weights |   R² production only |   R² recruiting + class only |   QB points |   DL points | $ per point   |
 |:------------------|:-------------------------|:-------------------------------------------------|-------------:|-------------------:|---------------------:|-----------------------------:|------------:|------------:|:--------------|
-| SP+               | yes, fading              | 0.9 / 0.1 / 0.0                                  |         0.67 |               0.50 |                 0.62 |                         0.34 |        8.40 |        2.60 | $507,204      |
-| ESPN FPI          | yes                      | 0.9 / 0.1 / 0.0                                  |         0.71 |               0.62 |                 0.65 |                         0.48 |        7.30 |        2.10 | $508,260      |
-| SRS               | no                       | 0.9 / 0.1 / 0.0                                  |         0.67 |               0.55 |                 0.61 |                         0.40 |        7.70 |        1.80 | $513,845      |
-| Elo               | carries over last season | 0.9 / 0.1 / 0.0                                  |         0.64 |               0.49 |                 0.60 |                         0.36 |        7.60 |        2.60 | $524,263      |
-| 2026 results only | no                       | 0.9 / 0.1 / 0.0                                  |         0.68 |               0.58 |                 0.67 |                         0.43 |        7.20 |        2.30 | $470,797      |
+| SP+               | yes, fading              | 0.9 / 0.1 / 0.0                                  |         0.67 |               0.51 |                 0.62 |                         0.34 |        8.40 |        2.60 | $507,571      |
+| ESPN FPI          | yes                      | 0.9 / 0.1 / 0.0                                  |         0.71 |               0.62 |                 0.65 |                         0.48 |        7.20 |        2.10 | $508,620      |
+| SRS               | no                       | 0.9 / 0.1 / 0.0                                  |         0.67 |               0.55 |                 0.61 |                         0.40 |        7.70 |        1.90 | $514,300      |
+| Elo               | carries over last season | 0.9 / 0.1 / 0.0                                  |         0.63 |               0.49 |                 0.59 |                         0.36 |        7.50 |        2.60 | $524,832      |
+| 2026 results only | no                       | 0.9 / 0.1 / 0.0                                  |         0.68 |               0.58 |                 0.67 |                         0.43 |        7.20 |        2.30 | $471,537      |
 
 ## Do the ratings agree on surplus?
 
@@ -48,71 +48,71 @@ Sorted by median surplus across the four published ratings; range and call are t
 
 | program           | conference       | market value   | SP+     | ESPN FPI   | SRS    | Elo    | 2026 results only   | range             | median   | call               |
 |:------------------|:-----------------|:---------------|:--------|:-----------|:-------|:-------|:--------------------|:------------------|:---------|:-------------------|
-| Utah              | Big 12           | $14.5M         | +$9.9M  | +$8.6M     | +$9.2M | +$9.5M | +$7.8M              | +$8.6M to +$9.9M  | +$9.4M   | surplus everywhere |
-| Miami             | ACC              | $20.2M         | +$6.9M  | +$7.5M     | +$7.2M | +$6.8M | +$6.5M              | +$6.8M to +$7.5M  | +$7.1M   | surplus everywhere |
-| LSU               | SEC              | $22.2M         | +$6.2M  | +$7.1M     | +$6.5M | +$6.6M | +$5.4M              | +$6.2M to +$7.1M  | +$6.5M   | surplus everywhere |
-| Wake Forest       | ACC              | $13.0M         | +$7.3M  | +$4.9M     | +$5.6M | +$6.9M | +$4.8M              | +$4.9M to +$7.3M  | +$6.2M   | surplus everywhere |
-| Kentucky          | SEC              | $14.9M         | +$5.5M  | +$6.3M     | +$6.1M | +$5.5M | +$4.9M              | +$5.5M to +$6.3M  | +$5.8M   | surplus everywhere |
+| Utah              | Big 12           | $14.5M         | +$9.9M  | +$8.6M     | +$9.2M | +$9.4M | +$7.8M              | +$8.6M to +$9.9M  | +$9.3M   | surplus everywhere |
+| Miami             | ACC              | $20.2M         | +$7.4M  | +$7.9M     | +$7.7M | +$7.2M | +$6.9M              | +$7.2M to +$7.9M  | +$7.5M   | surplus everywhere |
+| LSU               | SEC              | $22.2M         | +$6.2M  | +$7.1M     | +$6.5M | +$6.5M | +$5.4M              | +$6.2M to +$7.1M  | +$6.5M   | surplus everywhere |
+| Wake Forest       | ACC              | $13.0M         | +$7.3M  | +$4.9M     | +$5.6M | +$6.7M | +$4.8M              | +$4.9M to +$7.3M  | +$6.2M   | surplus everywhere |
+| Kentucky          | SEC              | $14.9M         | +$5.5M  | +$6.3M     | +$6.1M | +$5.4M | +$4.9M              | +$5.4M to +$6.3M  | +$5.8M   | surplus everywhere |
 | Oklahoma State    | Big 12           | $15.9M         | +$6.1M  | +$4.4M     | +$5.4M | +$5.7M | +$5.6M              | +$4.4M to +$6.1M  | +$5.6M   | surplus everywhere |
-| Missouri          | SEC              | $16.0M         | +$5.1M  | +$5.5M     | +$5.5M | +$5.5M | +$5.5M              | +$5.1M to +$5.5M  | +$5.5M   | surplus everywhere |
-| Louisville        | ACC              | $14.6M         | +$5.4M  | +$3.3M     | +$4.2M | +$4.7M | +$4.0M              | +$3.3M to +$5.4M  | +$4.4M   | surplus everywhere |
-| Houston           | Big 12           | $14.8M         | +$4.6M  | +$3.6M     | +$4.5M | +$3.7M | +$2.6M              | +$3.6M to +$4.6M  | +$4.1M   | surplus everywhere |
+| Missouri          | SEC              | $16.0M         | +$5.2M  | +$5.5M     | +$5.5M | +$5.5M | +$5.5M              | +$5.2M to +$5.5M  | +$5.5M   | surplus everywhere |
+| Louisville        | ACC              | $14.6M         | +$5.4M  | +$3.3M     | +$4.2M | +$4.6M | +$3.9M              | +$3.3M to +$5.4M  | +$4.4M   | surplus everywhere |
 | Alabama           | SEC              | $21.3M         | +$3.6M  | +$5.0M     | +$4.4M | +$3.7M | +$4.1M              | +$3.6M to +$5.0M  | +$4.0M   | surplus everywhere |
-| Northwestern      | Big Ten          | $15.2M         | +$4.4M  | +$3.4M     | +$4.1M | +$3.8M | +$3.3M              | +$3.4M to +$4.4M  | +$4.0M   | surplus everywhere |
-| Texas Tech        | Big 12           | $17.1M         | +$4.1M  | +$3.0M     | +$3.1M | +$4.1M | +$3.6M              | +$3.0M to +$4.1M  | +$3.6M   | surplus everywhere |
+| Houston           | Big 12           | $14.8M         | +$4.4M  | +$3.5M     | +$4.3M | +$3.4M | +$2.4M              | +$3.4M to +$4.4M  | +$3.9M   | surplus everywhere |
+| Northwestern      | Big Ten          | $15.2M         | +$4.4M  | +$3.4M     | +$4.1M | +$3.7M | +$3.3M              | +$3.4M to +$4.4M  | +$3.9M   | surplus everywhere |
+| Texas Tech        | Big 12           | $17.1M         | +$4.1M  | +$3.0M     | +$3.1M | +$4.2M | +$3.6M              | +$3.0M to +$4.2M  | +$3.6M   | surplus everywhere |
+| SMU               | ACC              | $15.6M         | +$3.3M  | +$3.4M     | +$3.2M | +$3.5M | +$2.0M              | +$3.2M to +$3.5M  | +$3.4M   | surplus everywhere |
 | Duke              | ACC              | $12.5M         | +$3.7M  | +$2.3M     | +$3.0M | +$3.6M | +$1.8M              | +$2.3M to +$3.7M  | +$3.3M   | surplus everywhere |
-| SMU               | ACC              | $15.6M         | +$3.2M  | +$3.3M     | +$3.1M | +$3.5M | +$1.9M              | +$3.1M to +$3.5M  | +$3.3M   | surplus everywhere |
-| Notre Dame        | FBS Independents | $22.4M         | +$2.4M  | +$3.5M     | +$2.9M | +$3.3M | +$2.5M              | +$2.4M to +$3.5M  | +$3.1M   | surplus everywhere |
+| Notre Dame        | FBS Independents | $22.4M         | +$2.3M  | +$3.4M     | +$2.8M | +$3.2M | +$2.4M              | +$2.3M to +$3.4M  | +$3.0M   | surplus everywhere |
 | Indiana           | Big Ten          | $14.9M         | +$3.0M  | +$2.8M     | +$2.9M | +$3.1M | +$3.8M              | +$2.8M to +$3.1M  | +$3.0M   | surplus everywhere |
 | Cincinnati        | Big 12           | $13.5M         | +$3.5M  | +$1.6M     | +$2.5M | +$3.4M | +$1.8M              | +$1.6M to +$3.5M  | +$3.0M   | surplus everywhere |
-| West Virginia     | Big 12           | $15.0M         | +$2.4M  | +$2.7M     | +$2.7M | +$2.2M | +$3.1M              | +$2.2M to +$2.7M  | +$2.5M   | surplus everywhere |
-| Stanford          | ACC              | $12.7M         | +$2.5M  | +$2.4M     | +$2.8M | +$2.5M | +$2.2M              | +$2.4M to +$2.8M  | +$2.5M   | surplus everywhere |
+| West Virginia     | Big 12           | $15.0M         | +$2.4M  | +$2.7M     | +$2.7M | +$2.3M | +$3.2M              | +$2.3M to +$2.7M  | +$2.5M   | surplus everywhere |
+| Stanford          | ACC              | $12.7M         | +$2.5M  | +$2.4M     | +$2.8M | +$2.4M | +$2.2M              | +$2.4M to +$2.8M  | +$2.5M   | surplus everywhere |
 | North Carolina    | ACC              | $14.0M         | +$2.5M  | +$2.0M     | +$2.2M | +$1.8M | +$2.2M              | +$1.8M to +$2.5M  | +$2.1M   | surplus everywhere |
-| South Carolina    | SEC              | $18.0M         | +$1.8M  | +$2.5M     | +$2.0M | +$1.9M | +$2.4M              | +$1.8M to +$2.5M  | +$1.9M   | surplus everywhere |
-| Georgia           | SEC              | $25.0M         | +$1.1M  | +$2.7M     | +$2.2M | +$1.5M | +$2.4M              | +$1.1M to +$2.7M  | +$1.9M   | surplus everywhere |
-| Washington        | Big Ten          | $14.5M         | +$1.2M  | +$2.0M     | +$1.9M | +$1.1M | +$1.5M              | +$1.1M to +$2.0M  | +$1.5M   | surplus everywhere |
-| Arizona           | Big 12           | $12.9M         | +$2.0M  | +$1.1M     | +$1.6M | +$1.4M | +$2.1M              | +$1.1M to +$2.0M  | +$1.5M   | surplus everywhere |
-| Ohio State        | Big Ten          | $22.6M         | +$0.9M  | +$1.7M     | +$1.3M | +$1.6M | +$0.3M              | +$0.9M to +$1.7M  | +$1.5M   | surplus everywhere |
+| South Carolina    | SEC              | $18.0M         | +$1.8M  | +$2.5M     | +$2.0M | +$2.0M | +$2.4M              | +$1.8M to +$2.5M  | +$2.0M   | surplus everywhere |
+| Georgia           | SEC              | $25.0M         | +$1.1M  | +$2.8M     | +$2.2M | +$1.5M | +$2.5M              | +$1.1M to +$2.8M  | +$1.9M   | surplus everywhere |
+| Washington        | Big Ten          | $14.5M         | +$1.2M  | +$2.0M     | +$1.9M | +$1.0M | +$1.5M              | +$1.0M to +$2.0M  | +$1.5M   | surplus everywhere |
+| Arizona           | Big 12           | $12.9M         | +$2.0M  | +$1.1M     | +$1.6M | +$1.3M | +$2.1M              | +$1.1M to +$2.0M  | +$1.5M   | surplus everywhere |
+| Ohio State        | Big Ten          | $22.6M         | +$0.9M  | +$1.7M     | +$1.3M | +$1.5M | +$0.2M              | +$0.9M to +$1.7M  | +$1.4M   | surplus everywhere |
 | Oklahoma          | SEC              | $18.2M         | +$1.3M  | +$1.8M     | +$1.5M | +$1.1M | +$0.5M              | +$1.1M to +$1.8M  | +$1.4M   | surplus everywhere |
-| TCU               | Big 12           | $13.6M         | +$0.8M  | +$1.6M     | +$1.8M | +$0.3M | +$1.7M              | +$0.3M to +$1.8M  | +$1.2M   | surplus everywhere |
-| Virginia Tech     | ACC              | $16.5M         | +$1.2M  | +$1.2M     | +$1.4M | +$0.2M | +$1.5M              | +$0.2M to +$1.4M  | +$1.2M   | surplus everywhere |
+| TCU               | Big 12           | $13.6M         | +$0.9M  | +$1.6M     | +$1.8M | +$0.2M | +$1.7M              | +$0.2M to +$1.8M  | +$1.2M   | surplus everywhere |
+| Virginia Tech     | ACC              | $16.5M         | +$1.2M  | +$1.2M     | +$1.4M | +$0.1M | +$1.5M              | +$0.1M to +$1.4M  | +$1.2M   | surplus everywhere |
 | Iowa              | Big Ten          | $13.7M         | +$1.0M  | +$1.5M     | +$1.4M | +$0.6M | +$1.7M              | +$0.6M to +$1.5M  | +$1.2M   | surplus everywhere |
-| BYU               | Big 12           | $12.7M         | +$1.5M  | +$0.1M     | +$0.7M | +$1.0M | −$0.4M              | +$0.1M to +$1.5M  | +$0.8M   | surplus everywhere |
-| Penn State        | Big Ten          | $16.7M         | +$0.7M  | +$1.0M     | +$0.8M | +$0.8M | +$1.2M              | +$0.7M to +$1.0M  | +$0.8M   | surplus everywhere |
-| Nebraska          | Big Ten          | $17.0M         | +$0.4M  | +$1.0M     | +$0.7M | +$0.9M | −$0.3M              | +$0.4M to +$1.0M  | +$0.8M   | surplus everywhere |
-| Iowa State        | Big 12           | $13.7M         | +$0.4M  | −$0.2M     | +$0.0M | +$0.4M | +$0.4M              | −$0.2M to +$0.4M  | +$0.2M   | depends on rating  |
-| Florida           | SEC              | $18.9M         | +$0.0M  | +$0.2M     | −$0.1M | +$0.0M | +$1.0M              | −$0.1M to +$0.2M  | +$0.0M   | depends on rating  |
+| Penn State        | Big Ten          | $16.7M         | +$0.8M  | +$1.0M     | +$0.8M | +$0.9M | +$1.2M              | +$0.8M to +$1.0M  | +$0.8M   | surplus everywhere |
+| Nebraska          | Big Ten          | $17.0M         | +$0.4M  | +$1.0M     | +$0.8M | +$0.8M | −$0.3M              | +$0.4M to +$1.0M  | +$0.8M   | surplus everywhere |
+| BYU               | Big 12           | $12.7M         | +$1.5M  | +$0.1M     | +$0.7M | +$0.9M | −$0.4M              | +$0.1M to +$1.5M  | +$0.8M   | surplus everywhere |
+| Iowa State        | Big 12           | $13.7M         | +$0.4M  | −$0.2M     | −$0.0M | +$0.5M | +$0.4M              | −$0.2M to +$0.5M  | +$0.2M   | depends on rating  |
+| Florida           | SEC              | $18.9M         | −$0.0M  | +$0.1M     | −$0.2M | +$0.1M | +$0.9M              | −$0.2M to +$0.1M  | +$0.0M   | depends on rating  |
 | Mississippi State | SEC              | $16.2M         | −$0.2M  | −$0.2M     | −$0.4M | +$0.3M | −$0.6M              | −$0.4M to +$0.3M  | −$0.2M   | depends on rating  |
 | Illinois          | Big Ten          | $13.8M         | −$0.5M  | −$0.2M     | −$0.1M | −$0.6M | +$0.7M              | −$0.6M to −$0.1M  | −$0.3M   | deficit everywhere |
-| Wisconsin         | Big Ten          | $14.9M         | −$0.4M  | −$0.3M     | −$0.4M | −$0.4M | +$0.0M              | −$0.4M to −$0.3M  | −$0.4M   | deficit everywhere |
-| Tennessee         | SEC              | $19.6M         | −$1.1M  | −$0.2M     | −$0.7M | −$0.6M | −$0.3M              | −$1.1M to −$0.2M  | −$0.6M   | deficit everywhere |
-| Pittsburgh        | ACC              | $12.9M         | −$0.1M  | −$1.0M     | −$0.6M | −$0.7M | −$0.6M              | −$1.0M to −$0.1M  | −$0.7M   | deficit everywhere |
+| Wisconsin         | Big Ten          | $14.9M         | −$0.4M  | −$0.2M     | −$0.4M | −$0.4M | +$0.1M              | −$0.4M to −$0.2M  | −$0.4M   | deficit everywhere |
+| Tennessee         | SEC              | $19.6M         | −$1.1M  | −$0.2M     | −$0.7M | −$0.4M | −$0.3M              | −$1.1M to −$0.2M  | −$0.5M   | deficit everywhere |
+| Pittsburgh        | ACC              | $12.9M         | −$0.1M  | −$1.0M     | −$0.6M | −$0.6M | −$0.6M              | −$1.0M to −$0.1M  | −$0.6M   | deficit everywhere |
 | Kansas            | Big 12           | $14.1M         | −$0.7M  | −$1.4M     | −$1.5M | −$0.6M | −$1.1M              | −$1.5M to −$0.6M  | −$1.0M   | deficit everywhere |
-| Oregon            | Big Ten          | $20.1M         | −$1.3M  | −$1.1M     | −$1.2M | −$1.4M | −$1.7M              | −$1.4M to −$1.1M  | −$1.3M   | deficit everywhere |
-| NC State          | ACC              | $15.9M         | −$1.3M  | −$1.3M     | −$1.1M | −$1.5M | −$1.8M              | −$1.5M to −$1.1M  | −$1.3M   | deficit everywhere |
-| Purdue            | Big Ten          | $13.6M         | −$1.3M  | −$1.4M     | −$1.2M | −$1.4M | −$0.7M              | −$1.4M to −$1.2M  | −$1.3M   | deficit everywhere |
-| Baylor            | Big 12           | $14.2M         | −$0.9M  | −$1.8M     | −$1.4M | −$1.3M | −$1.5M              | −$1.8M to −$0.9M  | −$1.3M   | deficit everywhere |
-| Kansas State      | Big 12           | $14.7M         | −$1.6M  | −$1.5M     | −$1.5M | −$1.9M | −$2.0M              | −$1.9M to −$1.5M  | −$1.6M   | deficit everywhere |
-| Auburn            | SEC              | $17.2M         | −$1.4M  | −$1.6M     | −$1.6M | −$1.7M | −$0.5M              | −$1.7M to −$1.4M  | −$1.6M   | deficit everywhere |
-| Syracuse          | ACC              | $15.9M         | −$1.9M  | −$1.2M     | −$1.6M | −$1.8M | −$0.7M              | −$1.9M to −$1.2M  | −$1.7M   | deficit everywhere |
-| USC               | Big Ten          | $20.2M         | −$1.8M  | −$1.6M     | −$2.0M | −$1.5M | −$2.9M              | −$2.0M to −$1.5M  | −$1.7M   | deficit everywhere |
-| Vanderbilt        | SEC              | $14.7M         | −$1.7M  | −$2.3M     | −$2.2M | −$1.7M | −$2.8M              | −$2.3M to −$1.7M  | −$1.9M   | deficit everywhere |
-| Georgia Tech      | ACC              | $14.5M         | −$2.8M  | −$2.0M     | −$2.3M | −$2.6M | −$1.6M              | −$2.8M to −$2.0M  | −$2.4M   | deficit everywhere |
-| Texas             | SEC              | $23.2M         | −$3.0M  | −$1.9M     | −$2.7M | −$2.2M | −$1.8M              | −$3.0M to −$1.9M  | −$2.5M   | deficit everywhere |
-| Ole Miss          | SEC              | $21.1M         | −$1.9M  | −$3.3M     | −$2.9M | −$2.4M | −$3.7M              | −$3.3M to −$1.9M  | −$2.6M   | deficit everywhere |
-| Florida State     | ACC              | $15.1M         | −$3.0M  | −$2.4M     | −$2.5M | −$3.0M | −$1.4M              | −$3.0M to −$2.4M  | −$2.7M   | deficit everywhere |
-| Colorado          | Big 12           | $15.0M         | −$2.3M  | −$3.2M     | −$3.2M | −$2.1M | −$2.6M              | −$3.2M to −$2.1M  | −$2.7M   | deficit everywhere |
+| NC State          | ACC              | $15.9M         | −$1.3M  | −$1.3M     | −$1.1M | −$1.6M | −$1.8M              | −$1.6M to −$1.1M  | −$1.3M   | deficit everywhere |
+| Purdue            | Big Ten          | $13.6M         | −$1.3M  | −$1.4M     | −$1.2M | −$1.3M | −$0.7M              | −$1.4M to −$1.2M  | −$1.3M   | deficit everywhere |
+| Oregon            | Big Ten          | $20.1M         | −$1.4M  | −$1.2M     | −$1.3M | −$1.5M | −$1.8M              | −$1.5M to −$1.2M  | −$1.4M   | deficit everywhere |
+| Baylor            | Big 12           | $14.2M         | −$1.0M  | −$1.9M     | −$1.4M | −$1.3M | −$1.6M              | −$1.9M to −$1.0M  | −$1.4M   | deficit everywhere |
+| Kansas State      | Big 12           | $14.7M         | −$1.6M  | −$1.6M     | −$1.5M | −$2.0M | −$2.0M              | −$2.0M to −$1.5M  | −$1.6M   | deficit everywhere |
+| Syracuse          | ACC              | $15.9M         | −$1.9M  | −$1.2M     | −$1.5M | −$1.7M | −$0.8M              | −$1.9M to −$1.2M  | −$1.6M   | deficit everywhere |
+| Auburn            | SEC              | $17.2M         | −$1.5M  | −$1.7M     | −$1.7M | −$1.7M | −$0.7M              | −$1.7M to −$1.5M  | −$1.7M   | deficit everywhere |
+| Vanderbilt        | SEC              | $14.7M         | −$1.7M  | −$2.3M     | −$2.1M | −$1.7M | −$2.7M              | −$2.3M to −$1.7M  | −$1.9M   | deficit everywhere |
+| USC               | Big Ten          | $20.2M         | −$2.1M  | −$1.8M     | −$2.2M | −$1.9M | −$3.1M              | −$2.2M to −$1.8M  | −$2.0M   | deficit everywhere |
+| Texas             | SEC              | $23.2M         | −$3.0M  | −$1.9M     | −$2.6M | −$2.1M | −$1.7M              | −$3.0M to −$1.9M  | −$2.4M   | deficit everywhere |
+| Georgia Tech      | ACC              | $14.5M         | −$2.8M  | −$2.0M     | −$2.3M | −$2.5M | −$1.6M              | −$2.8M to −$2.0M  | −$2.4M   | deficit everywhere |
+| Ole Miss          | SEC              | $21.1M         | −$1.8M  | −$3.2M     | −$2.8M | −$2.4M | −$3.6M              | −$3.2M to −$1.8M  | −$2.6M   | deficit everywhere |
+| Florida State     | ACC              | $15.1M         | −$3.0M  | −$2.4M     | −$2.5M | −$2.9M | −$1.4M              | −$3.0M to −$2.4M  | −$2.7M   | deficit everywhere |
+| Colorado          | Big 12           | $15.0M         | −$2.3M  | −$3.2M     | −$3.1M | −$2.0M | −$2.6M              | −$3.2M to −$2.0M  | −$2.7M   | deficit everywhere |
 | Maryland          | Big Ten          | $13.9M         | −$2.7M  | −$3.2M     | −$2.9M | −$2.8M | −$3.0M              | −$3.2M to −$2.7M  | −$2.8M   | deficit everywhere |
-| Arizona State     | Big 12           | $14.8M         | −$3.1M  | −$4.1M     | −$3.8M | −$3.0M | −$2.8M              | −$4.1M to −$3.0M  | −$3.5M   | deficit everywhere |
+| Arizona State     | Big 12           | $14.8M         | −$3.1M  | −$4.1M     | −$3.8M | −$2.8M | −$2.8M              | −$4.1M to −$2.8M  | −$3.5M   | deficit everywhere |
 | Virginia          | ACC              | $15.5M         | −$3.2M  | −$3.7M     | −$3.6M | −$3.3M | −$3.6M              | −$3.7M to −$3.2M  | −$3.5M   | deficit everywhere |
 | Boston College    | ACC              | $13.5M         | −$3.7M  | −$3.4M     | −$3.2M | −$3.6M | −$3.0M              | −$3.7M to −$3.2M  | −$3.5M   | deficit everywhere |
-| UCLA              | Big Ten          | $17.1M         | −$3.4M  | −$3.7M     | −$3.9M | −$3.0M | −$2.6M              | −$3.9M to −$3.0M  | −$3.6M   | deficit everywhere |
-| Minnesota         | Big Ten          | $15.4M         | −$4.6M  | −$4.7M     | −$4.9M | −$4.3M | −$4.7M              | −$4.9M to −$4.3M  | −$4.6M   | deficit everywhere |
-| Michigan State    | Big Ten          | $12.1M         | −$5.0M  | −$4.1M     | −$4.4M | −$5.0M | −$3.9M              | −$5.0M to −$4.1M  | −$4.7M   | deficit everywhere |
-| Clemson           | ACC              | $18.8M         | −$5.6M  | −$4.1M     | −$4.9M | −$4.8M | −$4.5M              | −$5.6M to −$4.1M  | −$4.8M   | deficit everywhere |
-| California        | ACC              | $13.9M         | −$5.8M  | −$5.0M     | −$5.1M | −$6.0M | −$4.6M              | −$6.0M to −$5.0M  | −$5.5M   | deficit everywhere |
+| UCLA              | Big Ten          | $17.1M         | −$3.5M  | −$3.8M     | −$3.9M | −$2.9M | −$2.6M              | −$3.9M to −$2.9M  | −$3.6M   | deficit everywhere |
+| Minnesota         | Big Ten          | $15.4M         | −$4.6M  | −$4.7M     | −$4.9M | −$4.2M | −$4.6M              | −$4.9M to −$4.2M  | −$4.6M   | deficit everywhere |
+| Michigan State    | Big Ten          | $12.1M         | −$5.0M  | −$4.1M     | −$4.4M | −$4.9M | −$3.9M              | −$5.0M to −$4.1M  | −$4.7M   | deficit everywhere |
+| Clemson           | ACC              | $18.8M         | −$5.6M  | −$4.1M     | −$4.9M | −$4.7M | −$4.4M              | −$5.6M to −$4.1M  | −$4.8M   | deficit everywhere |
+| California        | ACC              | $13.9M         | −$5.8M  | −$5.0M     | −$5.1M | −$5.9M | −$4.6M              | −$5.9M to −$5.0M  | −$5.5M   | deficit everywhere |
+| Michigan          | Big Ten          | $19.9M         | −$7.1M  | −$4.8M     | −$5.9M | −$6.0M | −$5.3M              | −$7.1M to −$4.8M  | −$6.0M   | deficit everywhere |
 | Arkansas          | SEC              | $15.0M         | −$6.1M  | −$5.9M     | −$5.7M | −$6.5M | −$5.0M              | −$6.5M to −$5.7M  | −$6.0M   | deficit everywhere |
-| Michigan          | Big Ten          | $19.9M         | −$7.1M  | −$4.9M     | −$6.0M | −$6.1M | −$5.4M              | −$7.1M to −$4.9M  | −$6.0M   | deficit everywhere |
-| UCF               | Big 12           | $13.5M         | −$8.2M  | −$8.2M     | −$8.2M | −$8.1M | −$7.1M              | −$8.2M to −$8.1M  | −$8.2M   | deficit everywhere |
-| Rutgers           | Big Ten          | $15.5M         | −$8.1M  | −$8.8M     | −$8.7M | −$7.9M | −$8.3M              | −$8.8M to −$7.9M  | −$8.4M   | deficit everywhere |
-| Texas A&M         | SEC              | $22.3M         | −$10.4M | −$7.6M     | −$8.9M | −$9.3M | −$7.4M              | −$10.4M to −$7.6M | −$9.1M   | deficit everywhere |
+| UCF               | Big 12           | $13.5M         | −$8.2M  | −$8.2M     | −$8.2M | −$8.0M | −$7.1M              | −$8.2M to −$8.0M  | −$8.2M   | deficit everywhere |
+| Rutgers           | Big Ten          | $15.5M         | −$8.1M  | −$8.8M     | −$8.7M | −$7.9M | −$8.4M              | −$8.8M to −$7.9M  | −$8.4M   | deficit everywhere |
+| Texas A&M         | SEC              | $22.3M         | −$10.4M | −$7.6M     | −$8.9M | −$9.2M | −$7.3M              | −$10.4M to −$7.6M | −$9.0M   | deficit everywhere |
